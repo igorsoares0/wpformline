@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conditional logic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+select{appearance:none;-webkit-appearance:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+
+  <header style="min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <a href="Main.dc.html" aria-label="Back to forms" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 6px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Forms</a>
+    <span style="width: 1px; height: 18px; background: #E7E5E0"></span>
+    <span style="font-weight: 600; padding: 0 8px">Project inquiry</span>
+    <span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: {{ saveColor }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ saveDot }}"></span>{{ saveLabel }}</span>
+    <nav aria-label="Builder sections" style="margin: 0 auto; display: flex; gap: 2px; background: #F1F0EC; padding: 3px; border-radius: 8px">
+      <a href="BuilderFields.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; color: #1C1B19; background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.08)">Fields</a>
+      <a href="BuilderStyle.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Style</a>
+      <a href="BuilderSettings.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Settings</a>
+    </nav>
+    <span style="display: flex; align-items: center; gap: 8px">
+      <button onClick="{{ toggleTest }}" aria-pressed="{{ testing }}" style="height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; {{ testBtnCss }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{ testDot }}"></span>Test logic</button>
+      <button style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; {{ saveBtnCss }}">Update</button>
+    </span>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+    <section aria-label="Form canvas" style="flex: 999 1 560px; min-width: 0; padding: 18px 24px 56px">
+      <div style="max-width: 720px; margin: 0 auto 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">
+        <span>{{ canvasNote }}</span><span>2 fields have conditions</span>
+      </div>
+      <div style="max-width: 720px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 44px 48px; box-sizing: border-box; box-shadow: 0 1px 2px rgba(28,27,25,0.05), 0 12px 32px -12px rgba(28,27,25,0.12); font-family: 'Inter', sans-serif; color: #1F2A26; display: flex; flex-direction: column; gap: 26px">
+
+        <div>
+          <div style="font-size: 14px; font-weight: 500; margin-bottom: 8px">Budget <span style="color: #8A5A44">*</span></div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="4">
+              <button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 40px; padding: 0 14px; border: 0; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; cursor: {{ cursor }}; {{ o.css }}">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 14px; font-weight: 500; margin-bottom: 8px">What do you need help with?</div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{ serviceOpts }}" as="o" hint-placeholder-count="4">
+              <button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; text-align: left; cursor: {{ cursor }}; background: #F5F4F0; color: #1F2A26">
+                <span style="width: 16px; height: 16px; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; {{ o.box }}"><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></sc-if></span>{{ o.label }}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Conditional field (selected) -->
+        <div style="position: relative; margin: -10px; padding: 10px; border-radius: 6px; transition: opacity 150ms; {{ selFieldCss }}">
+          <span style="position: absolute; top: -12px; right: 8px; height: 22px; padding: 0 8px; border-radius: 5px; font-family: 'Geist', sans-serif; font-size: 11px; display: flex; align-items: center; gap: 5px; {{ badgeCss }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h8M14 9l4 4-4 4"></path></svg>{{ badgeLabel }}</span>
+          <div style="font-size: 14px; font-weight: 500; margin-bottom: 7px">Book an intro call with a founder</div>
+          <div style="font-size: 13px; color: #5B6661; margin: -2px 0 8px">Pick a day that works — we'll send a calendar invite.</div>
+          <div style="height: 44px; border-radius: 10px; background: #F5F4F0; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; color: #75716A; font-size: 15px">mm / dd / yyyy<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7A75" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
+        </div>
+
+        <!-- Another conditional field -->
+        <div style="position: relative; {{ siteFieldCss }}">
+          <span style="position: absolute; top: -2px; right: 0; height: 22px; padding: 0 8px; border-radius: 5px; font-family: 'Geist', sans-serif; font-size: 11px; display: flex; align-items: center; gap: 5px; background: #F1F0EC; color: #57544E"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h8M14 9l4 4-4 4"></path></svg>{{ siteBadge }}</span>
+          <div style="font-size: 14px; font-weight: 500; margin-bottom: 7px">Current website</div>
+          <div style="height: 44px; border-radius: 10px; background: #F5F4F0; padding: 0 14px; display: flex; align-items: center; color: #75716A; font-size: 15px">https://</div>
+        </div>
+
+        <div>
+          <div style="font-size: 14px; font-weight: 500; margin-bottom: 7px">Project details <span style="color: #8A5A44">*</span></div>
+          <div style="height: 88px; border-radius: 10px; background: #F5F4F0; padding: 12px 14px; box-sizing: border-box; color: #75716A; font-size: 15px">Goals, audience, links…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel -->
+    <aside aria-label="Conditional logic" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border-left: 1px solid #E7E5E0">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px 14px">
+        <span style="width: 28px; height: 28px; border-radius: 6px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px">31</span>
+        <div style="flex: 1"><div style="font-weight: 600">Date field</div><div style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">f_k9 · intro_call</div></div>
+      </div>
+      <div style="height: 46px; padding: 0 20px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #F1EFEB; font-size: 13px; color: #57544E"><span style="flex: 1">Basics</span><span style="font-size: 12px; color: #6E6A63">Label, required, width</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6A63" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></div>
+
+      <div style="border-top: 1px solid #F1EFEB; padding: 14px 20px 22px">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px">
+          <span style="flex: 1; font-size: 13px; font-weight: 500">Conditional logic</span>
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span>
+          <button onClick="{{ toggleOn }}" aria-pressed="{{ enabled }}" aria-label="Use conditional logic" style="width: 34px; height: 20px; border: 0; border-radius: 10px; padding: 2px; cursor: pointer; display: flex; {{ onCss }}"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)"></span></button>
+        </div>
+
+        <sc-if value="{{ enabled }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; margin-bottom: 12px">
+            <span style="display: flex; gap: 2px; background: #F1F0EC; border-radius: 6px; padding: 2px">
+              <sc-for list="{{ actions }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.pick }}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; {{ a.css }}">{{ a.label }}</button></sc-for>
+            </span>
+            <span>this field when</span>
+            <span style="display: flex; gap: 2px; background: #F1F0EC; border-radius: 6px; padding: 2px">
+              <sc-for list="{{ matches }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; {{ m.css }}">{{ m.label }}</button></sc-for>
+            </span>
+            <span>match</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ rules }}" as="r" hint-placeholder-count="2">
+              <div style="border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; {{ r.css }}">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #6E6A63">
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ r.dot }}"></span>{{ r.status }}</span>
+                  <button aria-label="Remove condition" onClick="{{ r.remove }}" style="width: 22px; height: 22px; border: 0; background: transparent; color: #6E6A63; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+                </div>
+                <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px">
+                  <select aria-label="Field" value="{{ r.field }}" onChange="{{ r.setField }}" style="height: 32px; border: 1px solid #E2E0DA; border-radius: 6px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: 13px; color: #1C1B19">
+                    <sc-for list="{{ fieldChoices }}" as="fc" hint-placeholder-count="3"><option value="{{ fc.v }}">{{ fc.l }}</option></sc-for>
+                  </select>
+                  <select aria-label="Operator" value="{{ r.op }}" onChange="{{ r.setOp }}" style="height: 32px; border: 1px solid #E2E0DA; border-radius: 6px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: 13px; color: #1C1B19">
+                    <sc-for list="{{ r.ops }}" as="op" hint-placeholder-count="4"><option value="{{ op.v }}">{{ op.l }}</option></sc-for>
+                  </select>
+                </div>
+                <sc-if value="{{ r.needsValue }}" hint-placeholder-val="{{ true }}">
+                  <select aria-label="Value" value="{{ r.value }}" onChange="{{ r.setValue }}" style="height: 32px; border: 1px solid #E2E0DA; border-radius: 6px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: 13px; color: #1C1B19">
+                    <sc-for list="{{ r.values }}" as="vv" hint-placeholder-count="4"><option value="{{ vv }}">{{ vv }}</option></sc-for>
+                  </select>
+                </sc-if>
+              </div>
+              <sc-if value="{{ r.showJoin }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #6E6A63; padding-left: 10px; font-family: 'Geist Mono', monospace">{{ joinWord }}</div></sc-if>
+            </sc-for>
+          </div>
+          <button onClick="{{ addRule }}" style="margin-top: 10px; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: #B5401C; cursor: pointer">+ Add condition</button>
+
+          <div style="margin-top: 18px; padding: 12px 14px; border-radius: 8px; background: #FAF9F7; font-size: 13px; line-height: 1.55">
+            <span style="color: #6E6A63">In plain words:</span> {{ sentence }}
+          </div>
+          <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #6E6A63">Hidden fields are skipped by validation and never saved. The server re-checks every condition.</p>
+        </sc-if>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = {
+    testing: true, enabled: true, action: 'show', match: 'all',
+    rules: [{ field: 'budget', op: 'is', value: '$50k+' }, { field: 'services', op: 'contains', value: 'Website' }],
+    budget: '$50k+', services: ['Brand identity', 'Website']
+  };
+  renderVals() {
+    const S = this.state;
+    const F = {
+      budget: { l: 'Budget', values: ['Under $10k', '$10k – $25k', '$25k – $50k', '$50k+'] },
+      services: { l: 'What do you need help with?', values: ['Brand identity', 'Website', 'Product design', 'Content & copy'] }
+    };
+    const OPS = [['is', 'is'], ['is_not', 'is not'], ['contains', 'contains'], ['empty', 'is empty'], ['not_empty', 'is not empty']];
+    const BUDGET_ORDER = F.budget.values;
+    const answer = (f) => f === 'budget' ? S.budget : S.services;
+    const evalRule = (r) => {
+      const a = answer(r.field);
+      if (r.op === 'empty') return Array.isArray(a) ? a.length === 0 : !a;
+      if (r.op === 'not_empty') return Array.isArray(a) ? a.length > 0 : !!a;
+      if (r.op === 'contains') return Array.isArray(a) ? a.includes(r.value) : a === r.value;
+      if (r.op === 'is') return Array.isArray(a) ? a.length === 1 && a[0] === r.value : a === r.value;
+      if (r.op === 'is_not') return Array.isArray(a) ? !a.includes(r.value) : a !== r.value;
+      return false;
+    };
+    const results = S.rules.map(evalRule);
+    const met = S.rules.length === 0 ? true : (S.match === 'all' ? results.every(Boolean) : results.some(Boolean));
+    const visible = !S.enabled ? true : (S.action === 'show' ? met : !met);
+    const upd = (i, patch) => this.setState({ rules: S.rules.map((r, j) => j === i ? { ...r, ...patch } : r), dirty: true });
+
+    const rules = S.rules.map((r, i) => ({
+      ...r,
+      ops: OPS.map(([v, l]) => ({ v, l })),
+      values: F[r.field].values,
+      needsValue: r.op !== 'empty' && r.op !== 'not_empty',
+      showJoin: i < S.rules.length - 1,
+      status: S.testing ? (results[i] ? 'Matches current answers' : 'Doesn’t match yet') : 'Condition ' + (i + 1),
+      dot: S.testing ? (results[i] ? '#2F7A4F' : '#C9C5BC') : '#C9C5BC',
+      css: S.testing && results[i] ? 'background: #F2F7F3; box-shadow: inset 0 0 0 1px #CFE3D5' : 'background: #FAF9F7; box-shadow: inset 0 0 0 1px #EFEDE8',
+      setField: (e) => upd(i, { field: e.target.value, value: F[e.target.value].values[0] }),
+      setOp: (e) => upd(i, { op: e.target.value }),
+      setValue: (e) => upd(i, { value: e.target.value }),
+      remove: () => this.setState({ rules: S.rules.filter((_, j) => j !== i), dirty: true })
+    }));
+
+    const opText = { is: 'is', is_not: 'is not', contains: 'includes', empty: 'is empty', not_empty: 'is answered' };
+    const parts = S.rules.map(r => F[r.field].l.replace('What do you need help with?', 'Services') + ' ' + opText[r.op] + (r.op === 'empty' || r.op === 'not_empty' ? '' : ' “' + r.value + '”'));
+    const sentence = !S.enabled ? 'Always shown.' : (S.rules.length === 0 ? 'Always shown — add a condition.' : (S.action === 'show' ? 'Show' : 'Hide') + ' “Book an intro call” when ' + parts.join(S.match === 'all' ? ' and ' : ' or ') + '.');
+
+    const seg = (opts, cur, key) => opts.map(([k, l]) => ({ label: l, css: k === cur ? 'background: #FFFFFF; color: #1C1B19; box-shadow: 0 1px 2px rgba(28,27,25,0.1)' : 'background: transparent; color: #57544E', pick: () => this.setState({ [key]: k, dirty: true }) }));
+
+    const testing = S.testing;
+    const budgetOpts = F.budget.values.map(v => ({
+      label: v, on: S.budget === v,
+      css: S.budget === v && testing ? 'background: #23483C; color: #FFFFFF' : 'background: #F5F4F0; color: #1F2A26',
+      pick: () => testing && this.setState({ budget: S.budget === v ? '' : v })
+    }));
+    const serviceOpts = F.services.values.map(v => {
+      const on = testing && S.services.includes(v);
+      return { label: v, on, box: on ? 'background: #23483C' : 'background: #FFFFFF; border: 1.5px solid #8E9893',
+        pick: () => testing && this.setState({ services: S.services.includes(v) ? S.services.filter(x => x !== v) : [...S.services, v] }) };
+    });
+
+    const siteVisible = !testing || S.services.includes('Website');
+    const dirty = !!S.dirty;
+    return {
+      testing, enabled: S.enabled, rules, sentence, joinWord: S.match === 'all' ? 'AND' : 'OR',
+      fieldChoices: Object.entries(F).map(([v, f]) => ({ v, l: f.l.replace('What do you need help with?', 'Services') })),
+      actions: seg([['show', 'Show'], ['hide', 'Hide']], S.action, 'action'),
+      matches: seg([['all', 'all'], ['any', 'any']], S.match, 'match'),
+      onCss: S.enabled ? 'background: #E0542C; justify-content: flex-end' : 'background: #D6D2CA; justify-content: flex-start',
+      toggleOn: () => this.setState({ enabled: !S.enabled, dirty: true }),
+      addRule: () => this.setState({ rules: [...S.rules, { field: 'budget', op: 'is', value: 'Under $10k' }], dirty: true }),
+      budgetOpts, serviceOpts, cursor: testing ? 'pointer' : 'default',
+      canvasNote: testing ? 'Test mode · click answers to see fields appear' : 'Editing · all fields shown',
+      toggleTest: () => this.setState({ testing: !testing }),
+      testBtnCss: testing ? 'background: #FBEAE3; color: #8F2F12' : 'background: #FFFFFF; color: #1C1B19; box-shadow: inset 0 0 0 1px #E2E0DA',
+      testDot: testing ? '#E0542C' : '#C9C5BC',
+      selFieldCss: 'box-shadow: 0 0 0 1.5px #E0542C; ' + (testing && !visible ? 'opacity: 0.35; background: repeating-linear-gradient(135deg, #FFFFFF 0 8px, #F7F5F1 8px 16px)' : 'background: rgba(224,84,44,0.035)'),
+      badgeCss: testing ? (visible ? 'background: #E6F1EA; color: #245E3C' : 'background: #F1F0EC; color: #57544E') : 'background: #FBEAE3; color: #8F2F12',
+      badgeLabel: testing ? (visible ? 'Shown' : 'Hidden for these answers') : 'Conditional · ' + S.rules.length + ' rules',
+      siteFieldCss: testing && !siteVisible ? 'opacity: 0.35' : '',
+      siteBadge: testing ? (siteVisible ? 'Shown' : 'Hidden') : 'When Services includes Website',
+      saveLabel: dirty ? 'Unsaved changes' : 'Saved', saveDot: dirty ? '#E0542C' : '#2F7A4F', saveColor: dirty ? '#1C1B19' : '#6E6A63',
+      saveBtnCss: dirty ? 'background: #1C1B19; color: #FFFFFF' : 'background: #ECEAE5; color: #6E6A63'
+    };
+  }
+}
+</script>
+</body>
+</html>

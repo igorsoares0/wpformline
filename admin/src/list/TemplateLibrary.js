@@ -1,0 +1,253 @@
+/**
+ * "What are you building?": blank form or a template. Thumbnails are real renders of each
+ * template in its preset, using the same components as the builder preview.
+ */
+import { Button, SearchControl, Spinner } from '@wordpress/components';
+import { useEffect, useMemo, useState } from '@wordpress/element';
+import { Icon, closeSmall, plus } from '@wordpress/icons';
+
+import { describeError, getPresets, getTemplates } from '../api';
+import FieldPreview from '../components/FieldPreview';
+import { cssVars, resolveStyle, styleClasses } from '../style';
+
+function Thumb( { template, presets } ) {
+	const style = resolveStyle( template.schema.style || {}, presets );
+	const fields = ( template.schema.fields || [] ).slice( 0, 4 );
+	return (
+		<div className="formline-template__thumb" aria-hidden="true">
+			<div
+				className={ `formline-template__render formline-form-wrap ${ styleClasses( style ) }` }
+				style={ cssVars( style ) }
+			>
+				<div className="formline-fields">
+					{ fields.map( ( field ) => (
+						<FieldPreview key={ field.id } field={ field } />
+					) ) }
+				</div>
+				<div className="formline-actions">
+					<span className="formline-submit">
+						{ ( template.schema.settings &&
+							template.schema.settings.submitLabel ) ||
+							'Send' }
+					</span>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+/**
+ * @param {Object}   props
+ * @param {Function} props.onClose  Close the library.
+ * @param {Function} props.onCreate ( { title, schema } | null ) => Promise; null = blank form.
+ */
+export default function TemplateLibrary( { onClose, onCreate } ) {
+	const [ data, setData ] = useState( null );
+	const [ presets, setPresets ] = useState( [] );
+	const [ error, setError ] = useState( null );
+	const [ category, setCategory ] = useState( 'all' );
+	const [ search, setSearch ] = useState( '' );
+	const [ busy, setBusy ] = useState( null );
+
+	useEffect( () => {
+		Promise.all( [ getTemplates(), getPresets() ] )
+			.then( ( [ templates, presetList ] ) => {
+				setData( templates );
+				setPresets( presetList );
+			} )
+			.catch( ( e ) =>
+				setError( describeError( e, 'GET', '/formline/v1/templates' ) )
+			);
+	}, [] );
+
+	useEffect( () => {
+		const onKey = ( event ) => event.key === 'Escape' && onClose();
+		window.addEventListener( 'keydown', onKey );
+		return () => window.removeEventListener( 'keydown', onKey );
+	}, [ onClose ] );
+
+	const templates = useMemo( () => ( data ? data.templates : [] ), [ data ] );
+	const visible = templates.filter( ( t ) => {
+		const q = search.trim().toLowerCase();
+		return (
+			( category === 'all' || t.category === category ) &&
+			( ! q ||
+				`${ t.title } ${ t.description }`.toLowerCase().includes( q ) )
+		);
+	} );
+
+	const create = async ( template ) => {
+		setBusy( template ? template.id : 'blank' );
+		try {
+			await onCreate( template );
+		} finally {
+			setBusy( null );
+		}
+	};
+
+	const valueCount = ( t ) =>
+		( t.schema.fields || [] ).filter(
+			( f ) =>
+				! [ 'heading', 'image', 'html', 'divider' ].includes( f.type )
+		).length;
+	const presetName = ( t ) =>
+		(
+			presets.find( ( p ) => p.id === ( t.schema.style || {} ).preset ) ||
+			{}
+		).title || '';
+
+	return (
+		<div
+			className="formline-library"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="formline-library-title"
+		>
+			<header className="formline-library__header">
+				<h1 id="formline-library-title" className="formline-display">
+					What are you building?
+				</h1>
+				<div className="formline-library__tools">
+					<SearchControl
+						__nextHasNoMarginBottom
+						label="Search templates"
+						value={ search }
+						onChange={ setSearch }
+					/>
+					<button
+						type="button"
+						className="formline-icon-button"
+						aria-label="Close"
+						onClick={ onClose }
+					>
+						<Icon icon={ closeSmall } size={ 24 } />
+					</button>
+				</div>
+			</header>
+
+			{ error && <p className="formline-warn-box">{ error.message }</p> }
+			{ ! data && ! error && <Spinner /> }
+
+			{ data && (
+				<div className="formline-library__body">
+					<nav
+						className="formline-library__nav"
+						aria-label="Categories"
+					>
+						<button
+							type="button"
+							className={
+								'formline-settings__nav-item' +
+								( category === 'all' ? ' is-active' : '' )
+							}
+							onClick={ () => setCategory( 'all' ) }
+						>
+							All{ ' ' }
+							<span className="formline-mono formline-muted">
+								{ templates.length }
+							</span>
+						</button>
+						{ Object.entries( data.categories ).map(
+							( [ key, label ] ) => {
+								const count = templates.filter(
+									( t ) => t.category === key
+								).length;
+								return (
+									<button
+										key={ key }
+										type="button"
+										className={
+											'formline-settings__nav-item' +
+											( category === key
+												? ' is-active'
+												: '' )
+										}
+										onClick={ () => setCategory( key ) }
+									>
+										{ label }{ ' ' }
+										<span className="formline-mono formline-muted">
+											{ count }
+										</span>
+									</button>
+								);
+							}
+						) }
+					</nav>
+
+					<div className="formline-library__grid">
+						<button
+							type="button"
+							className="formline-template formline-template--blank"
+							onClick={ () => create( null ) }
+							disabled={ !! busy }
+						>
+							<span className="formline-template__thumb formline-template__thumb--blank">
+								<Icon icon={ plus } size={ 32 } />
+							</span>
+							<span className="formline-t-heading">
+								Blank form
+							</span>
+							<span className="formline-secondary">
+								Start from scratch
+							</span>
+						</button>
+						<div
+							className="formline-template formline-template--locked"
+							aria-disabled="true"
+						>
+							<span className="formline-template__thumb formline-template__thumb--blank">
+								<span className="formline-mono">1 → 2 → 3</span>
+							</span>
+							<span className="formline-t-heading">
+								Blank conversational{ ' ' }
+								<span className="formline-pro">Pro</span>
+							</span>
+							<span className="formline-secondary">
+								One question per screen
+							</span>
+						</div>
+						{ visible.map( ( template ) => (
+							<div
+								key={ template.id }
+								className="formline-template"
+							>
+								<Thumb
+									template={ template }
+									presets={ presets }
+								/>
+								<span className="formline-t-heading">
+									{ template.title }{ ' ' }
+									{ template.pro && (
+										<span className="formline-pro">
+											Pro
+										</span>
+									) }
+								</span>
+								<span className="formline-secondary">
+									{ valueCount( template ) } fields
+									{ presetName( template )
+										? ` · ${ presetName( template ) }`
+										: '' }
+								</span>
+								<Button
+									variant="primary"
+									className="formline-template__use"
+									isBusy={ busy === template.id }
+									disabled={ !! busy }
+									onClick={ () => create( template ) }
+								>
+									Use template
+								</Button>
+							</div>
+						) ) }
+						{ visible.length === 0 && (
+							<p className="formline-secondary">
+								No template matches “{ search }”.
+							</p>
+						) }
+					</div>
+				</div>
+			) }
+		</div>
+	);
+}

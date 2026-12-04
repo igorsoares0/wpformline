@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Builder — Style</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+input[type=range]{accent-color:#E0542C}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+
+  <header style="min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <a href="Main.dc.html" aria-label="Back to forms" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 6px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Forms
+    </a>
+    <span style="width: 1px; height: 18px; background: #E7E5E0"></span>
+    <span style="font-weight: 600; padding: 0 8px">Project inquiry</span>
+    <span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: {{ saveColor }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ saveDot }}"></span>{{ saveLabel }}</span>
+    <nav aria-label="Builder sections" style="margin: 0 auto; display: flex; gap: 2px; background: #F1F0EC; padding: 3px; border-radius: 8px">
+      <a href="BuilderFields.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Fields</a>
+      <a href="BuilderStyle.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; color: #1C1B19; background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.08)">Style</a>
+      <a href="BuilderSettings.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Settings</a>
+    </nav>
+    <span style="display: flex; align-items: center; gap: 8px">
+      <button style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px; color: #1C1B19; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Preview</button>
+      <button style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; {{ saveBtnCss }}">Update</button>
+      <button aria-label="More actions" style="width: 32px; height: 32px; border: 0; background: transparent; border-radius: 6px; color: #57544E; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg></button>
+    </span>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+    <!-- Live preview, shown as it sits on a theme page -->
+    <section aria-label="Live preview" style="flex: 999 1 560px; min-width: 0; padding: 18px 24px 48px; display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: center; max-width: 820px; width: 100%; margin: 0 auto 14px; flex-wrap: wrap; gap: 8px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">Live preview · on a page of your theme</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">{{ presetName }} · radius {{ radius }}px · {{ fieldStyleName }}</span>
+      </div>
+      <div style="max-width: 820px; width: 100%; margin: 0 auto; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,27,25,0.05), 0 0 0 1px rgba(28,27,25,0.05)">
+        <!-- faux theme chrome -->
+        <div style="height: 36px; background: #FFFFFF; border-bottom: 1px solid #EFEDE8; display: flex; align-items: center; gap: 18px; padding: 0 18px; font-family: 'Inter', sans-serif; font-size: 12px; color: #5B6661">
+          <span style="font-weight: 600; color: #1F2A26">Northlight Studio</span><span style="margin-left: auto">Work</span><span>Studio</span><span style="color: #1F2A26">Contact</span>
+        </div>
+        <div style="padding: {{ pagePad }}px 24px; {{ pageCss }}">
+          <div style="max-width: 560px; margin: 0 auto; font-family: 'Inter', sans-serif; {{ cardCss }}">
+            <div style="font-family: {{ titleFont }}; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: {{ text }}">Tell us about your project</div>
+            <p style="margin: 8px 0 {{ gapL }}px; font-size: 15px; line-height: 1.5; color: {{ muted }}">We reply within two working days.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: {{ gap }}px">
+              <sc-for list="{{ pfields }}" as="f" hint-placeholder-count="4">
+                <div style="grid-column: span {{ f.span }}">
+                  <div style="font-size: {{ labelSize }}px; font-weight: {{ labelWeight }}; margin-bottom: 7px; color: {{ text }}; {{ labelCase }}">{{ f.label }}</div>
+                  <div style="height: {{ f.h }}px; box-sizing: border-box; display: flex; align-items: {{ f.align }}; justify-content: space-between; padding-top: {{ f.pt }}px; font-size: 15px; color: {{ ph }}; {{ fieldCss }}">
+                    <span>{{ f.ph }}</span>
+                    <sc-if value="{{ f.chev }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ muted }}" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top: {{ gapL }}px; display: flex; justify-content: {{ btnJustify }}">
+              <div style="height: 48px; padding: 0 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; {{ btnCss }}">Send inquiry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style panel -->
+    <aside aria-label="Style controls" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-left: 1px solid #E7E5E0">
+      <div style="padding: 18px 20px 20px; border-bottom: 1px solid #F1EFEB">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px">
+          <span style="font-size: 13px; font-weight: 600">Preset</span>
+          <span style="font-size: 12px; color: #6E6A63">Click to preview</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ presets }}" as="p" hint-placeholder-count="6">
+            <button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; font: inherit">
+              <span style="display: block; height: 72px; border-radius: 8px; padding: 10px; box-sizing: border-box; {{ p.thumbBg }}; {{ p.ring }}">
+                <span style="display: flex; flex-direction: column; gap: 5px; height: 100%; padding: 6px; box-sizing: border-box; {{ p.thumbCard }}">
+                  <span style="height: 7px; width: 60%; border-radius: 2px; background: {{ p.ink }}"></span>
+                  <span style="height: 9px; {{ p.thumbField }}"></span>
+                  <span style="height: 9px; border-radius: {{ p.btnR }}; background: {{ p.primary }}"></span>
+                </span>
+              </span>
+              <span style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #1C1B19; font-weight: {{ p.weight }}">{{ p.name }}<sc-if value="{{ p.pro }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span></sc-if></span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="margin-top: 14px; background: #FAF9F7; border-radius: 8px; padding: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 10px">
+            <span>Switch to <strong style="font-weight: 600">{{ pendingName }}</strong>? You've changed color and corners on this form.</span>
+            <span style="display: flex; gap: 8px">
+              <button onClick="{{ keep }}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: #1C1B19; color: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">Keep my changes</button>
+              <button onClick="{{ reset }}" style="height: 28px; padding: 0 10px; border: 1px solid #E2E0DA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">Use preset as is</button>
+            </span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ proNote }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #57544E">You're previewing a Pro preset. Publishing with it needs Starter or above — <a href="#pro" style="text-decoration: none; font-weight: 500">see plans</a>.</p>
+        </sc-if>
+      </div>
+
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+        <div style="border-bottom: 1px solid #F1EFEB">
+          <button onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}" style="width: 100%; height: 46px; padding: 0 20px; border: 0; background: transparent; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 500; color: #1C1B19; cursor: pointer; text-align: left">
+            <span style="flex: 1">{{ g.title }}</span>
+            <span style="font-size: 12px; font-weight: 400; color: #6E6A63">{{ g.summary }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6A63" stroke-width="2" style="transform: rotate({{ g.rot }}deg)" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+          </button>
+          <sc-if value="{{ g.isColors }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 0 20px 18px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Primary</span>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="5">
+                    <button aria-label="Primary {{ s.hex }}" onClick="{{ s.pick }}" style="width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; background: {{ s.hex }}; {{ s.ring }}"></button>
+                  </sc-for>
+                  <span style="margin-left: auto; font-family: 'Geist Mono', monospace; font-size: 12px; color: #1C1B19; border: 1px solid #E2E0DA; border-radius: 6px; height: 28px; display: flex; align-items: center; padding: 0 8px">{{ primary }}</span>
+                </div>
+              </div>
+              <sc-for list="{{ colorRows }}" as="c" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+                  <span style="width: 18px; height: 18px; border-radius: 4px; background: {{ c.hex }}; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1)"></span>
+                  <span style="flex: 1">{{ c.name }}</span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E6A63">{{ c.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if></sc-if>
+
+          <sc-if value="{{ g.isType }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 20px 18px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Font</span>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                  <span style="height: 28px; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.1); display: flex; align-items: center; justify-content: center; font-size: 12px">Inherit from theme</span>
+                  <span style="height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #57544E">Custom font</span>
+                </div>
+                <span style="font-size: 12px; color: #6E6A63">Matches your site — currently Inter and Source Serif 4.</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Label weight</span>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                  <sc-for list="{{ weights }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="height: 28px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; cursor: pointer; {{ o.css }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if></sc-if>
+
+          <sc-if value="{{ g.isFields }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 0 20px 18px; display: flex; flex-direction: column; gap: 16px">
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{ fieldStyles }}" as="o" hint-placeholder-count="3">
+                  <button onClick="{{ o.pick }}" style="border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; text-align: left">
+                    <span style="display: flex; align-items: center; height: 44px; padding: 0 10px; border-radius: 8px; background: #FAF9F7; {{ o.ring }}"><span style="flex: 1; height: 16px; {{ o.sample }}"></span></span>
+                    <span style="display: block; margin-top: 5px; font-size: 12px; color: #1C1B19">{{ o.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; color: #57544E">Corner radius<span style="font-family: 'Geist Mono', monospace; font-weight: 400; color: #1C1B19">{{ radius }}px</span></span>
+                <input type="range" min="0" max="20" value="{{ radius }}" onChange="{{ onRadius }}" style="width: 100%">
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Spacing</span>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                  <sc-for list="{{ spacings }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="height: 28px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; cursor: pointer; {{ o.css }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px">
+                <span>Labels</span>
+                <span style="color: #57544E">Above field <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+              </div>
+            </div>
+          </sc-if></sc-if>
+
+          <sc-if value="{{ g.isButton }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 20px 18px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Width</span>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                  <sc-for list="{{ btnWidths }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="height: 28px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; cursor: pointer; {{ o.css }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 500; color: #57544E">Style</span>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                  <sc-for list="{{ btnStyles }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="height: 28px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; cursor: pointer; {{ o.css }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <span style="font-size: 12px; color: #6E6A63">Button text is set in <a href="BuilderSettings.dc.html" style="text-decoration: none">Settings › General</a>.</span>
+            </div>
+          </sc-if></sc-if>
+
+          <sc-if value="{{ g.isContainer }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 20px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{ containers }}" as="o" hint-placeholder-count="4">
+                <span style="height: 56px; border-radius: 8px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; {{ o.css }}">
+                  <span style="display: flex; justify-content: space-between">{{ o.label }}<sc-if value="{{ o.pro }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span></sc-if></span>
+                  <span style="color: #6E6A63">{{ o.hint }}</span>
+                </span>
+              </sc-for>
+            </div>
+          </sc-if></sc-if>
+        </div>
+      </sc-for>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = { preset: 'soft', open: { colors: true, fields: true } };
+
+  presetsDef() {
+    return {
+      minimal: { name: 'Minimal', page: 'background: #FFFFFF', card: 'background: transparent', padCard: 0, text: '#1F2A26', muted: '#5B6661', ph: '#75716A', fbg: '#FFFFFF', border: '#CFCBC3', bw: 1, radius: 6, fs: 'outline', primary: '#23483C', btnInk: '#FFFFFF', weight: 500, serif: true },
+      soft: { name: 'Soft Card', page: 'background: #EFEDE7', card: 'background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 18px 40px -16px rgba(31,42,38,0.18)', padCard: 40, cardR: 16, text: '#1F2A26', muted: '#5B6661', ph: '#75716A', fbg: '#F5F4F0', border: '#DAD6CE', bw: 1, radius: 10, fs: 'filled', primary: '#23483C', btnInk: '#FFFFFF', weight: 500, serif: true },
+      bold: { name: 'Bold', pro: true, page: 'background: #F2EFE6', card: 'background: transparent', padCard: 0, text: '#111111', muted: '#3D3D3D', ph: '#6B6B6B', fbg: '#FFFFFF', border: '#111111', bw: 2, radius: 0, fs: 'outline', primary: '#111111', btnInk: '#FFFFFF', weight: 700, upper: true },
+      outline: { name: 'Outline', page: 'background: #FFFFFF', card: 'background: transparent', padCard: 0, text: '#1F2A26', muted: '#5B6661', ph: '#75716A', fbg: 'transparent', border: '#8E9893', bw: 1.5, radius: 0, fs: 'underline', primary: '#23483C', btnInk: '#FFFFFF', weight: 500, btnOutline: true, serif: true },
+      glass: { name: 'Glass', pro: true, page: 'background: radial-gradient(120% 90% at 15% 10%, #6E8C7C 0%, #2F4A41 55%, #1D2E29 100%)', card: 'background: rgba(255,255,255,0.12); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22)', padCard: 36, cardR: 18, text: '#FFFFFF', muted: '#D6E2DC', ph: '#C9D6D0', fbg: 'rgba(255,255,255,0.14)', border: 'rgba(255,255,255,0.35)', bw: 1, radius: 12, fs: 'filled', primary: '#F1E6D2', btnInk: '#1D2E29', weight: 500 },
+      dark: { name: 'Dark', pro: true, page: 'background: #121413', card: 'background: #1B1E1D', padCard: 40, cardR: 14, text: '#ECEDEA', muted: '#A3ABA7', ph: '#8D9591', fbg: '#242827', border: '#343A38', bw: 1, radius: 8, fs: 'filled', primary: '#E7D9C4', btnInk: '#121413', weight: 500 }
+    };
+  }
+
+  renderVals() {
+    const P = this.presetsDef();
+    const st = this.state;
+    const key = st.preset;
+    const p = P[key];
+    const primary = st.primary || p.primary;
+    const radius = st.radius ?? p.radius;
+    const fs = st.fieldStyle || p.fs;
+    const spacing = st.spacing || 'comfortable';
+    const weight = st.weight || p.weight;
+    const btnW = st.btnW || 'full';
+    const btnS = st.btnS || (p.btnOutline ? 'outline' : 'solid');
+    const customized = !!(st.primary || st.radius !== undefined);
+    const gap = { compact: 14, comfortable: 20, airy: 28 }[spacing];
+
+    let fieldCss;
+    if (fs === 'filled') fieldCss = `background: ${p.fbg}; border: 0; border-radius: ${radius}px; padding: 0 14px`;
+    else if (fs === 'outline') fieldCss = `background: ${p.fbg === 'transparent' ? 'transparent' : (key === 'dark' ? '#1B1E1D' : p.fbg)}; border: ${p.bw}px solid ${p.border}; border-radius: ${radius}px; padding: 0 14px`;
+    else fieldCss = `background: transparent; border: 0; border-bottom: 1.5px solid ${p.border}; border-radius: 0; padding: 0 2px`;
+
+    const btnCss = btnS === 'solid'
+      ? `background: ${primary}; color: ${st.primary ? '#FFFFFF' : p.btnInk}; border-radius: ${radius}px; ${btnW === 'full' ? 'width: 100%' : ''}; ${p.upper ? 'text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px' : ''}`
+      : `background: transparent; color: ${primary === '#F1E6D2' || primary === '#E7D9C4' ? primary : primary}; box-shadow: inset 0 0 0 1.5px ${primary}; border-radius: ${radius}px; ${btnW === 'full' ? 'width: 100%' : ''}`;
+
+    const pfields = [
+      { label: 'Full name', ph: 'Jane Cooper', span: 1, h: 46 },
+      { label: 'Work email', ph: 'jane@company.com', span: 1, h: 46 },
+      { label: 'Budget', ph: 'Select a range', span: 2, h: 46, chev: true },
+      { label: 'Project details', ph: 'Goals, audience, links…', span: 2, h: 104, top: true }
+    ].map(f => ({ ...f, align: f.top ? 'flex-start' : 'center', pt: f.top ? 12 : 0, chev: !!f.chev }));
+
+    const presets = Object.entries(P).map(([k, v]) => {
+      const fsT = v.fs === 'filled' ? `border-radius: 2px; background: ${v.fbg === 'transparent' ? '#EEE' : v.fbg}` : v.fs === 'outline' ? `border-radius: 2px; box-shadow: inset 0 0 0 1px ${v.border}; background: ${v.fbg}` : `border-bottom: 1px solid ${v.border}`;
+      return {
+        name: v.name, pro: !!v.pro, on: k === key, weight: k === key ? 600 : 400,
+        thumbBg: v.page, thumbCard: v.card + '; border-radius: 4px', ink: v.text, primary: v.primary, btnR: v.radius ? '2px' : '0',
+        thumbField: fsT,
+        ring: k === key ? 'box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #E0542C' : 'box-shadow: inset 0 0 0 1px rgba(28,27,25,0.08)',
+        pick: () => { if (k === key) return; if (customized) this.setState({ pending: k }); else this.setState({ preset: k, fieldStyle: undefined, dirty: true }); }
+      };
+    });
+
+    const swHexes = [p.primary, '#23483C', '#B5401C', '#2B4C8C', '#1C1B19'].filter((v, i, a) => a.indexOf(v) === i);
+    const swatches = swHexes.map(h => ({ hex: h, ring: h === primary ? 'box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #1C1B19' : 'box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12)', pick: () => this.setState({ primary: h === p.primary ? undefined : h, dirty: true }) }));
+
+    const seg = (opts, cur, set) => opts.map(([k, l]) => ({ label: l, css: k === cur ? 'background: #FFFFFF; color: #1C1B19; box-shadow: 0 1px 2px rgba(28,27,25,0.1)' : 'background: transparent; color: #57544E', pick: () => this.setState({ [set]: k, dirty: true }) }));
+
+    const fsSample = (k) => k === 'filled' ? 'background: #E7E4DD; border-radius: 4px' : k === 'outline' ? 'box-shadow: inset 0 0 0 1.5px #8A867E; border-radius: 4px' : 'border-bottom: 1.5px solid #8A867E';
+    const fieldStyles = [['filled', 'Filled'], ['outline', 'Outline'], ['underline', 'Underline']].map(([k, l]) => ({ label: l, sample: fsSample(k), ring: k === fs ? 'box-shadow: inset 0 0 0 1.5px #E0542C' : 'box-shadow: inset 0 0 0 1px #EFEDE8', pick: () => this.setState({ fieldStyle: k, dirty: true }) }));
+
+    const open = st.open;
+    const tg = (k) => () => this.setState({ open: { ...open, [k]: !open[k] } });
+    const groups = [
+      ['colors', 'Colors', primary.toUpperCase()],
+      ['type', 'Typography', 'Theme fonts'],
+      ['fields', 'Fields', fs[0].toUpperCase() + fs.slice(1)],
+      ['button', 'Button', (btnW === 'full' ? 'Full width' : 'Auto') + ', ' + btnS],
+      ['container', 'Container', key === 'minimal' || key === 'outline' || key === 'bold' ? 'None' : 'Card']
+    ].map(([k, t, s]) => ({ title: t, summary: open[k] ? '' : s, open: !!open[k], rot: open[k] ? 90 : 0, toggle: tg(k), isColors: k === 'colors', isType: k === 'type', isFields: k === 'fields', isButton: k === 'button', isContainer: k === 'container' }));
+
+    const cardType = (key === 'minimal' || key === 'outline' || key === 'bold') ? 'none' : 'card';
+    const containers = [['none', 'None', 'Sits on the page', false], ['card', 'Card', 'Panel with shadow', false], ['split', 'Split', 'Image beside form', true], ['image', 'Background', 'Image with overlay', true]].map(([k, l, h, pro]) => ({ label: l, hint: h, pro, css: k === cardType ? 'box-shadow: inset 0 0 0 1.5px #E0542C; background: #FFFFFF' : 'box-shadow: inset 0 0 0 1px #EFEDE8; background: #FAF9F7' }));
+
+    const dirty = !!st.dirty;
+    return {
+      presetName: p.name, radius, fieldStyleName: fs, primary,
+      pageCss: p.page, pagePad: p.padCard ? 48 : 40,
+      cardCss: `${p.card}; padding: ${p.padCard}px; border-radius: ${p.cardR || 0}px`,
+      titleFont: p.serif ? "'Source Serif 4', Georgia, serif" : "'Inter', sans-serif",
+      text: p.text, muted: p.muted, ph: p.ph,
+      labelWeight: weight, labelSize: p.upper ? 12 : 14, labelCase: p.upper ? 'text-transform: uppercase; letter-spacing: 0.06em' : '',
+      gap, gapL: gap + 6, fieldCss, btnCss, btnJustify: btnW === 'full' ? 'stretch' : 'flex-start',
+      pfields, presets, swatches, groups, fieldStyles, containers,
+      colorRows: [{ name: 'Text', hex: p.text, label: p.text }, { name: 'Field background', hex: p.fbg === 'transparent' ? '#FFFFFF' : p.fbg, label: p.fbg.startsWith('rgba') ? '14% white' : p.fbg }, { name: 'Border', hex: p.border, label: p.border.startsWith('rgba') ? '35% white' : p.border }],
+      weights: seg([[400, 'Regular'], [500, 'Medium'], [700, 'Bold']], weight, 'weight'),
+      spacings: seg([['compact', 'Compact'], ['comfortable', 'Comfortable'], ['airy', 'Airy']], spacing, 'spacing'),
+      btnWidths: seg([['full', 'Full width'], ['auto', 'Fit text']], btnW, 'btnW'),
+      btnStyles: seg([['solid', 'Solid'], ['outline', 'Outline']], btnS, 'btnS'),
+      onRadius: (e) => this.setState({ radius: Number(e.target.value), dirty: true }),
+      pending: !!st.pending, pendingName: st.pending ? P[st.pending].name : '',
+      keep: () => this.setState({ preset: st.pending, pending: null, fieldStyle: undefined, dirty: true }),
+      reset: () => this.setState({ preset: st.pending, pending: null, primary: undefined, radius: undefined, fieldStyle: undefined, dirty: true }),
+      proNote: !!p.pro && !st.pending,
+      saveLabel: dirty ? 'Unsaved changes' : 'Saved', saveDot: dirty ? '#E0542C' : '#2F7A4F', saveColor: dirty ? '#1C1B19' : '#6E6A63',
+      saveBtnCss: dirty ? 'background: #1C1B19; color: #FFFFFF' : 'background: #ECEAE5; color: #6E6A63'
+    };
+  }
+}
+</script>
+</body>
+</html>

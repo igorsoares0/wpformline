@@ -1,0 +1,27 @@
+{
+	"id": "feedback",
+	"title": "Feedback",
+	"category": "survey",
+	"description": "A quick rating with room for comments.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Send feedback" },
+		"style": { "preset": "outline" },
+		"fields": [
+			{ "id": "f_head01", "type": "heading", "title": "How did we do?", "subtitle": "Two minutes of your time helps us a lot." },
+			{ "id": "f_rate01", "type": "radio", "name": "rating", "label": "Overall, how satisfied are you?", "required": true, "options": [
+				{ "label": "Very satisfied", "value": "very_satisfied" },
+				{ "label": "Satisfied", "value": "satisfied" },
+				{ "label": "Neutral", "value": "neutral" },
+				{ "label": "Unsatisfied", "value": "unsatisfied" }
+			] },
+			{ "id": "f_like01", "type": "textarea", "name": "liked", "label": "What did you like?" },
+			{ "id": "f_impr01", "type": "textarea", "name": "improve", "label": "What could we improve?" },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Email", "description": "Optional, if you’d like a reply." }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New feedback: {field:rating}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "Thank you for your feedback!" }
+	}
+}

@@ -1,0 +1,4 @@
+// The preview is the real server-rendered form; clicks shouldn't type into it.
+.formline-block-preview {
+	pointer-events: none;
+}

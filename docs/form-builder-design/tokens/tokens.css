@@ -1,0 +1,89 @@
+/*
+ * Admin UI tokens — Form Builder plugin
+ * Scope everything under .fb-admin so nothing leaks into the rest of wp-admin.
+ * These tokens style the ADMIN only. Front-end forms use their own --fb-* vars
+ * generated from the form's `style` object (see SDD › Estilo e templates).
+ */
+.fb-admin {
+  /* Neutrals */
+  --fb-bg: #F4F3F0;            /* workspace ground */
+  --fb-surface: #FFFFFF;       /* panels, sheets, tables */
+  --fb-surface-2: #FAF9F7;     /* insets, row hover, info boxes */
+  --fb-fill: #F1F0EC;          /* segmented-control track, chips, glyph tiles */
+  --fb-fill-active: #E9E7E2;   /* selected nav item / filter */
+  --fb-line: #E7E5E0;          /* hairlines, panel borders */
+  --fb-line-soft: #F1EFEB;     /* dividers inside panels */
+  --fb-line-input: #E2E0DA;    /* input borders */
+  --fb-ink: #1C1B19;           /* text, primary button, chips on canvas */
+  --fb-ink-2: #57544E;         /* secondary text, labels */
+  --fb-ink-3: #6E6A63;         /* muted text (≥ 4.5:1 on --fb-bg) */
+  --fb-disabled-bg: #ECEAE5;   /* disabled primary button */
+
+  /* Accent (persimmon) — selection, focus, change. Nothing else. */
+  --fb-accent: #E0542C;        /* selection ring, toggles on, unsaved dot */
+  --fb-accent-ink: #B5401C;    /* links, "PRO" labels, text-on-light accent */
+  --fb-accent-ink-hover: #8F2F12;
+  --fb-accent-soft: #FBEAE3;   /* badges, smart-tag chips, unread counts */
+  --fb-accent-tint: rgba(224, 84, 44, 0.035); /* selected field background */
+
+  /* Status */
+  --fb-success: #2F7A4F;       /* saved, active, verified */
+  --fb-pending: #C9A227;       /* saving */
+  --fb-draft: #B9B5AC;         /* draft status dot */
+  --fb-error-line: #F2C7B8;    /* error box ring */
+  --fb-warn-bg: #FBF4E4; --fb-warn-ink: #5C4510;
+
+  /* Type */
+  --fb-font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fb-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fb-text-display: 600 40px/1.05 var(--fb-font);   /* letter-spacing: -0.035em */
+  --fb-text-title: 600 26px/1.2 var(--fb-font);      /* letter-spacing: -0.025em */
+  --fb-text-heading: 600 15px/1.35 var(--fb-font);   /* letter-spacing: -0.01em */
+  --fb-text-body: 400 14px/1.5 var(--fb-font);
+  --fb-text-secondary: 400 13px/1.5 var(--fb-font);
+  --fb-text-label: 500 12px/1.4 var(--fb-font);
+  --fb-text-mono: 400 12px/1.5 var(--fb-font-mono);
+  --fb-text-caps: 600 10px/1 var(--fb-font);         /* letter-spacing: 0.05em; uppercase */
+
+  /* Shape */
+  --fb-radius-xs: 4px;   /* chips, kbd */
+  --fb-radius-sm: 6px;   /* buttons, inputs */
+  --fb-radius-md: 8px;   /* cards inside panels, segmented tracks */
+  --fb-radius-lg: 10px;  /* surfaces */
+  --fb-radius-xl: 12px;  /* dialogs, form sheet */
+
+  /* Space (4px base) */
+  --fb-space-1: 4px;  --fb-space-2: 8px;  --fb-space-3: 12px; --fb-space-4: 16px;
+  --fb-space-5: 20px; --fb-space-6: 24px; --fb-space-8: 32px; --fb-space-12: 48px;
+
+  /* Control sizes */
+  --fb-control-h: 34px;       /* inputs in panels */
+  --fb-control-h-sm: 28px;    /* segmented options */
+  --fb-button-h: 32px;        /* toolbar buttons */
+  --fb-button-h-lg: 36px;     /* page-level buttons */
+  --fb-toolbar-h: 52px;       /* builder top bar */
+  --fb-panel-w: 340px;        /* properties panel */
+
+  /* Elevation */
+  --fb-ring: 0 0 0 1px rgba(28, 27, 25, 0.05);
+  --fb-sheet: 0 1px 2px rgba(28, 27, 25, 0.05), 0 12px 32px -12px rgba(28, 27, 25, 0.12);
+  --fb-float: 0 24px 60px -12px rgba(28, 27, 25, 0.28), 0 0 0 1px rgba(28, 27, 25, 0.06);
+  --fb-selection: 0 0 0 1.5px var(--fb-accent);
+
+  /* Motion */
+  --fb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --fb-dur-fast: 120ms; --fb-dur: 150ms; --fb-dur-slow: 220ms;
+
+  /* Hand the accent to @wordpress/components.
+     Verify these variable names against your installed @wordpress/components version. */
+  --wp-admin-theme-color: var(--fb-accent);
+  --wp-components-color-accent: var(--fb-accent);
+
+  font: var(--fb-text-body);
+  color: var(--fb-ink);
+  background: var(--fb-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-admin { --fb-dur-fast: 0ms; --fb-dur: 0ms; --fb-dur-slow: 0ms; }
+}

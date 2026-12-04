@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+@keyframes fbpulse{0%,100%{opacity:1}50%{opacity:0.55}}
+@media (prefers-reduced-motion: reduce){.fb-sk{animation:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; padding: 48px clamp(16px, 4vw, 56px) 72px; box-sizing: border-box">
+  <div style="max-width: 1320px; margin: 0 auto">
+    <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.03em">States</h1>
+    <p style="margin: 8px 0 36px; color: #6E6A63; max-width: 620px">Every screen has an answer for “nothing here yet”, “still loading” and “something went wrong”. Copy is calm, specific, and always offers the next step.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 40px 28px">
+
+      <!-- 1 Empty builder -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+          <div style="width: 100%; max-width: 360px; background: #FFFFFF; border-radius: 10px; padding: 36px 24px; text-align: center; box-shadow: 0 12px 32px -14px rgba(28,27,25,0.2)">
+            <div style="display: flex; justify-content: center; gap: 4px; margin-bottom: 18px" aria-hidden="true">
+              <span style="width: 64px; height: 8px; border-radius: 3px; background: #E7E4DD"></span><span style="width: 36px; height: 8px; border-radius: 3px; background: #E0542C"></span>
+            </div>
+            <div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Start with a field</div>
+            <p style="margin: 6px 0 18px; color: #6E6A63; font-size: 13px">Most contact forms begin with these three.</p>
+            <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap">
+              <button style="height: 32px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px">+ Name</button>
+              <button style="height: 32px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px">+ Email</button>
+              <button style="height: 32px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px">+ Message</button>
+            </div>
+            <div style="margin-top: 14px; font-size: 12px; color: #6E6A63">or press <span style="font-family: 'Geist Mono', monospace; border: 1px solid #E2E0DA; border-radius: 4px; padding: 0 5px">/</span> to browse all fields</div>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Empty builder.</span> <span style="color: #6E6A63">One-click starters, the picker one key away.</span></figcaption>
+      </figure>
+
+      <!-- 2 Save states -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+          <div style="height: 44px; background: #FFFFFF; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; gap: 10px; font-size: 13px"><span style="font-weight: 600">Project inquiry</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6E6A63"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2F7A4F"></span>Saved</span><span style="margin-left: auto; height: 28px; padding: 0 12px; border-radius: 6px; background: #ECEAE5; color: #6E6A63; display: flex; align-items: center; font-size: 12px">Update</span></div>
+          <div style="height: 44px; background: #FFFFFF; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; gap: 10px; font-size: 13px"><span style="font-weight: 600">Project inquiry</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E0542C"></span>Unsaved changes</span><span style="margin-left: auto; height: 28px; padding: 0 12px; border-radius: 6px; background: #1C1B19; color: #FFFFFF; display: flex; align-items: center; font-size: 12px">Update</span></div>
+          <div style="height: 44px; background: #FFFFFF; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; gap: 10px; font-size: 13px"><span style="font-weight: 600">Project inquiry</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6E6A63"><span class="fb-sk" style="width: 6px; height: 6px; border-radius: 50%; background: #C9A227; animation: fbpulse 1.2s ease-in-out infinite"></span>Saving…</span><span style="margin-left: auto; height: 28px; padding: 0 12px; border-radius: 6px; background: #1C1B19; color: #FFFFFF; opacity: 0.6; display: flex; align-items: center; font-size: 12px">Updating…</span></div>
+          <div role="alert" style="background: #FFFFFF; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; box-shadow: inset 0 0 0 1px #F2C7B8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B5401C" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg><span style="flex: 1"><span style="font-weight: 500">Couldn't save.</span> <span style="color: #57544E">You're offline — changes are kept in this tab.</span></span><button style="border: 0; background: none; font: inherit; font-size: 13px; color: #B5401C; font-weight: 500; cursor: pointer">Retry</button></div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Save feedback.</span> <span style="color: #6E6A63">The button only wakes up when there's something to save.</span></figcaption>
+      </figure>
+
+      <!-- 3 Loading entries -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box">
+          <div style="background: #FFFFFF; border-radius: 10px; height: 100%; padding: 8px 16px; box-sizing: border-box; display: flex; flex-direction: column" aria-busy="true" aria-label="Loading entries">
+            <sc-for list="{{ sk }}" as="s" hint-placeholder-count="6">
+              <div style="height: 40px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #F3F1ED">
+                <span class="fb-sk" style="width: 16px; height: 16px; border-radius: 4px; background: #EFEDE8; animation: fbpulse 1.4s ease-in-out infinite"></span>
+                <span class="fb-sk" style="height: 10px; border-radius: 3px; background: #EFEDE8; width: {{ s.a }}%; animation: fbpulse 1.4s ease-in-out infinite"></span>
+                <span class="fb-sk" style="height: 10px; border-radius: 3px; background: #F3F1ED; width: {{ s.b }}%; animation: fbpulse 1.4s ease-in-out infinite"></span>
+                <span class="fb-sk" style="margin-left: auto; height: 10px; width: 48px; border-radius: 3px; background: #F3F1ED; animation: fbpulse 1.4s ease-in-out infinite"></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Loading entries.</span> <span style="color: #6E6A63">Skeleton rows keep the table's shape; no spinners.</span></figcaption>
+      </figure>
+
+      <!-- 4 Empty entries -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box">
+          <div style="background: #FFFFFF; border-radius: 10px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px">
+            <div style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">No entries yet</div>
+            <p style="margin: 6px 0 18px; color: #6E6A63; font-size: 13px; max-width: 280px">“Customer feedback (NPS)” is still a draft. Publish it, then share it in one of these ways.</p>
+            <div style="display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 300px">
+              <span style="height: 34px; border-radius: 6px; background: #FAF9F7; display: flex; align-items: center; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px">[fb_form id="55"]<a href="#copy" style="margin-left: auto; font-family: 'Geist', sans-serif; text-decoration: none">Copy</a></span>
+              <span style="height: 34px; border-radius: 6px; background: #FAF9F7; display: flex; align-items: center; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px">/form/customer-feedback<a href="#open" style="margin-left: auto; font-family: 'Geist', sans-serif; text-decoration: none">Open</a></span>
+            </div>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">No entries.</span> <span style="color: #6E6A63">Turns an empty table into a way to get the first one.</span></figcaption>
+      </figure>
+
+      <!-- 5 Load error -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box">
+          <div role="alert" style="background: #FFFFFF; border-radius: 10px; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 28px">
+            <div style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">This form couldn't be loaded</div>
+            <p style="margin: 6px 0 14px; color: #57544E; font-size: 13px; line-height: 1.5">WordPress answered with a permissions error. Your session may have expired, or a security plugin is blocking the REST API.</p>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63; background: #FAF9F7; border-radius: 6px; padding: 8px 10px; margin-bottom: 18px">GET /wp-json/fb/v1/forms/42 → 403 rest_forbidden</span>
+            <div style="display: flex; gap: 8px"><button style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: #1C1B19; color: #FFFFFF; font: inherit; font-size: 13px">Try again</button><button style="height: 32px; padding: 0 14px; border: 1px solid #E2E0DA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px">Copy details</button></div>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Load error.</span> <span style="color: #6E6A63">Plain cause first, the technical line for support second.</span></figcaption>
+      </figure>
+
+      <!-- 6 Logic validation -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+          <div style="width: 100%; max-width: 340px; background: #FFFFFF; border-radius: 10px; padding: 18px; box-shadow: 0 12px 32px -14px rgba(28,27,25,0.2); display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 13px; font-weight: 500">After question 4</span>
+            <div style="border-radius: 8px; background: #FDF3EF; box-shadow: inset 0 0 0 1px #F2C7B8; padding: 10px 12px; font-size: 13px; line-height: 1.6"><span style="color: #6E6A63">If</span> Budget <span style="color: #6E6A63">is</span> <span style="font-weight: 500">Under $10k</span><br><span style="color: #6E6A63">go to</span> <span style="text-decoration: line-through; color: #6E6A63">2 · Work email</span></div>
+            <span style="font-size: 12px; line-height: 1.5; color: #8F2F12">Jumps can't go back to an earlier question. Pick a question after 4, or an ending.</span>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Inline validation.</span> <span style="color: #6E6A63">Caught on save, explained where it happened.</span></figcaption>
+      </figure>
+
+      <!-- 7 Upgrade -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: rgba(28,27,25,0.32); padding: 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+          <div role="dialog" aria-label="Conditional logic is in Pro" style="width: 100%; max-width: 360px; background: #FFFFFF; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px -12px rgba(28,27,25,0.4)">
+            <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #B5401C">STARTER AND UP</span>
+            <div style="margin-top: 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em">Show fields only when they matter</div>
+            <p style="margin: 6px 0 16px; color: #57544E; font-size: 13px; line-height: 1.5">Conditional logic hides questions that don't apply, so forms feel shorter. Your forms and entries stay exactly as they are.</p>
+            <div style="display: flex; gap: 8px"><a href="#pro" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #1C1B19; color: #FFFFFF; font-size: 13px; text-decoration: none; display: flex; align-items: center">Compare plans</a><button style="height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 13px; color: #57544E">Not now</button></div>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Pro feature.</span> <span style="color: #6E6A63">Opens only when the user reaches for it. No banners, no nags.</span></figcaption>
+      </figure>
+
+      <!-- 8 Toast -->
+      <figure style="margin: 0">
+        <div style="height: 300px; border-radius: 10px; background: #ECEAE5; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px">
+          <div role="status" style="height: 40px; padding: 0 6px 0 14px; border-radius: 8px; background: #1C1B19; color: #FFFFFF; display: flex; align-items: center; gap: 12px; font-size: 13px; box-shadow: 0 10px 24px -8px rgba(28,27,25,0.4)">“Budget” deleted<button style="height: 28px; padding: 0 10px; border: 0; border-radius: 5px; background: #33312D; color: #FFFFFF; font: inherit; font-size: 12px">Undo</button></div>
+          <div role="status" style="height: 40px; padding: 0 14px; border-radius: 8px; background: #1C1B19; color: #FFFFFF; display: flex; align-items: center; gap: 10px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FD3B4" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Published · live at /form/project-inquiry</div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 13px"><span style="font-weight: 600">Toasts.</span> <span style="color: #6E6A63">Destructive actions are undoable instead of confirmed.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { sk: [[28, 34], [22, 40], [30, 26], [18, 38], [26, 30], [24, 36]].map(([a, b]) => ({ a, b })) };
+  }
+}
+</script>
+</body>
+</html>

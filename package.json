@@ -1,0 +1,51 @@
+{
+	"name": "formline",
+	"private": true,
+	"description": "WordPress form builder plugin.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:destroy": "wp-env destroy",
+		"cli": "wp-env run cli --env-cwd=wp-content/plugins/formline",
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/formline vendor/bin/phpunit",
+		"build": "npm run build:admin && npm run build:block",
+		"start": "wp-scripts start admin/src/index.js --output-path=build/admin",
+		"test:js": "wp-scripts test-unit-js admin/src",
+		"lint:js": "wp-scripts lint-js admin/src blocks/form/src",
+		"build:admin": "wp-scripts build admin/src/index.js --output-path=build/admin",
+		"build:block": "wp-scripts build --webpack-src-dir=blocks/form/src --output-path=build/block",
+		"test:e2e": "node tests/e2e/smoke.mjs"
+	},
+	"devDependencies": {
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
+		"@fontsource-variable/geist": "^5.3.0",
+		"@fontsource-variable/geist-mono": "^5.3.0",
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/block-editor": "^20.2.0",
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/compose": "^9.3.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/env": "^10.0.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/server-side-render": "^7.3.0",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	},
+	"files": [
+		"formline.php",
+		"uninstall.php",
+		"readme.txt",
+		"includes",
+		"assets",
+		"build",
+		"languages",
+		"admin/src",
+		"blocks/form/src"
+	]
+}

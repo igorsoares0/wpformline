@@ -1,0 +1,278 @@
+/*
+ * Base form styles. Everything is scoped with :where() so themes win on specificity,
+ * and every visual value goes through a --formline-* custom property.
+ */
+
+:where(.formline-form-wrap) {
+	--formline-primary: #2271b1;
+	--formline-primary-contrast: #fff;
+	--formline-text: inherit;
+	--formline-muted: color-mix(in srgb, currentColor 65%, transparent);
+	--formline-error: #b32d2e;
+	--formline-success: #00753a;
+	--formline-field-bg: #fff;
+	--formline-border: #8c8f94;
+	--formline-radius: 6px;
+	--formline-gap: 1rem;
+	--formline-padding-y: 0.6em;
+	--formline-padding-x: 0.75em;
+	--formline-font: inherit;
+	--formline-label-weight: 600;
+	--formline-shadow: none;
+	--formline-container-padding: 32px;
+
+	color: var(--formline-text);
+	font-family: var(--formline-font);
+}
+
+:where(.formline-form-wrap) :where(.formline-fields) {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--formline-gap);
+}
+
+:where(.formline-form-wrap) :where(.formline-field) {
+	grid-column: span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+	min-width: 0;
+}
+
+@media (min-width: 600px) {
+	:where(.formline-form-wrap) :where(.formline-w-1-2) { grid-column: span 3; }
+	:where(.formline-form-wrap) :where(.formline-w-1-3) { grid-column: span 2; }
+	:where(.formline-form-wrap) :where(.formline-w-2-3) { grid-column: span 4; }
+}
+
+:where(.formline-form-wrap) :where(.formline-label) {
+	font-weight: var(--formline-label-weight);
+	padding: 0;
+}
+
+:where(.formline-form-wrap) :where(.formline-required) {
+	color: var(--formline-error);
+	margin-inline-start: 0.2em;
+}
+
+:where(.formline-form-wrap) :where(.formline-input) {
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--formline-padding-y) var(--formline-padding-x);
+	font: inherit;
+	color: inherit;
+	background: var(--formline-field-bg);
+	border: 1px solid var(--formline-border);
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-form-wrap) :where(.formline-input:focus-visible, .formline-choice-input:focus-visible, .formline-submit:focus-visible) {
+	outline: 2px solid var(--formline-primary);
+	outline-offset: 1px;
+}
+
+:where(.formline-form-wrap) :where(.formline-choices) {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+}
+
+:where(.formline-form-wrap) :where(.formline-choices legend) {
+	margin-bottom: 0.35em;
+}
+
+:where(.formline-form-wrap) :where(.formline-choice) {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	cursor: pointer;
+}
+
+:where(.formline-form-wrap) :where(.formline-choice-input) {
+	accent-color: var(--formline-primary);
+	margin: 0;
+}
+
+:where(.formline-form-wrap) :where(.formline-description) {
+	margin: 0;
+	font-size: 0.875em;
+	color: var(--formline-muted);
+}
+
+:where(.formline-form-wrap) :where(.formline-error) {
+	margin: 0;
+	font-size: 0.875em;
+	color: var(--formline-error);
+}
+
+:where(.formline-form-wrap) :where(.formline-field.is-invalid .formline-input) {
+	border-color: var(--formline-error);
+}
+
+:where(.formline-form-wrap) :where(.formline-divider) {
+	width: 100%;
+	border: 0;
+	border-top: 1px solid var(--formline-border);
+	margin: 0.5em 0;
+}
+
+:where(.formline-form-wrap) :where(.formline-actions) {
+	margin-top: var(--formline-gap);
+}
+
+:where(.formline-form-wrap) :where(.formline-submit) {
+	padding: 0.7em 1.4em;
+	font: inherit;
+	font-weight: 600;
+	color: var(--formline-primary-contrast);
+	background: var(--formline-primary);
+	border: 0;
+	border-radius: var(--formline-radius);
+	cursor: pointer;
+}
+
+:where(.formline-form-wrap) :where(.formline-submit[disabled]) {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+:where(.formline-form-wrap) :where(.formline-notice:empty) {
+	display: none;
+}
+
+:where(.formline-form-wrap) :where(.formline-notice) {
+	margin-bottom: var(--formline-gap);
+	padding: 0.75em 1em;
+	border-radius: var(--formline-radius);
+	border-inline-start: 4px solid var(--formline-error);
+	background: color-mix(in srgb, var(--formline-error) 8%, transparent);
+}
+
+:where(.formline-form-wrap) :where(.formline-confirmation) {
+	padding: 1em 1.25em;
+	border-radius: var(--formline-radius);
+	border-inline-start: 4px solid var(--formline-success);
+	background: color-mix(in srgb, var(--formline-success) 8%, transparent);
+}
+
+/* ---- Style modifiers (from the form's `style` object) ---------------------------------- */
+
+/* Container: card. */
+:where(.formline-container-card) {
+	padding: var(--formline-container-padding, 32px);
+	background: #fff;
+	border-radius: calc(var(--formline-radius) + 6px);
+	box-shadow: var(--formline-shadow, none);
+}
+
+:where(.formline-container-card.formline-preset-outline) {
+	border: 1.5px solid var(--formline-border);
+}
+
+/* Field styles. */
+:where(.formline-fields-filled) :where(.formline-input) {
+	border-color: transparent;
+}
+
+:where(.formline-fields-filled) :where(.formline-input:focus) {
+	border-color: var(--formline-primary);
+}
+
+:where(.formline-fields-underline) :where(.formline-input) {
+	padding-inline: 0;
+	background: transparent;
+	border-width: 0 0 1.5px;
+	border-radius: 0;
+}
+
+:where(.formline-fields-outline) :where(.formline-input) {
+	border-width: 1.5px;
+}
+
+/* Buttons. */
+:where(.formline-button-full) :where(.formline-submit) {
+	width: 100%;
+}
+
+:where(.formline-button-outline) :where(.formline-submit) {
+	color: var(--formline-primary);
+	background: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--formline-primary);
+}
+
+/* ---- Layout blocks --------------------------------------------------------------------- */
+
+:where(.formline-form-wrap) :where(.formline-heading) {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+}
+
+:where(.formline-form-wrap) :where(.formline-heading.formline-align-center) {
+	align-items: center;
+	text-align: center;
+}
+
+:where(.formline-form-wrap) :where(.formline-heading__title) {
+	margin: 0;
+	font-size: 1.6em;
+	line-height: 1.2;
+}
+
+:where(.formline-form-wrap) :where(h3.formline-heading__title) {
+	font-size: 1.25em;
+}
+
+:where(.formline-form-wrap) :where(.formline-heading__subtitle) {
+	margin: 0;
+	color: var(--formline-muted);
+}
+
+:where(.formline-form-wrap) :where(.formline-heading__image) {
+	max-width: 160px;
+	height: auto;
+	margin-bottom: 0.5em;
+}
+
+:where(.formline-form-wrap) :where(.formline-image) {
+	margin: 0;
+}
+
+:where(.formline-form-wrap) :where(.formline-image__img) {
+	display: block;
+	width: var(--formline-image-width, 100%);
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-form-wrap) :where(.formline-image.formline-align-center .formline-image__img) {
+	margin-inline: auto;
+}
+
+:where(.formline-form-wrap) :where(.formline-image.formline-align-right .formline-image__img) {
+	margin-inline-start: auto;
+}
+
+:where(.formline-form-wrap) :where(.formline-image__caption) {
+	margin-top: 0.4em;
+	font-size: 0.875em;
+	color: var(--formline-muted);
+	text-align: center;
+}
+
+:where(.formline-form-wrap) :where(.formline-captcha) {
+	margin-top: var(--formline-gap);
+}
+
+/* Honeypot: visually removed but still in the DOM for bots. */
+.formline-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}

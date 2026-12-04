@@ -1,0 +1,2192 @@
+// Admin app styles. Everything is scoped under .formline-admin (tokens from the design handoff).
+@use "tokens";
+
+// ---------------------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------------------
+#wpbody-content .formline-admin {
+	background: transparent;
+}
+
+.formline-admin {
+	-webkit-font-smoothing: antialiased;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--formline-accent);
+		outline-offset: 2px;
+	}
+
+	a {
+		color: var(--formline-accent-ink);
+	}
+
+	kbd {
+		display: inline-block;
+		min-width: 18px;
+		padding: 1px 5px;
+		font: var(--formline-text-mono);
+		font-size: 11px;
+		line-height: 16px;
+		color: var(--formline-ink-2);
+		text-align: center;
+		background: var(--formline-surface);
+		border: 1px solid var(--formline-line-input);
+		border-radius: var(--formline-radius-xs);
+	}
+}
+
+.formline-mono {
+	font: var(--formline-text-mono);
+	font-family: var(--formline-font-mono);
+}
+
+.formline-muted {
+	color: var(--formline-ink-3);
+}
+
+.formline-display {
+	margin: 0;
+	font: var(--formline-text-display);
+	letter-spacing: -0.035em;
+	color: var(--formline-ink);
+}
+
+.formline-title {
+	margin: 0 0 var(--formline-space-5);
+	font: var(--formline-text-title);
+	letter-spacing: -0.025em;
+	color: var(--formline-ink);
+}
+
+.formline-t-heading {
+	margin: 0;
+	font: var(--formline-text-heading);
+	letter-spacing: -0.01em;
+	color: var(--formline-ink);
+}
+
+.formline-secondary,
+.formline-help {
+	margin: 0;
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-3);
+}
+
+.formline-caps {
+	margin: 0 0 var(--formline-space-2);
+	font: var(--formline-text-caps);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--formline-ink-3);
+}
+
+.formline-pro {
+	font: var(--formline-text-caps);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--formline-accent-ink);
+}
+
+.formline-label-text {
+	margin: 0 0 var(--formline-space-2);
+	font: var(--formline-text-label);
+	color: var(--formline-ink-2);
+}
+
+.formline-glyph {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	font: 500 11px/1 var(--formline-font-mono);
+	color: var(--formline-ink);
+	background: var(--formline-fill);
+	border-radius: var(--formline-radius-sm);
+
+	&.is-dark {
+		color: var(--formline-surface);
+		background: var(--formline-ink);
+	}
+}
+
+.formline-dot {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--formline-draft);
+}
+
+.formline-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: var(--formline-ink-2);
+	background: none;
+	border: 0;
+	border-radius: var(--formline-radius-sm);
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		color: var(--formline-ink);
+		background: var(--formline-fill);
+	}
+
+	&:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+}
+
+.formline-link-button {
+	padding: 0;
+	font: inherit;
+	color: var(--formline-ink-2);
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--formline-ink);
+	}
+}
+
+.formline-accent-link {
+	color: var(--formline-accent-ink);
+
+	&:hover {
+		color: var(--formline-accent-ink-hover);
+	}
+}
+
+.formline-chip-button {
+	height: 32px;
+	padding: 0 var(--formline-space-3);
+	font: 500 13px/1 var(--formline-font);
+	color: var(--formline-ink);
+	background: var(--formline-surface);
+	border: 1px solid var(--formline-line-input);
+	border-radius: var(--formline-radius-sm);
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--formline-ink-3);
+	}
+}
+
+// ---------------------------------------------------------------------------------------
+// @wordpress/components restyles (scoped)
+// ---------------------------------------------------------------------------------------
+.formline-admin {
+	.components-button {
+		font-family: var(--formline-font);
+		border-radius: var(--formline-radius-sm);
+	}
+
+	.components-button.is-primary {
+		height: var(--formline-button-h);
+		padding: 0 var(--formline-space-4);
+		font-weight: 500;
+		color: #fff;
+		background: var(--formline-ink);
+
+		&:hover:not(:disabled):not([aria-disabled="true"]) {
+			background: #000;
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			color: var(--formline-ink-3);
+			background: var(--formline-disabled-bg);
+			opacity: 1;
+		}
+
+		&.is-destructive {
+			background: #b32d2e;
+		}
+	}
+
+	.components-button.is-secondary {
+		color: var(--formline-ink);
+		box-shadow: inset 0 0 0 1px var(--formline-line-input);
+		background: var(--formline-surface);
+
+		&:hover:not(:disabled) {
+			box-shadow: inset 0 0 0 1px var(--formline-ink-3);
+			color: var(--formline-ink);
+		}
+	}
+
+	.components-button.formline-button-lg {
+		height: var(--formline-button-h-lg);
+	}
+
+	.components-base-control__label,
+	.components-input-control__label,
+	.components-toggle-group-control .components-base-control__label {
+		margin-bottom: 6px;
+		font: var(--formline-text-label);
+		text-transform: none;
+		color: var(--formline-ink-2);
+	}
+
+	.components-base-control__help {
+		margin-top: 6px;
+		font: var(--formline-text-secondary);
+		font-size: 12px;
+		color: var(--formline-ink-3);
+	}
+
+	.components-text-control__input,
+	.components-textarea-control__input,
+	.components-select-control__input,
+	.formline-input-text {
+		min-height: var(--formline-control-h);
+		height: auto;
+		padding: 6px 10px;
+		font: var(--formline-text-body);
+		color: var(--formline-ink);
+		background: var(--formline-surface);
+		border: 1px solid var(--formline-line-input);
+		border-radius: var(--formline-radius-sm);
+		box-shadow: none;
+
+		&:focus {
+			border-color: var(--formline-accent);
+			box-shadow: 0 0 0 1px var(--formline-accent);
+			outline: none;
+		}
+	}
+
+	.formline-mono-input input,
+	.formline-mono-input textarea {
+		font: var(--formline-text-mono);
+		font-size: 13px;
+	}
+
+	.components-toggle-control .components-form-toggle.is-checked .components-form-toggle__track {
+		background: var(--formline-accent);
+		border-color: var(--formline-accent);
+	}
+
+	.components-toggle-control .components-toggle-control__label,
+	.components-toggle-control label {
+		font: var(--formline-text-body);
+		color: var(--formline-ink);
+	}
+
+	// Segmented control: fill track, white raised pill.
+	.components-toggle-group-control {
+		min-height: 32px;
+		background: var(--formline-fill);
+		border: 0;
+		border-radius: var(--formline-radius-md);
+		padding: 2px;
+
+		&::before {
+			background: var(--formline-surface);
+			border-radius: var(--formline-radius-sm);
+			box-shadow: 0 1px 2px rgba(28, 27, 25, 0.1), var(--formline-ring);
+		}
+
+		button {
+			font: 500 13px/1 var(--formline-font);
+			color: var(--formline-ink-2);
+
+			&[aria-checked="true"],
+			&[data-active-item] {
+				color: var(--formline-ink);
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------
+// Forms list (inside wp-admin)
+// ---------------------------------------------------------------------------------------
+.formline-page {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: var(--formline-space-8) var(--formline-space-6) var(--formline-space-12);
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--formline-space-4);
+		align-items: flex-end;
+		justify-content: space-between;
+		margin-bottom: var(--formline-space-6);
+
+		.formline-secondary {
+			margin-top: var(--formline-space-2);
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+
+		.components-search-control {
+			width: 240px;
+		}
+	}
+
+	&__foot {
+		margin-top: var(--formline-space-4);
+	}
+}
+
+// Our variables live under .formline-admin, so the page ground uses the literal token value.
+body.toplevel_page_formline-forms,
+body.formline_page_formline-entries,
+body.formline_page_formline-settings {
+	background: #f4f3f0;
+}
+
+.formline-filters {
+	display: flex;
+	gap: var(--formline-space-1);
+	margin-bottom: var(--formline-space-3);
+}
+
+.formline-filter {
+	height: 30px;
+	padding: 0 var(--formline-space-3);
+	font: 500 13px/1 var(--formline-font);
+	color: var(--formline-ink-2);
+	background: none;
+	border: 0;
+	border-radius: var(--formline-radius-sm);
+	cursor: pointer;
+
+	.formline-mono {
+		margin-left: 4px;
+		color: var(--formline-ink-3);
+	}
+
+	&.is-active {
+		color: var(--formline-ink);
+		background: var(--formline-fill-active);
+	}
+}
+
+.formline-surface {
+	background: var(--formline-surface);
+	border-radius: var(--formline-radius-lg);
+	box-shadow: var(--formline-ring);
+}
+
+.formline-table-wrap {
+	overflow-x: auto;
+}
+
+.formline-table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+
+	th {
+		padding: var(--formline-space-3) var(--formline-space-5);
+		font: var(--formline-text-label);
+		color: var(--formline-ink-3);
+		text-align: left;
+		border-bottom: 1px solid var(--formline-line);
+	}
+
+	td {
+		padding: var(--formline-space-4) var(--formline-space-5);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--formline-line-soft);
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr:hover td {
+		background: var(--formline-surface-2);
+	}
+
+	.formline-num {
+		text-align: right;
+	}
+
+	.formline-row-link {
+		color: var(--formline-ink);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.formline-secondary {
+		margin-top: 2px;
+
+		code {
+			padding: 0;
+			font-size: 12px;
+			background: none;
+		}
+	}
+
+	.formline-row-actions {
+		width: 48px;
+		text-align: right;
+		opacity: 0.35;
+	}
+
+	tr:hover .formline-row-actions,
+	.formline-row-actions:focus-within {
+		opacity: 1;
+	}
+}
+
+.formline-status {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-2);
+
+	&.is-publish .formline-dot {
+		background: var(--formline-success);
+	}
+}
+
+.formline-empty-row {
+	padding: var(--formline-space-12) var(--formline-space-5) !important;
+	text-align: center;
+
+	.formline-secondary {
+		margin: var(--formline-space-1) 0 var(--formline-space-4);
+	}
+}
+
+.formline-skeleton {
+	display: block;
+	height: 36px;
+	background: linear-gradient(90deg, var(--formline-fill) 0%, var(--formline-surface-2) 50%, var(--formline-fill) 100%);
+	background-size: 200% 100%;
+	border-radius: var(--formline-radius-sm);
+	animation: formline-shimmer 1.2s linear infinite;
+}
+
+@keyframes formline-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+// ---------------------------------------------------------------------------------------
+// Builder: full screen over wp-admin
+// ---------------------------------------------------------------------------------------
+body.formline-is-builder {
+	overflow: hidden;
+
+	#formline-admin-root {
+		position: fixed;
+		inset: 0;
+		z-index: 100000;
+	}
+}
+
+.formline-builder {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	font: var(--formline-text-body);
+	color: var(--formline-ink);
+	background: var(--formline-bg);
+
+	&--center {
+		align-items: center;
+		justify-content: center;
+	}
+}
+
+.formline-load-error {
+	display: grid;
+	gap: var(--formline-space-4);
+	max-width: 520px;
+	padding: var(--formline-space-6);
+}
+
+// Toolbar
+.formline-toolbar {
+	display: grid;
+	flex: none;
+	grid-template-columns: 1fr auto 1fr;
+	gap: var(--formline-space-4);
+	align-items: center;
+	height: var(--formline-toolbar-h);
+	padding: 0 var(--formline-space-4);
+	background: var(--formline-surface);
+	border-bottom: 1px solid var(--formline-line);
+
+	&__left,
+	&__right {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+		min-width: 0;
+	}
+
+	&__right {
+		justify-content: flex-end;
+	}
+
+	&__divider {
+		width: 1px;
+		height: 20px;
+		background: var(--formline-line);
+	}
+}
+
+.formline-back {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	flex: none;
+	color: var(--formline-ink-2) !important;
+	text-decoration: none;
+
+	&:hover {
+		color: var(--formline-ink) !important;
+	}
+}
+
+.formline-title-input {
+	min-width: 80px;
+	max-width: 280px;
+	height: 32px;
+	padding: 0 8px;
+	font: var(--formline-text-heading);
+	letter-spacing: -0.01em;
+	color: var(--formline-ink);
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--formline-radius-sm);
+	field-sizing: content;
+
+	&:hover {
+		border-color: var(--formline-line-input);
+	}
+
+	&:focus {
+		border-color: var(--formline-accent);
+		outline: none;
+	}
+}
+
+.formline-save-status {
+	display: inline-flex;
+	flex: none;
+	gap: 6px;
+	align-items: center;
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-3);
+
+	&.is-saved .formline-dot,
+	&.is-savedNow .formline-dot {
+		background: var(--formline-success);
+	}
+
+	&.is-dirty .formline-dot,
+	&.is-error .formline-dot {
+		background: var(--formline-accent);
+	}
+
+	&.is-error {
+		color: var(--formline-accent-ink);
+	}
+
+	&.is-saving .formline-dot {
+		background: var(--formline-pending);
+		animation: formline-pulse 1s ease-in-out infinite;
+	}
+}
+
+@keyframes formline-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+.formline-badge {
+	flex: none;
+	height: 22px;
+	padding: 0 8px;
+	font: var(--formline-text-caps);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--formline-ink-2);
+	background: var(--formline-fill);
+	border: 0;
+	border-radius: var(--formline-radius-xs);
+	cursor: pointer;
+}
+
+.formline-save-error {
+	flex: none;
+	padding: var(--formline-space-3) var(--formline-space-4) 0;
+}
+
+.formline-error-box {
+	padding: var(--formline-space-4);
+	background: var(--formline-surface);
+	border-radius: var(--formline-radius-md);
+	box-shadow: 0 0 0 1px var(--formline-error-line);
+
+	&__message {
+		margin: 0 0 var(--formline-space-2);
+		font-weight: 500;
+	}
+
+	&__details {
+		margin: 0 0 var(--formline-space-2) var(--formline-space-4);
+		list-style: disc;
+		color: var(--formline-ink-2);
+	}
+
+	&__technical {
+		display: block;
+		margin-bottom: var(--formline-space-3);
+		padding: 0;
+		font: var(--formline-text-mono);
+		color: var(--formline-ink-3);
+		background: none;
+	}
+
+	&__actions {
+		display: flex;
+		gap: var(--formline-space-2);
+	}
+}
+
+// Workspace
+.formline-workspace {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+
+	&--settings {
+		overflow: auto;
+	}
+}
+
+.formline-canvas {
+	flex: 1;
+	min-width: 0;
+	padding: var(--formline-space-6) var(--formline-space-6) 96px;
+	overflow: auto;
+
+	&__bar {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 auto var(--formline-space-4);
+	}
+}
+
+.formline-device {
+	display: flex;
+	gap: var(--formline-space-3);
+	align-items: center;
+}
+
+// The form sheet. Inner markup reuses the site's form.css (.formline-form-wrap, .formline-field…).
+.formline-sheet {
+	margin: 0 auto;
+	padding: 48px 56px;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	color: #1a1a1a;
+	background: #fff;
+	border-radius: var(--formline-radius-xl);
+	box-shadow: var(--formline-sheet);
+	transition: max-width var(--formline-dur-slow) var(--formline-ease);
+
+	&.formline-device-mobile {
+		padding: 32px 20px;
+	}
+}
+
+// wp-admin styles form controls globally; restore the front-end look inside the preview.
+.formline-admin .formline-form-wrap {
+	.formline-input {
+		width: 100%;
+		min-height: 0;
+		margin: 0;
+		padding: var(--formline-padding-y) var(--formline-padding-x);
+		font: inherit;
+		line-height: 1.4;
+		color: inherit;
+		background: var(--formline-field-bg);
+		border: 1px solid var(--formline-border);
+		border-radius: var(--formline-radius);
+		box-shadow: none;
+		pointer-events: none;
+	}
+
+	select.formline-input {
+		max-width: none;
+		appearance: auto;
+	}
+
+	.formline-choice-input {
+		margin: 0;
+		pointer-events: none;
+	}
+
+	.formline-label {
+		display: block;
+	}
+
+	.formline-html > :first-child {
+		margin-top: 0;
+	}
+
+	.formline-html > :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.formline-hidden-chip {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 10px;
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-2);
+	background: var(--formline-surface-2);
+	border: 1px dashed var(--formline-line-input);
+	border-radius: var(--formline-radius-sm);
+}
+
+// Selectable, draggable items on the canvas.
+.formline-canvas-item {
+	position: relative;
+	grid-column: span 6;
+	min-width: 0;
+	margin: -10px;
+	padding: 10px;
+	border-radius: var(--formline-radius-md);
+	cursor: pointer;
+	transition: background-color var(--formline-dur) var(--formline-ease), box-shadow var(--formline-dur) var(--formline-ease);
+
+	&:hover:not(.is-selected) {
+		box-shadow: 0 0 0 1px var(--formline-line-input);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--formline-accent);
+		outline-offset: 0;
+	}
+
+	&.is-selected {
+		background: var(--formline-accent-tint);
+		box-shadow: var(--formline-selection);
+	}
+
+	&.has-error {
+		box-shadow: 0 0 0 1.5px #b32d2e;
+	}
+
+	&.is-just-dropped {
+		background: var(--formline-accent-soft);
+	}
+
+	// The dragged field leaves a same-size dashed placeholder.
+	&.is-placeholder {
+		background: var(--formline-surface-2);
+		box-shadow: none;
+		outline: 1.5px dashed var(--formline-line-input);
+		outline-offset: -1px;
+
+		> * {
+			visibility: hidden;
+		}
+	}
+
+	// Drop indicator: a 2px accent line with a dot on the left.
+	&.is-drop-before::before,
+	&.is-drop-after::after {
+		position: absolute;
+		right: 0;
+		left: 0;
+		height: 2px;
+		background: var(--formline-accent);
+		content: "";
+		pointer-events: none;
+	}
+
+	&.is-drop-before::before {
+		top: -7px;
+	}
+
+	&.is-drop-after::after {
+		bottom: -7px;
+	}
+
+	.formline-field {
+		pointer-events: none;
+	}
+}
+
+@media (min-width: 600px) {
+	.formline-sheet:not(.formline-device-mobile) {
+		.formline-canvas-item.formline-w-1-2 { grid-column: span 3; }
+		.formline-canvas-item.formline-w-1-3 { grid-column: span 2; }
+		.formline-canvas-item.formline-w-2-3 { grid-column: span 4; }
+	}
+}
+
+// Inside the sortable wrapper the field itself is always full width of its cell.
+.formline-canvas-item > .formline-field {
+	grid-column: auto;
+}
+
+.formline-sheet .formline-fields {
+	gap: 20px;
+}
+
+.formline-drag-overlay {
+	padding: 10px 14px;
+	background: #fff;
+	border-radius: var(--formline-radius-md);
+	box-shadow: var(--formline-float);
+	opacity: 0.97;
+	transform: rotate(-1.5deg);
+	cursor: grabbing;
+}
+
+// Contextual field toolbar.
+.formline-ftb {
+	position: absolute;
+	top: -40px;
+	left: 0;
+	z-index: 5;
+	display: flex;
+	gap: 2px;
+	align-items: center;
+	height: 32px;
+	padding: 0 4px;
+	color: #fff;
+	white-space: nowrap;
+	background: var(--formline-ink);
+	border-radius: var(--formline-radius-sm);
+	box-shadow: var(--formline-float);
+	cursor: default;
+
+	&__grip {
+		display: inline-flex;
+		padding: 4px 2px;
+		color: rgba(255, 255, 255, 0.7);
+		cursor: grab;
+		touch-action: none;
+	}
+
+	&__type {
+		padding: 0 6px;
+		font: 500 13px/1 var(--formline-font);
+	}
+
+	&__sep {
+		width: 1px;
+		height: 16px;
+		margin: 0 4px;
+		background: rgba(255, 255, 255, 0.2);
+	}
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 26px;
+		height: 24px;
+		padding: 0 4px;
+		font: 500 12px/1 var(--formline-font-mono);
+		color: rgba(255, 255, 255, 0.85);
+		background: none;
+		border: 0;
+		border-radius: var(--formline-radius-xs);
+		cursor: pointer;
+
+		&:hover:not(:disabled) {
+			color: #fff;
+			background: rgba(255, 255, 255, 0.12);
+		}
+
+		&:disabled {
+			opacity: 0.35;
+			cursor: default;
+		}
+
+		&.is-active {
+			color: var(--formline-ink);
+			background: #fff;
+		}
+
+		svg {
+			fill: currentColor;
+		}
+	}
+
+	&__danger {
+		color: #f3a48b;
+	}
+}
+
+.formline-add-field {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 48px;
+	margin-top: 24px;
+	font: 500 14px/1 var(--formline-font);
+	color: var(--formline-ink-2);
+	background: none;
+	border: 1.5px dashed var(--formline-line-input);
+	border-radius: var(--formline-radius-md);
+	cursor: pointer;
+
+	svg {
+		fill: currentColor;
+	}
+
+	&:hover {
+		color: var(--formline-ink);
+		border-color: var(--formline-ink-3);
+	}
+}
+
+.formline-sheet .formline-actions .formline-submit {
+	display: inline-block;
+	pointer-events: none;
+}
+
+.formline-canvas-empty {
+	padding: 40px 0;
+	font: var(--formline-text-body);
+	text-align: center;
+
+	&__title {
+		margin: 0 0 4px;
+		font: var(--formline-text-heading);
+		font-size: 18px;
+		color: var(--formline-ink);
+	}
+
+	&__text {
+		margin: 0 0 var(--formline-space-5);
+		font: var(--formline-text-secondary);
+		color: var(--formline-ink-3);
+	}
+
+	&__actions {
+		display: flex;
+		gap: var(--formline-space-2);
+		justify-content: center;
+		margin-bottom: var(--formline-space-4);
+	}
+}
+
+// Properties panel.
+.formline-panel {
+	flex: none;
+	width: var(--formline-panel-w);
+	overflow-y: auto;
+	background: var(--formline-surface);
+	border-left: 1px solid var(--formline-line);
+
+	&__header {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+		padding: var(--formline-space-5) var(--formline-space-5) 0;
+	}
+
+	&__heading {
+		flex: 1;
+		min-width: 0;
+
+		.formline-mono {
+			margin: 0;
+			font-size: 11px;
+		}
+	}
+
+	&__basic {
+		display: grid;
+		gap: var(--formline-space-5);
+		padding: var(--formline-space-5);
+		border-bottom: 1px solid var(--formline-line);
+	}
+
+	&__empty {
+		display: grid;
+		gap: var(--formline-space-2);
+		padding: var(--formline-space-6) var(--formline-space-5);
+	}
+}
+
+.formline-shortcuts {
+	margin-top: var(--formline-space-4);
+	line-height: 2;
+}
+
+.formline-field-errors {
+	margin: var(--formline-space-4) var(--formline-space-5) 0;
+	padding: var(--formline-space-3);
+	font: var(--formline-text-secondary);
+	color: #8a2424;
+	background: #fcf0f1;
+	border-radius: var(--formline-radius-sm);
+
+	p {
+		margin: 0;
+	}
+}
+
+.formline-section {
+	border-bottom: 1px solid var(--formline-line);
+
+	&__toggle {
+		display: flex;
+		gap: var(--formline-space-2);
+		align-items: center;
+		width: 100%;
+		height: 52px;
+		padding: 0 var(--formline-space-4) 0 var(--formline-space-5);
+		font: 500 14px/1 var(--formline-font);
+		color: var(--formline-ink);
+		text-align: left;
+		background: none;
+		border: 0;
+		cursor: pointer;
+
+		svg {
+			flex: none;
+			fill: var(--formline-ink-3);
+		}
+
+		&:hover {
+			background: var(--formline-surface-2);
+		}
+	}
+
+	&__title {
+		flex: 1;
+	}
+
+	&__summary {
+		max-width: 120px;
+		overflow: hidden;
+		font: var(--formline-text-secondary);
+		color: var(--formline-ink-3);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	&__body {
+		display: grid;
+		gap: var(--formline-space-4);
+		padding: 0 var(--formline-space-5) var(--formline-space-5);
+	}
+}
+
+.formline-row-2,
+.formline-row-3 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--formline-space-3);
+}
+
+.formline-row-3 {
+	grid-template-columns: 1fr 1fr 1fr;
+}
+
+.formline-width-icon {
+	display: flex;
+	gap: 2px;
+	width: 26px;
+	height: 8px;
+
+	span {
+		border-radius: 2px;
+		background: currentColor;
+	}
+
+	.is-rest {
+		opacity: 0.3;
+	}
+}
+
+.formline-options {
+	.formline-option-row {
+		display: flex;
+		gap: var(--formline-space-1);
+		align-items: center;
+		margin-bottom: 6px;
+		background: var(--formline-surface);
+
+		&.is-dragging {
+			position: relative;
+			z-index: 2;
+			box-shadow: var(--formline-float);
+		}
+
+		.formline-input-text {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+
+	.formline-option-row__grip {
+		display: inline-flex;
+		padding: 4px 0;
+		color: var(--formline-ink-3);
+		background: none;
+		border: 0;
+		cursor: grab;
+		touch-action: none;
+
+		svg {
+			fill: currentColor;
+		}
+	}
+
+	.formline-accent-link {
+		margin: 4px 0 0 24px;
+	}
+}
+
+// Picker.
+.formline-picker-scrim {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 96px var(--formline-space-4) var(--formline-space-4);
+	background: rgba(28, 27, 25, 0.08);
+}
+
+.formline-picker {
+	display: flex;
+	flex-direction: column;
+	width: 640px;
+	max-width: 100%;
+	max-height: calc(100vh - 140px);
+	overflow: hidden;
+	background: var(--formline-surface);
+	border-radius: var(--formline-radius-xl);
+	box-shadow: var(--formline-float);
+
+	&__search {
+		display: flex;
+		flex: none;
+		gap: var(--formline-space-3);
+		align-items: center;
+		height: 56px;
+		padding: 0 var(--formline-space-4) 0 var(--formline-space-5);
+		border-bottom: 1px solid var(--formline-line);
+
+		svg {
+			fill: var(--formline-ink-3);
+		}
+
+		input {
+			flex: 1;
+			height: 40px;
+			padding: 0;
+			font: 400 15px/1 var(--formline-font);
+			color: var(--formline-ink);
+			background: none;
+			border: 0;
+			box-shadow: none;
+
+			&:focus {
+				outline: none;
+				box-shadow: none;
+			}
+		}
+	}
+
+	&__body {
+		display: grid;
+		flex: 1;
+		grid-template-columns: 1.4fr 1fr;
+		min-height: 0;
+	}
+
+	&__list {
+		padding: var(--formline-space-4) var(--formline-space-3);
+		overflow-y: auto;
+	}
+
+	&__group {
+		margin-bottom: var(--formline-space-3);
+
+		.formline-caps {
+			padding-left: var(--formline-space-2);
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+	}
+
+	&__item {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+		height: 40px;
+		padding: 0 var(--formline-space-2);
+		font: 400 14px/1 var(--formline-font);
+		border-radius: var(--formline-radius-sm);
+		cursor: pointer;
+
+		&.is-active {
+			background: var(--formline-fill);
+		}
+	}
+
+	&__empty {
+		padding: var(--formline-space-4);
+		color: var(--formline-ink-3);
+	}
+
+	&__preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--formline-space-3);
+		padding: var(--formline-space-5);
+		background: var(--formline-surface-2);
+		border-left: 1px solid var(--formline-line);
+	}
+
+	&__preview-title {
+		margin: 0;
+		font: var(--formline-text-heading);
+	}
+
+	&__preview-text {
+		margin: 0;
+		font: var(--formline-text-secondary);
+		color: var(--formline-ink-2);
+	}
+
+	&__sample {
+		padding: var(--formline-space-4);
+		font-family: system-ui, sans-serif;
+		font-size: 14px;
+		background: #fff;
+		border-radius: var(--formline-radius-md);
+		box-shadow: var(--formline-ring);
+
+		.formline-field {
+			display: flex;
+			flex-direction: column;
+			gap: 0.35em;
+		}
+	}
+
+	&__hint {
+		margin: auto 0 0;
+		font: var(--formline-text-secondary);
+		color: var(--formline-ink-3);
+	}
+}
+
+// Settings tab.
+.formline-settings {
+	display: grid;
+	grid-template-columns: 200px 1fr;
+	gap: var(--formline-space-8);
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: var(--formline-space-8) var(--formline-space-6);
+
+	&__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	&__nav-item {
+		height: 34px;
+		padding: 0 var(--formline-space-3);
+		font: 500 14px/1 var(--formline-font);
+		color: var(--formline-ink-2);
+		text-align: left;
+		background: none;
+		border: 0;
+		border-radius: var(--formline-radius-sm);
+		cursor: pointer;
+
+		&.is-active {
+			color: var(--formline-ink);
+			background: var(--formline-fill-active);
+		}
+	}
+
+	&__later {
+		margin-top: var(--formline-space-4);
+		padding: 0 var(--formline-space-3);
+	}
+
+	&__content {
+		max-width: 640px;
+	}
+}
+
+.formline-settings-card {
+	display: grid;
+	gap: var(--formline-space-5);
+	margin-bottom: var(--formline-space-5);
+	padding: var(--formline-space-5);
+	background: var(--formline-surface);
+	border-radius: var(--formline-radius-lg);
+	box-shadow: var(--formline-ring);
+}
+
+.formline-copy-row {
+	display: flex;
+	gap: var(--formline-space-3);
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 6px 6px 12px;
+	background: var(--formline-surface-2);
+	border-radius: var(--formline-radius-sm);
+	box-shadow: var(--formline-ring);
+
+	code {
+		padding: 0;
+		background: none;
+	}
+}
+
+.formline-tag-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.formline-tag-chip {
+	height: 24px;
+	padding: 0 8px;
+	font: 500 12px/1 var(--formline-font);
+	color: var(--formline-accent-ink);
+	background: var(--formline-accent-soft);
+	border: 0;
+	border-radius: var(--formline-radius-xs);
+	cursor: pointer;
+}
+
+.formline-modal-actions {
+	display: flex;
+	gap: var(--formline-space-2);
+	justify-content: flex-end;
+	margin-top: var(--formline-space-5);
+}
+
+// Toasts.
+.formline-toasts {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	z-index: 100002;
+	display: flex;
+	flex-direction: column;
+	gap: var(--formline-space-2);
+	align-items: center;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.formline-toast {
+	display: flex;
+	gap: var(--formline-space-3);
+	align-items: center;
+	padding: 10px 10px 10px 16px;
+	font: 400 14px/1.3 var(--formline-font);
+	color: #fff;
+	background: var(--formline-ink);
+	border-radius: var(--formline-radius-md);
+	box-shadow: var(--formline-float);
+	pointer-events: auto;
+
+	&__action {
+		height: 26px;
+		padding: 0 10px;
+		font: 500 13px/1 var(--formline-font);
+		color: #fff;
+		background: rgba(255, 255, 255, 0.12);
+		border: 0;
+		border-radius: var(--formline-radius-xs);
+		cursor: pointer;
+
+		&:hover {
+			background: rgba(255, 255, 255, 0.2);
+		}
+	}
+}
+
+// Responsive: the panel drops below the canvas.
+@media (max-width: 900px) {
+	.formline-workspace {
+		flex-direction: column;
+		overflow-y: auto;
+	}
+
+	.formline-canvas {
+		flex: none;
+		overflow: visible;
+	}
+
+	.formline-panel {
+		width: 100%;
+		overflow: visible;
+		border-top: 1px solid var(--formline-line);
+		border-left: 0;
+	}
+
+	.formline-toolbar {
+		grid-template-columns: 1fr auto;
+
+		&__center {
+			display: none;
+		}
+	}
+
+	.formline-settings {
+		grid-template-columns: 1fr;
+	}
+
+	.formline-picker__body {
+		grid-template-columns: 1fr;
+	}
+
+	.formline-picker__preview {
+		display: none;
+	}
+}
+
+// =======================================================================================
+// Phase 3
+// =======================================================================================
+
+// Plugin nav (wp-admin screens).
+.formline-nav {
+	display: flex;
+	gap: var(--formline-space-8);
+	align-items: stretch;
+	height: 60px;
+	margin: calc(-1 * var(--formline-space-8)) 0 var(--formline-space-8);
+	border-bottom: 1px solid var(--formline-line);
+
+	&__brand {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+		font: var(--formline-text-heading);
+		color: var(--formline-ink);
+	}
+
+	&__mark {
+		width: 16px;
+		height: 14px;
+		background:
+			linear-gradient(var(--formline-ink), var(--formline-ink)) 0 0 / 16px 3px no-repeat,
+			linear-gradient(var(--formline-ink), var(--formline-ink)) 0 5.5px / 11px 3px no-repeat,
+			linear-gradient(var(--formline-accent), var(--formline-accent)) 0 11px / 6px 3px no-repeat;
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		font: 400 15px/1 var(--formline-font);
+		color: var(--formline-ink-3) !important;
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+		margin-bottom: -1px;
+
+		&:hover {
+			color: var(--formline-ink) !important;
+		}
+
+		&.is-active {
+			font-weight: 500;
+			color: var(--formline-ink) !important;
+			border-bottom-color: var(--formline-ink);
+		}
+
+		&:focus {
+			box-shadow: none;
+		}
+	}
+}
+
+.formline-page--wide {
+	max-width: 1400px;
+}
+
+.formline-plain-link {
+	color: inherit !important;
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.formline-empty-state {
+	display: grid;
+	gap: var(--formline-space-2);
+	justify-items: center;
+	padding: var(--formline-space-12);
+	text-align: center;
+}
+
+.formline-subtitle {
+	margin: var(--formline-space-6) 0 var(--formline-space-1);
+	font: var(--formline-text-heading);
+	font-size: 17px;
+}
+
+.formline-gap-bottom {
+	margin-bottom: var(--formline-space-3) !important;
+}
+
+.formline-warn {
+	color: var(--formline-warn-ink);
+}
+
+.formline-warn-box {
+	margin: 0;
+	padding: var(--formline-space-3) var(--formline-space-4);
+	font: var(--formline-text-secondary);
+	color: var(--formline-warn-ink);
+	background: var(--formline-warn-bg);
+	border-radius: var(--formline-radius-sm);
+
+	p {
+		margin: 0 0 var(--formline-space-2);
+	}
+
+	&__actions {
+		display: flex;
+		gap: var(--formline-space-2);
+	}
+}
+
+.formline-upsell {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--formline-space-4) var(--formline-space-5);
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-2);
+	border: 1.5px dashed var(--formline-line-input);
+	border-radius: var(--formline-radius-lg);
+}
+
+.formline-setting-row {
+	display: flex;
+	gap: var(--formline-space-4);
+	align-items: center;
+	justify-content: space-between;
+}
+
+.formline-always-on {
+	flex: none;
+	padding: 4px 8px;
+	font: 500 12px/1 var(--formline-font);
+	color: var(--formline-success);
+	background: #e8f2ec;
+	border-radius: var(--formline-radius-xs);
+}
+
+.formline-inline-form {
+	display: flex;
+	gap: var(--formline-space-3);
+	align-items: flex-end;
+
+	> :first-child {
+		flex: 1;
+	}
+}
+
+.formline-choice-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--formline-space-3);
+	margin-bottom: var(--formline-space-4);
+}
+
+.formline-choice-card {
+	display: grid;
+	gap: 4px;
+	padding: var(--formline-space-4);
+	text-align: left;
+	background: var(--formline-surface);
+	border: 0;
+	border-radius: var(--formline-radius-lg);
+	box-shadow: var(--formline-ring);
+	cursor: pointer;
+
+	&.is-selected {
+		box-shadow: var(--formline-selection);
+	}
+}
+
+// Global settings page layout.
+.formline-settings--page {
+	padding: 0;
+
+	.formline-settings__heading {
+		margin-bottom: var(--formline-space-5);
+		font-size: 32px;
+	}
+
+	.formline-settings__nav {
+		position: sticky;
+		top: 52px;
+		align-self: start;
+	}
+
+	.formline-settings__save {
+		margin-top: var(--formline-space-6);
+	}
+}
+
+// Entries screen.
+.formline-form-switch.components-button {
+	gap: 6px;
+	height: auto;
+	padding: 0;
+	color: var(--formline-ink);
+	background: none !important;
+
+	svg {
+		fill: var(--formline-ink-3);
+	}
+}
+
+.formline-entries-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--formline-space-5);
+	align-items: start;
+
+	&.has-detail {
+		grid-template-columns: minmax(0, 1fr) 380px;
+	}
+}
+
+.formline-entries-table {
+	tbody tr {
+		cursor: pointer;
+	}
+
+	tr.is-unread td {
+		font-weight: 600;
+	}
+
+	tr.is-open td {
+		background: var(--formline-surface-2);
+	}
+
+	tr.is-open td:first-child {
+		box-shadow: inset 2px 0 0 var(--formline-ink);
+	}
+
+	.formline-col-check,
+	.formline-col-star {
+		width: 36px;
+		padding-right: 0;
+	}
+
+	.components-checkbox-control__input-container {
+		margin: 0;
+	}
+}
+
+.formline-row-open {
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.formline-unread-dot {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 8px;
+	vertical-align: middle;
+	background: var(--formline-accent);
+	border-radius: 50%;
+}
+
+.formline-star {
+	display: inline-flex;
+	padding: 2px;
+	color: var(--formline-ink-3);
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	svg {
+		fill: currentColor;
+	}
+
+	&.is-on {
+		color: #d4a017;
+	}
+}
+
+.formline-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--formline-space-3) var(--formline-space-5);
+	border-top: 1px solid var(--formline-line-soft);
+
+	> div {
+		display: flex;
+		gap: var(--formline-space-2);
+	}
+}
+
+.formline-bulk-bar {
+	display: flex;
+	gap: var(--formline-space-1);
+	align-items: center;
+	height: 40px;
+	margin-bottom: var(--formline-space-3);
+	padding: 0 6px 0 var(--formline-space-4);
+	color: #fff;
+	background: var(--formline-ink);
+	border-radius: var(--formline-radius-md);
+
+	> span {
+		margin-right: var(--formline-space-3);
+		font-weight: 500;
+	}
+
+	button,
+	a {
+		height: 28px;
+		padding: 0 10px;
+		font: 500 13px/28px var(--formline-font);
+		color: #fff !important;
+		text-decoration: none;
+		background: none;
+		border: 0;
+		border-radius: var(--formline-radius-xs);
+		cursor: pointer;
+
+		&:hover {
+			background: rgba(255, 255, 255, 0.12);
+		}
+	}
+
+	&__export {
+		margin-left: auto;
+	}
+
+	&__close {
+		font-size: 18px !important;
+	}
+}
+
+.formline-entry-detail {
+	position: sticky;
+	top: 52px;
+	padding: var(--formline-space-6);
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		.formline-mono {
+			margin: 0;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: 2px;
+		align-items: center;
+	}
+
+	&__title {
+		margin: var(--formline-space-3) 0 var(--formline-space-1);
+		font: 600 24px/1.2 var(--formline-font);
+		letter-spacing: -0.02em;
+	}
+
+	&__email {
+		margin-right: var(--formline-space-3);
+	}
+
+	&__answers {
+		margin: var(--formline-space-5) 0 0;
+		padding-top: var(--formline-space-2);
+		border-top: 1px solid var(--formline-line);
+	}
+
+	&__answer {
+		padding: var(--formline-space-3) 0;
+		border-bottom: 1px solid var(--formline-line-soft);
+
+		dt {
+			font: var(--formline-text-secondary);
+			color: var(--formline-ink-3);
+		}
+
+		dd {
+			margin: 2px 0 0;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__meta {
+		margin-top: var(--formline-space-4);
+
+		p {
+			margin: 0 0 4px;
+		}
+
+		code {
+			padding: 0;
+			background: none;
+		}
+	}
+
+	&__notes {
+		display: flex;
+		justify-content: space-between;
+		margin-top: var(--formline-space-4);
+		padding: var(--formline-space-3) var(--formline-space-4);
+		font: var(--formline-text-secondary);
+		color: var(--formline-ink-3);
+		background: var(--formline-surface-2);
+		border-radius: var(--formline-radius-sm);
+	}
+}
+
+@media print {
+	#adminmenumain,
+	#wpadminbar,
+	.formline-nav,
+	.formline-page__header,
+	.formline-filters,
+	.formline-bulk-bar,
+	.formline-table-wrap,
+	.formline-entry-detail__actions,
+	.formline-entry-detail__notes,
+	#wpfooter {
+		display: none !important;
+	}
+
+	#wpcontent {
+		margin: 0 !important;
+	}
+
+	.formline-entries-layout.has-detail {
+		display: block;
+	}
+
+	.formline-entry-detail {
+		position: static;
+		box-shadow: none;
+	}
+}
+
+// Builder: style tab.
+.formline-presets {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--formline-space-2);
+}
+
+.formline-preset {
+	display: grid;
+	gap: 6px;
+	padding: 0;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&__name {
+		font: var(--formline-text-label);
+		color: var(--formline-ink-2);
+	}
+
+	&.is-selected .formline-preset-thumb {
+		box-shadow: var(--formline-selection);
+	}
+}
+
+.formline-preset-thumb {
+	display: block;
+	height: 74px;
+	padding: 8px;
+	overflow: hidden;
+	background: #f6f5f2;
+	border-radius: var(--formline-radius-md);
+	box-shadow: var(--formline-ring);
+
+	.formline-form-wrap {
+		display: grid;
+		gap: 5px;
+		height: 100%;
+		padding: 7px;
+		border-radius: calc(var(--formline-radius) / 2 + 2px);
+	}
+
+	.formline-container-none {
+		padding: 2px;
+	}
+
+	&__label {
+		width: 40%;
+		height: 4px;
+		background: currentColor;
+		border-radius: 2px;
+		opacity: 0.6;
+	}
+
+	.formline-input.formline-preset-thumb__field {
+		height: 14px;
+		padding: 0;
+		border-radius: calc(var(--formline-radius) / 2);
+	}
+
+	.formline-submit.formline-preset-thumb__button {
+		display: block;
+		width: 45%;
+		height: 12px;
+		padding: 0;
+		border-radius: calc(var(--formline-radius) / 2);
+	}
+
+	.formline-button-full .formline-preset-thumb__button {
+		width: 100%;
+	}
+}
+
+.formline-admin .components-circular-option-picker {
+	margin-bottom: var(--formline-space-2);
+}
+
+// Canvas: the sheet is a neutral "page"; the form inside carries the preset.
+.formline-sheet {
+	background: #fbfaf8;
+}
+
+.formline-sheet > .formline-form-wrap.formline-container-none {
+	padding: 0;
+}
+
+.formline-placeholder-block {
+	margin: 0;
+	padding: var(--formline-space-5);
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-3);
+	text-align: center;
+	background: var(--formline-surface-2);
+	border: 1px dashed var(--formline-line-input);
+	border-radius: var(--formline-radius-sm);
+}
+
+.formline-media-picker {
+	&__current {
+		display: grid;
+		gap: var(--formline-space-2);
+
+		img {
+			display: block;
+			max-width: 100%;
+			max-height: 160px;
+			object-fit: contain;
+			background: var(--formline-surface-2);
+			border-radius: var(--formline-radius-sm);
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: var(--formline-space-2);
+	}
+}
+
+// Template library (full screen over wp-admin).
+.formline-library {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	padding: var(--formline-space-8) var(--formline-space-8) 0;
+	overflow: auto;
+	background: var(--formline-bg);
+
+	&__header {
+		display: flex;
+		gap: var(--formline-space-4);
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: var(--formline-space-8);
+	}
+
+	&__tools {
+		display: flex;
+		gap: var(--formline-space-3);
+		align-items: center;
+
+		.components-search-control {
+			width: 260px;
+		}
+	}
+
+	&__body {
+		display: grid;
+		grid-template-columns: 200px 1fr;
+		gap: var(--formline-space-8);
+		padding-bottom: var(--formline-space-12);
+	}
+
+	&__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+
+		.formline-settings__nav-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: var(--formline-space-6);
+		align-content: start;
+	}
+}
+
+.formline-template {
+	position: relative;
+	display: grid;
+	gap: 4px;
+	align-content: start;
+	padding: 0;
+	text-align: left;
+	background: none;
+	border: 0;
+
+	&--blank {
+		cursor: pointer;
+	}
+
+	&--locked {
+		opacity: 0.75;
+	}
+
+	&__thumb {
+		position: relative;
+		display: block;
+		height: 220px;
+		margin-bottom: var(--formline-space-2);
+		overflow: hidden;
+		background: #fbfaf8;
+		border-radius: var(--formline-radius-lg);
+		box-shadow: var(--formline-ring);
+
+		&--blank {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--formline-ink-3);
+			border: 1.5px dashed var(--formline-line-input);
+			box-shadow: none;
+
+			svg {
+				fill: currentColor;
+			}
+		}
+	}
+
+	&__render {
+		width: calc(200% - 48px);
+		margin: 12px;
+		font-family: system-ui, sans-serif;
+		font-size: 16px;
+		transform: scale(0.5);
+		transform-origin: top left;
+		pointer-events: none;
+
+		.formline-input {
+			min-height: 0;
+			pointer-events: none;
+		}
+	}
+
+	&__use.components-button {
+		position: absolute;
+		top: 92px;
+		left: 50%;
+		opacity: 0;
+		transform: translateX(-50%);
+		transition: opacity var(--formline-dur) var(--formline-ease);
+	}
+
+	&:hover &__use.components-button,
+	&__use.components-button:focus {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 900px) {
+	.formline-entries-layout.has-detail {
+		grid-template-columns: 1fr;
+	}
+
+	.formline-library__body,
+	.formline-choice-cards {
+		grid-template-columns: 1fr;
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"core": null,
+	"phpVersion": "8.1",
+	"plugins": [],
+	"env": {
+		"development": {
+			"mappings": {
+				"wp-content/mu-plugins/formline-dev-mail-log.php": "./dev/mu-plugins/formline-dev-mail-log.php"
+			}
+		}
+	},
+	"mappings": {
+		"wp-content/plugins/formline": "."
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"id": "minimal",
+	"title": "Minimal",
+	"style": {
+		"colors": { "primary": "#1C1B19", "text": "#1C1B19", "fieldBg": "#FFFFFF", "border": "#C9C6BF" },
+		"radius": 4,
+		"spacing": "comfortable",
+		"fieldStyle": "outline",
+		"button": { "width": "auto", "style": "solid" },
+		"container": { "type": "none", "shadow": "none", "padding": 0 }
+	}
+}

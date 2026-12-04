@@ -1,0 +1,21 @@
+{
+	"id": "newsletter",
+	"title": "Newsletter sign-up",
+	"category": "newsletter",
+	"description": "Email and first name, with a consent box.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Subscribe" },
+		"style": { "preset": "minimal" },
+		"fields": [
+			{ "id": "f_head01", "type": "heading", "title": "Get our newsletter", "subtitle": "One email a month. Unsubscribe anytime." },
+			{ "id": "f_name01", "type": "text", "name": "first_name", "label": "First name", "width": "1/2" },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Email", "required": true, "width": "1/2" },
+			{ "id": "f_cons01", "type": "checkbox", "name": "consent", "label": "Consent", "required": true, "options": [ { "label": "I agree to receive emails and accept the privacy policy.", "value": "yes" } ] }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New subscriber: {field:email}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "You’re in! Check your inbox." }
+	}
+}

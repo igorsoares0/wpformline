@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conversational builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+
+  <header style="min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <a href="Main.dc.html" aria-label="Back to forms" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 6px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Forms
+    </a>
+    <span style="width: 1px; height: 18px; background: #E7E5E0"></span>
+    <span style="font-weight: 600; padding: 0 8px">Client onboarding</span>
+    <span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6E6A63"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2F7A4F"></span>Saved</span>
+    <nav aria-label="Builder sections" style="margin: 0 auto; display: flex; gap: 2px; background: #F1F0EC; padding: 3px; border-radius: 8px">
+      <a href="Conversational.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; color: #1C1B19; background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.08)">Questions</a>
+      <a href="BuilderStyle.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Style</a>
+      <a href="BuilderSettings.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Settings</a>
+    </nav>
+    <span style="display: flex; align-items: center; gap: 8px">
+      <a href="BuilderFields.dc.html" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px">Conversational<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+      <button style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px; color: #1C1B19; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Open full screen</button>
+      <button style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 500; background: #ECEAE5; color: #6E6A63">Update</button>
+    </span>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+    <!-- Screens rail -->
+    <nav aria-label="Screens" style="flex: 1 1 240px; max-width: 280px; min-width: 0; background: #FFFFFF; border-right: 1px solid #E7E5E0; padding: 14px 10px 24px; box-sizing: border-box">
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+        <div style="padding: 12px 10px 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6E6A63">{{ sec.name }}</div>
+        <sc-for list="{{ sec.items }}" as="s" hint-placeholder-count="3">
+          <button onClick="{{ s.pick }}" style="width: 100%; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; {{ s.css }}">
+            <span style="width: 24px; height: 24px; flex: none; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px; {{ s.badgeCss }}">{{ s.badge }}</span>
+            <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.short }}</span>
+            <sc-if value="{{ s.hasLogic }}" hint-placeholder-val="{{ false }}"><span title="Has jump logic" style="display: flex; color: #B5401C"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h8M14 9l4 4-4 4"></path></svg></span></sc-if>
+          </button>
+        </sc-for>
+      </sc-for>
+      <button style="margin: 10px 10px 0; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: #B5401C; cursor: pointer">+ Add question</button>
+    </nav>
+
+    <!-- Stage -->
+    <section aria-label="Screen preview" style="flex: 999 1 520px; min-width: 0; padding: 18px 24px 40px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63; flex-wrap: wrap; gap: 8px">
+        <span>{{ stageLabel }}</span><span>Enter ↵ continue · Shift+Tab back</span>
+      </div>
+      <div style="position: relative; height: 540px; border-radius: 12px; overflow: hidden; background: #1E3A31; color: #F4EEDF; font-family: 'Inter', sans-serif; box-shadow: 0 1px 2px rgba(28,27,25,0.08), 0 20px 48px -20px rgba(28,27,25,0.35)">
+        <!-- progress -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(244,238,223,0.15)"><div style="height: 3px; width: {{ progress }}%; background: #E7C98F"></div></div>
+
+        <!-- media as background -->
+        <sc-if value="{{ media.bg }}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; background: #2A4A3F">
+            <div style="position: absolute; left: 8%; top: 18%; width: 38%; height: 52%; background: #35594C; border-radius: 4px"></div>
+            <div style="position: absolute; right: 10%; top: 28%; width: 26%; height: 36%; background: #C9B48A; opacity: 0.35; border-radius: 50%"></div>
+            <div style="position: absolute; inset: 0; background: rgba(20,38,32,0.62)"></div>
+          </div>
+        </sc-if>
+
+        <div style="position: relative; height: 100%; display: flex; flex-direction: {{ media.dir }}; align-items: stretch">
+          <sc-if value="{{ media.side }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 0 0 42%; position: relative; background: #2A4A3F; overflow: hidden" role="img" aria-label="Photo of the studio desk">
+              <div style="position: absolute; left: 12%; top: 14%; width: 56%; height: 60%; background: #35594C; border-radius: 3px"></div>
+              <div style="position: absolute; left: 30%; top: 46%; width: 50%; height: 38%; background: #E9DFC9; border-radius: 3px; box-shadow: 0 12px 24px rgba(0,0,0,0.25)"></div>
+              <div style="position: absolute; right: 12%; top: 18%; width: 64px; height: 64px; border-radius: 50%; background: #C9B48A; opacity: 0.6"></div>
+              <span style="position: absolute; left: 14px; bottom: 12px; font-family: 'Geist Mono', monospace; font-size: 10px; color: rgba(244,238,223,0.7)">studio-desk.webp</span>
+            </div>
+          </sc-if>
+
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(24px, 6%, 72px)">
+            <sc-if value="{{ media.above }}" hint-placeholder-val="{{ false }}">
+              <div role="img" aria-label="Photo of the studio desk" style="height: 120px; border-radius: 8px; background: #2A4A3F; margin-bottom: 28px; position: relative; overflow: hidden; max-width: 420px">
+                <div style="position: absolute; left: 10%; top: 20%; width: 40%; height: 70%; background: #35594C"></div>
+                <div style="position: absolute; left: 36%; top: 40%; width: 40%; height: 50%; background: #E9DFC9"></div>
+              </div>
+            </sc-if>
+
+            <!-- Welcome -->
+            <sc-if value="{{ k.welcome }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; max-width: 520px">Let's get your project started.</div>
+              <p style="margin: 16px 0 28px; font-size: 17px; line-height: 1.5; color: rgba(244,238,223,0.78); max-width: 460px">Six quick questions. It takes about two minutes, and it saves us a 30-minute call.</p>
+              <div style="display: flex; align-items: center; gap: 14px"><span style="height: 46px; padding: 0 22px; border-radius: 8px; background: #E7C98F; color: #1E3A31; font-weight: 600; display: flex; align-items: center">Start</span><span style="font-size: 13px; color: rgba(244,238,223,0.7)">press Enter ↵</span></div>
+            </sc-if>
+
+            <!-- Question -->
+            <sc-if value="{{ k.question }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 14px; max-width: 560px">
+                <span style="font-size: 15px; color: #E7C98F; padding-top: 6px; white-space: nowrap; font-weight: 500">{{ cur.n }} →</span>
+                <div style="flex: 1; min-width: 0">
+                  <div style="font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">{{ cur.title }}<sc-if value="{{ cur.required }}" hint-placeholder-val="{{ true }}"><span style="color: #E7C98F">*</span></sc-if></div>
+                  <sc-if value="{{ cur.hasDesc }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 16px; color: rgba(244,238,223,0.72)">{{ cur.desc }}</p></sc-if>
+
+                  <sc-if value="{{ cur.isText }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top: 28px; font-size: 24px; color: rgba(244,238,223,0.45); border-bottom: 1.5px solid rgba(244,238,223,0.4); padding-bottom: 10px">{{ cur.ph }}</div>
+                  </sc-if>
+
+                  <sc-if value="{{ cur.isChoice }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px; max-width: 360px">
+                      <sc-for list="{{ cur.opts }}" as="o" hint-placeholder-count="4">
+                        <div style="height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 7px; font-size: 16px; {{ o.css }}">
+                          <span style="width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; {{ o.keyCss }}">{{ o.key }}</span>
+                          <span style="flex: 1">{{ o.label }}</span>
+                          <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E7C98F" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+
+                  <div style="margin-top: 24px; display: flex; align-items: center; gap: 12px"><span style="height: 42px; padding: 0 18px; border-radius: 8px; background: #E7C98F; color: #1E3A31; font-weight: 600; display: flex; align-items: center; gap: 6px">OK <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span style="font-size: 13px; color: rgba(244,238,223,0.7)">press Enter ↵</span></div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Ending -->
+            <sc-if value="{{ k.ending }}" hint-placeholder-val="{{ false }}">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E7C98F" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m7.5 12.5 3 3 6-7"></path></svg>
+              <div style="margin-top: 18px; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; line-height: 1.15; font-weight: 500; max-width: 520px">{{ cur.title }}</div>
+              <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: rgba(244,238,223,0.78); max-width: 460px">{{ cur.desc }}</p>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- nav controls -->
+        <div style="position: absolute; right: 16px; bottom: 16px; display: flex; gap: 2px">
+          <span aria-hidden="true" style="width: 34px; height: 32px; border-radius: 6px 0 0 6px; background: #E7C98F; color: #1E3A31; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></span>
+          <span aria-hidden="true" style="width: 34px; height: 32px; border-radius: 0 6px 6px 0; background: #E7C98F; color: #1E3A31; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel -->
+    <aside aria-label="Screen settings" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-left: 1px solid #E7E5E0">
+      <div style="padding: 16px 20px 6px; display: flex; justify-content: space-between; align-items: center">
+        <span style="font-weight: 600">{{ panelTitle }}</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">{{ cur.id }}</span>
+      </div>
+
+      <div style="padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #F1EFEB">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 500; color: #57544E">{{ titleLabel }}</span>
+          <div style="min-height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 6px 10px; font-size: 13px; line-height: 1.5">{{ cur.titleBefore }}<sc-if value="{{ cur.hasRecall }}" hint-placeholder-val="{{ false }}"><span style="padding: 1px 6px; border-radius: 4px; background: #FBEAE3; color: #8F2F12; font-size: 12px">Name</span></sc-if>{{ cur.titleAfter }}</div>
+          <sc-if value="{{ k.question }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #6E6A63">Type <span style="font-family: 'Geist Mono', monospace">@</span> to recall an earlier answer.</span></sc-if>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">Description</span><input value="{{ cur.desc }}" placeholder="Optional" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; outline: none"></label>
+        <sc-if value="{{ k.question }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px">Required</span><span aria-hidden="true" style="width: 34px; height: 20px; border-radius: 10px; background: #E0542C; display: flex; justify-content: flex-end; padding: 2px; box-sizing: border-box"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span></div>
+        </sc-if>
+        <sc-if value="{{ k.ending }}" hint-placeholder-val="{{ false }}">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">Then redirect to <span style="font-weight: 400; color: #6E6A63">· optional</span></span><input placeholder="https://" value="{{ cur.redirect }}" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px; outline: none"></label>
+        </sc-if>
+      </div>
+
+      <div style="padding: 16px 20px 20px; border-bottom: 1px solid #F1EFEB">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px"><span style="font-size: 13px; font-weight: 500">Media</span><span style="font-size: 12px; color: #6E6A63">Image or YouTube / Vimeo</span></div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ layouts }}" as="l" hint-placeholder-count="5">
+            <button onClick="{{ l.pick }}" aria-label="{{ l.label }}" aria-pressed="{{ l.on }}" style="border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit">
+              <span style="display: flex; height: 40px; border-radius: 6px; padding: 5px; box-sizing: border-box; gap: 3px; background: #FAF9F7; flex-direction: {{ l.dir }}; {{ l.ring }}">
+                <sc-if value="{{ l.hasImg }}" hint-placeholder-val="{{ true }}"><span style="flex: {{ l.imgFlex }}; border-radius: 2px; background: {{ l.imgColor }}"></span></sc-if>
+                <span style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 2px"><span style="height: 3px; width: 80%; background: #8A867E; border-radius: 1px"></span><span style="height: 3px; width: 55%; background: #C9C5BC; border-radius: 1px"></span></span>
+              </span>
+              <span style="display: block; margin-top: 4px; font-size: 11px; color: #57544E; text-align: center">{{ l.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ media.any }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px">
+            <span style="width: 36px; height: 28px; border-radius: 4px; background: #2A4A3F"></span>
+            <span style="flex: 1; font-family: 'Geist Mono', monospace; font-size: 12px">studio-desk.webp</span>
+            <a href="#media" style="font-size: 12px; text-decoration: none">Replace</a>
+          </div>
+          <span style="display: block; margin-top: 8px; font-size: 12px; color: #6E6A63">On phones, split layouts show the image above.</span>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ k.question }}" hint-placeholder-val="{{ true }}">
+        <div style="padding: 16px 20px 24px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px"><span style="font-size: 13px; font-weight: 500">After this question</span><span style="font-size: 12px; color: #6E6A63">Checked top to bottom</span></div>
+          <sc-if value="{{ cur.hasRules }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ cur.rules }}" as="r" hint-placeholder-count="2">
+                <div style="border-radius: 8px; background: #FAF9F7; padding: 10px 12px; font-size: 13px; line-height: 1.6">
+                  <span style="color: #6E6A63">If</span> {{ r.field }} <span style="color: #6E6A63">is</span> <span style="font-weight: 500">{{ r.value }}</span><br>
+                  <span style="color: #6E6A63">go to</span> <span style="font-weight: 500; color: #8F2F12">{{ r.to }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div style="margin-top: 8px; font-size: 13px; padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px #EFEDE8"><span style="color: #6E6A63">Otherwise</span> go to the next question</div>
+          <button style="margin-top: 10px; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: #B5401C; cursor: pointer">+ Add jump rule</button>
+          <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #6E6A63">Jumps can only move forward, so visitors never get stuck in a loop.</p>
+        </div>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = { cur: 'q4', layout: {} };
+  renderVals() {
+    const S = [
+      { id: 'welcome', kind: 'welcome', short: 'Let’s get your project started', title: 'Let’s get your project started.', desc: 'Six quick questions. It takes about two minutes.', media: 'none' },
+      { id: 'q1', kind: 'question', n: 1, short: 'What’s your name?', title: 'First, what’s your name?', type: 'text', ph: 'Type your answer here…', media: 'none' },
+      { id: 'q2', kind: 'question', n: 2, short: 'Work email', titleBefore: 'Nice to meet you, ', recall: true, titleAfter: '. Where can we reach you?', title: 'Nice to meet you, Marta. Where can we reach you?', type: 'text', ph: 'name@company.com', media: 'none' },
+      { id: 'q3', kind: 'question', n: 3, short: 'What do you need help with?', title: 'What do you need help with?', desc: 'Choose as many as you like.', type: 'choice', opts: ['Brand identity', 'Website', 'Product design', 'Content & copy'], picked: [0, 1], media: 'split-right' },
+      { id: 'q4', kind: 'question', n: 4, short: 'Budget', title: 'Roughly what budget are you working with?', desc: 'A range is fine — it helps us suggest the right scope.', type: 'choice', opts: ['Under $10k', '$10k – $25k', '$25k – $50k', '$50k+'], picked: [3], media: 'split-left', rules: [{ field: 'Budget', value: '$50k+', to: 'Ending · Founders will call' }, { field: 'Budget', value: 'Under $10k', to: '6 · Tell us about the project' }] },
+      { id: 'q5', kind: 'question', n: 5, short: 'When to start', title: 'When would you like to start?', type: 'choice', opts: ['As soon as possible', 'In 1–3 months', 'Just exploring'], picked: [], media: 'none' },
+      { id: 'q6', kind: 'question', n: 6, short: 'Tell us about the project', title: 'Tell us about the project.', desc: 'Goals, audience, links — anything that helps.', type: 'text', ph: 'Type your answer here…  Shift ↵ for a new line', media: 'background' },
+      { id: 'end1', kind: 'ending', short: 'Thanks!', title: 'Thanks, Marta. We’ll be in touch.', desc: 'Expect a reply within two working days. A copy of your answers is on its way to your inbox.', media: 'none' },
+      { id: 'end2', kind: 'ending', short: 'Founders will call', title: 'Our founders will call you this week.', desc: 'Projects of this size get a direct line. Pick a time that suits you on the next page.', redirect: 'https://northlight.studio/book', media: 'none' }
+    ];
+    const curId = this.state.cur;
+    const layoutOv = this.state.layout;
+    const c0 = S.find(s => s.id === curId);
+    const mediaKey = layoutOv[curId] || c0.media;
+    const qs = S.filter(s => s.kind === 'question');
+    const idx = c0.kind === 'welcome' ? 0 : c0.kind === 'ending' ? qs.length : c0.n - 1;
+    const item = (s) => {
+      const on = s.id === curId;
+      const badge = s.kind === 'welcome' ? '›' : s.kind === 'ending' ? '✓' : String(s.n);
+      return {
+        short: s.short, badge, hasLogic: !!s.rules,
+        css: on ? 'background: #F1F0EC; color: #1C1B19; font-weight: 500' : 'background: transparent; color: #3E3B36',
+        badgeCss: on ? 'background: #1C1B19; color: #FFFFFF' : 'background: #F1F0EC; color: #57544E',
+        pick: () => this.setState({ cur: s.id })
+      };
+    };
+    const sections = [
+      { name: 'Welcome', items: S.filter(s => s.kind === 'welcome').map(item) },
+      { name: 'Questions · ' + qs.length, items: qs.map(item) },
+      { name: 'Endings', items: S.filter(s => s.kind === 'ending').map(item) }
+    ];
+    const cur = {
+      ...c0, n: c0.n, required: c0.kind === 'question', hasDesc: !!c0.desc, desc: c0.desc || '',
+      isText: c0.type === 'text', isChoice: c0.type === 'choice', ph: c0.ph || '',
+      hasRecall: !!c0.recall, titleBefore: c0.recall ? c0.titleBefore : c0.title, titleAfter: c0.recall ? c0.titleAfter : '',
+      hasRules: !!c0.rules, rules: c0.rules || [], redirect: c0.redirect || '',
+      opts: (c0.opts || []).map((l, i) => {
+        const on = (c0.picked || []).includes(i);
+        return { label: l, key: String.fromCharCode(65 + i), on,
+          css: on ? 'background: rgba(231,201,143,0.18); box-shadow: inset 0 0 0 1.5px #E7C98F' : 'background: rgba(244,238,223,0.06); box-shadow: inset 0 0 0 1px rgba(244,238,223,0.3)',
+          keyCss: on ? 'background: #E7C98F; color: #1E3A31' : 'box-shadow: inset 0 0 0 1px rgba(244,238,223,0.5); color: #F4EEDF' };
+      })
+    };
+    const L = [['none', 'None'], ['above', 'Above'], ['split-left', 'Left'], ['split-right', 'Right'], ['background', 'Behind']];
+    const layouts = L.map(([k, l]) => ({
+      label: l, on: k === mediaKey, hasImg: k !== 'none',
+      dir: k === 'above' ? 'column' : k === 'split-right' ? 'row-reverse' : 'row',
+      imgFlex: k === 'background' ? '0 0 0px' : (k === 'above' ? '0 0 10px' : '0 0 40%'),
+      imgColor: k === 'none' ? 'transparent' : '#A7B9AF',
+      ring: (k === 'background' ? 'background: #DCE4DF; ' : '') + (k === mediaKey ? 'box-shadow: inset 0 0 0 1.5px #E0542C' : 'box-shadow: inset 0 0 0 1px #EFEDE8'),
+      pick: () => this.setState({ layout: { ...layoutOv, [curId]: k } })
+    }));
+    const media = {
+      any: mediaKey !== 'none', bg: mediaKey === 'background', above: mediaKey === 'above',
+      side: mediaKey === 'split-left' || mediaKey === 'split-right',
+      dir: mediaKey === 'split-right' ? 'row-reverse' : 'row'
+    };
+    const k = { welcome: c0.kind === 'welcome', question: c0.kind === 'question', ending: c0.kind === 'ending' };
+    return {
+      sections, cur, k, media, layouts,
+      progress: Math.round((idx / qs.length) * 100),
+      stageLabel: k.welcome ? 'Welcome screen' : k.ending ? 'Ending screen' : 'Question ' + c0.n + ' of ' + qs.length + ' · ' + (c0.type === 'choice' ? 'keys A–' + String.fromCharCode(64 + c0.opts.length) : 'text'),
+      panelTitle: k.welcome ? 'Welcome screen' : k.ending ? 'Ending' : 'Question ' + c0.n,
+      titleLabel: k.question ? 'Question' : 'Title'
+    };
+  }
+}
+</script>
+</body>
+</html>

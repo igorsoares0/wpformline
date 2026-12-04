@@ -1,0 +1,89 @@
+/*
+ * Admin UI tokens — Form Builder plugin
+ * Scope everything under .formline-admin so nothing leaks into the rest of wp-admin.
+ * These tokens style the ADMIN only. Front-end forms use their own --formline-* vars
+ * generated from the form's `style` object (see SDD › Estilo e templates).
+ */
+.formline-admin {
+  /* Neutrals */
+  --formline-bg: #F4F3F0;            /* workspace ground */
+  --formline-surface: #FFFFFF;       /* panels, sheets, tables */
+  --formline-surface-2: #FAF9F7;     /* insets, row hover, info boxes */
+  --formline-fill: #F1F0EC;          /* segmented-control track, chips, glyph tiles */
+  --formline-fill-active: #E9E7E2;   /* selected nav item / filter */
+  --formline-line: #E7E5E0;          /* hairlines, panel borders */
+  --formline-line-soft: #F1EFEB;     /* dividers inside panels */
+  --formline-line-input: #E2E0DA;    /* input borders */
+  --formline-ink: #1C1B19;           /* text, primary button, chips on canvas */
+  --formline-ink-2: #57544E;         /* secondary text, labels */
+  --formline-ink-3: #6E6A63;         /* muted text (≥ 4.5:1 on --formline-bg) */
+  --formline-disabled-bg: #ECEAE5;   /* disabled primary button */
+
+  /* Accent (persimmon) — selection, focus, change. Nothing else. */
+  --formline-accent: #E0542C;        /* selection ring, toggles on, unsaved dot */
+  --formline-accent-ink: #B5401C;    /* links, "PRO" labels, text-on-light accent */
+  --formline-accent-ink-hover: #8F2F12;
+  --formline-accent-soft: #FBEAE3;   /* badges, smart-tag chips, unread counts */
+  --formline-accent-tint: rgba(224, 84, 44, 0.035); /* selected field background */
+
+  /* Status */
+  --formline-success: #2F7A4F;       /* saved, active, verified */
+  --formline-pending: #C9A227;       /* saving */
+  --formline-draft: #B9B5AC;         /* draft status dot */
+  --formline-error-line: #F2C7B8;    /* error box ring */
+  --formline-warn-bg: #FBF4E4; --formline-warn-ink: #5C4510;
+
+  /* Type */
+  --formline-font: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --formline-font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --formline-text-display: 600 40px/1.05 var(--formline-font);   /* letter-spacing: -0.035em */
+  --formline-text-title: 600 26px/1.2 var(--formline-font);      /* letter-spacing: -0.025em */
+  --formline-text-heading: 600 15px/1.35 var(--formline-font);   /* letter-spacing: -0.01em */
+  --formline-text-body: 400 14px/1.5 var(--formline-font);
+  --formline-text-secondary: 400 13px/1.5 var(--formline-font);
+  --formline-text-label: 500 12px/1.4 var(--formline-font);
+  --formline-text-mono: 400 12px/1.5 var(--formline-font-mono);
+  --formline-text-caps: 600 10px/1 var(--formline-font);         /* letter-spacing: 0.05em; uppercase */
+
+  /* Shape */
+  --formline-radius-xs: 4px;   /* chips, kbd */
+  --formline-radius-sm: 6px;   /* buttons, inputs */
+  --formline-radius-md: 8px;   /* cards inside panels, segmented tracks */
+  --formline-radius-lg: 10px;  /* surfaces */
+  --formline-radius-xl: 12px;  /* dialogs, form sheet */
+
+  /* Space (4px base) */
+  --formline-space-1: 4px;  --formline-space-2: 8px;  --formline-space-3: 12px; --formline-space-4: 16px;
+  --formline-space-5: 20px; --formline-space-6: 24px; --formline-space-8: 32px; --formline-space-12: 48px;
+
+  /* Control sizes */
+  --formline-control-h: 34px;       /* inputs in panels */
+  --formline-control-h-sm: 28px;    /* segmented options */
+  --formline-button-h: 32px;        /* toolbar buttons */
+  --formline-button-h-lg: 36px;     /* page-level buttons */
+  --formline-toolbar-h: 52px;       /* builder top bar */
+  --formline-panel-w: 340px;        /* properties panel */
+
+  /* Elevation */
+  --formline-ring: 0 0 0 1px rgba(28, 27, 25, 0.05);
+  --formline-sheet: 0 1px 2px rgba(28, 27, 25, 0.05), 0 12px 32px -12px rgba(28, 27, 25, 0.12);
+  --formline-float: 0 24px 60px -12px rgba(28, 27, 25, 0.28), 0 0 0 1px rgba(28, 27, 25, 0.06);
+  --formline-selection: 0 0 0 1.5px var(--formline-accent);
+
+  /* Motion */
+  --formline-ease: cubic-bezier(0.2, 0, 0, 1);
+  --formline-dur-fast: 120ms; --formline-dur: 150ms; --formline-dur-slow: 220ms;
+
+  /* Hand the accent to @wordpress/components.
+     Verify these variable names against your installed @wordpress/components version. */
+  --wp-admin-theme-color: var(--formline-accent);
+  --wp-components-color-accent: var(--formline-accent);
+
+  font: var(--formline-text-body);
+  color: var(--formline-ink);
+  background: var(--formline-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formline-admin { --formline-dur-fast: 0ms; --formline-dur: 0ms; --formline-dur-slow: 0ms; }
+}

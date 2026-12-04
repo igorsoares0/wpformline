@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handoff — tokens and components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; padding: 56px clamp(16px, 4vw, 64px) 80px; box-sizing: border-box">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E6A63; margin-bottom: 10px">Handoff · admin UI v1</div>
+    <h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em">Tokens &amp; components</h1>
+    <p style="margin: 12px 0 0; color: #57544E; font-size: 16px; max-width: 680px; line-height: 1.5">Everything the admin app needs to match these screens. Tokens live as CSS variables on one wrapper, and <span style="font-family: 'Geist Mono', monospace; font-size: 14px">@wordpress/components</span> are restyled through them — never forked.</p>
+
+    <!-- Colors -->
+    <h2 style="margin: 56px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Color</h2>
+    <p style="margin: 0 0 20px; color: #6E6A63">Neutrals do almost all the work. The accent marks selection, focus and change, and nothing else.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px">
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="14">
+        <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 10px; padding: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+          <span style="width: 44px; height: 44px; border-radius: 8px; flex: none; background: {{ c.hex }}; box-shadow: inset 0 0 0 1px rgba(28,27,25,0.1)"></span>
+          <span style="min-width: 0">
+            <span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px">{{ c.name }}</span>
+            <span style="display: block; font-size: 12px; color: #6E6A63">{{ c.hex }} · {{ c.role }}</span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Type -->
+    <h2 style="margin: 56px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Type</h2>
+    <p style="margin: 0 0 20px; color: #6E6A63">Geist for the interface, Geist Mono for anything a user might copy — IDs, shortcodes, smart tags, counts. Hierarchy comes from size and weight, not color.</p>
+    <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+      <sc-for list="{{ type }}" as="t" hint-placeholder-count="7">
+        <div style="display: flex; align-items: baseline; gap: 24px; padding: 16px 24px; border-bottom: 1px solid #F1EFEB; flex-wrap: wrap">
+          <span style="width: 160px; flex: none; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E6A63">{{ t.token }}<br>{{ t.spec }}</span>
+          <span style="flex: 1; min-width: 240px; {{ t.css }}">{{ t.sample }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Shape -->
+    <h2 style="margin: 56px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Shape, space, depth</h2>
+    <p style="margin: 0 0 20px; color: #6E6A63">Surfaces are separated by a 1 px ring at 5% ink, not borders. Shadows only on things that float.</p>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap">
+      <div style="flex: 1 1 320px; background: #FFFFFF; border-radius: 10px; padding: 20px 24px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+        <div style="font-size: 13px; font-weight: 600; margin-bottom: 14px">Radius</div>
+        <div style="display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap">
+          <sc-for list="{{ radii }}" as="r" hint-placeholder-count="5">
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <span style="width: 48px; height: 48px; background: #F1F0EC; box-shadow: inset 0 0 0 1.5px #1C1B19; border-radius: {{ r.v }}px"></span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 11px">{{ r.v }}</span>
+              <span style="font-size: 11px; color: #6E6A63">{{ r.use }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 320px; background: #FFFFFF; border-radius: 10px; padding: 20px 24px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+        <div style="font-size: 13px; font-weight: 600; margin-bottom: 14px">Spacing · 4 px base</div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ space }}" as="s" hint-placeholder-count="8">
+            <span style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 11px"><span style="width: 28px; color: #6E6A63">{{ s.v }}</span><span style="height: 8px; border-radius: 2px; background: #E0542C; width: {{ s.v }}px"></span><span style="color: #6E6A63; font-family: 'Geist', sans-serif">{{ s.use }}</span></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 320px; background: #FFFFFF; border-radius: 10px; padding: 20px 24px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+        <div style="font-size: 13px; font-weight: 600; margin-bottom: 14px">Elevation</div>
+        <div style="display: flex; flex-direction: column; gap: 18px; padding: 4px">
+          <sc-for list="{{ shadows }}" as="s" hint-placeholder-count="3">
+            <span style="display: flex; align-items: center; gap: 14px"><span style="width: 64px; height: 36px; border-radius: 8px; background: #FFFFFF; box-shadow: {{ s.v }}"></span><span><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 11px">{{ s.name }}</span><span style="display: block; font-size: 12px; color: #6E6A63">{{ s.use }}</span></span></span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- Components -->
+    <h2 style="margin: 56px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Component map</h2>
+    <p style="margin: 0 0 20px; color: #6E6A63">What each piece is built from. “Restyle” means a scoped override under <span style="font-family: 'Geist Mono', monospace">.fb-admin</span>; “Custom” means our own component on top of primitives.</p>
+    <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05); overflow-x: auto">
+      <div style="min-width: 860px">
+        <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 90px minmax(0, 2fr); gap: 16px; padding: 12px 24px; font-size: 12px; color: #6E6A63; border-bottom: 1px solid #EFEDE8">
+          <span>UI element</span><span>Built from</span><span>Approach</span><span>Notes</span>
+        </div>
+        <sc-for list="{{ comps }}" as="c" hint-placeholder-count="16">
+          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 90px minmax(0, 2fr); gap: 16px; padding: 12px 24px; border-bottom: 1px solid #F3F1ED; align-items: baseline; font-size: 13px">
+            <span style="font-weight: 500">{{ c.ui }}</span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E3B36">{{ c.wp }}</span>
+            <span><span style="font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; {{ c.tagCss }}">{{ c.how }}</span></span>
+            <span style="color: #57544E; line-height: 1.5">{{ c.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Code -->
+    <h2 style="margin: 56px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Wiring it up</h2>
+    <p style="margin: 0 0 20px; color: #6E6A63">One wrapper scopes everything, so nothing leaks into the rest of wp-admin.</p>
+    <pre style="margin: 0; background: #1C1B19; color: #EDEAE3; border-radius: 10px; padding: 24px; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.7; overflow-x: auto; white-space: pre">{{ code }}</pre>
+
+    <!-- Rules -->
+    <h2 style="margin: 56px 0 18px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Rules worth keeping</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px 32px">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="8">
+        <div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E4E1DA">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #B5401C; width: 20px; flex: none">{{ r.n }}</span>
+          <span style="font-size: 14px; line-height: 1.5"><span style="font-weight: 600">{{ r.t }}</span> <span style="color: #57544E">{{ r.d }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = [
+      ['--fb-bg', '#F4F3F0', 'workspace ground'], ['--fb-surface', '#FFFFFF', 'panels, sheets'], ['--fb-surface-2', '#FAF9F7', 'insets, row hover'],
+      ['--fb-fill', '#F1F0EC', 'segment tracks, chips'], ['--fb-line', '#E7E5E0', 'hairlines'], ['--fb-line-input', '#E2E0DA', 'input borders'],
+      ['--fb-ink', '#1C1B19', 'text, primary button'], ['--fb-ink-2', '#57544E', 'secondary text'], ['--fb-ink-3', '#6E6A63', 'muted, ≥4.5:1 on bg'],
+      ['--fb-accent', '#E0542C', 'selection, focus, unsaved'], ['--fb-accent-ink', '#B5401C', 'links, Pro labels'], ['--fb-accent-soft', '#FBEAE3', 'badges, smart tags'],
+      ['--fb-success', '#2F7A4F', 'saved, active'], ['--fb-pending', '#C9A227', 'saving']
+    ].map(([name, hex, role]) => ({ name, hex, role }));
+    const type = [
+      ['display', '40 / 600 / −0.035em', 'font-size: 40px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05', 'Forms'],
+      ['title', '26 / 600 / −0.025em', 'font-size: 26px; font-weight: 600; letter-spacing: -0.025em', 'Notifications'],
+      ['heading', '15 / 600 / −0.01em', 'font-size: 15px; font-weight: 600; letter-spacing: -0.01em', 'Project inquiry'],
+      ['body', '14 / 400', 'font-size: 14px', 'Emails sent when someone submits this form.'],
+      ['secondary', '13 / 400 · ink-3', 'font-size: 13px; color: #6E6A63', 'Edited 2 hours ago'],
+      ['label', '12 / 500 · ink-2', 'font-size: 12px; font-weight: 500; color: #57544E', 'Placeholder'],
+      ['mono', '11–13 / 400 · Geist Mono', "font-family: 'Geist Mono', monospace; font-size: 13px", '[fb_form id="42"]  {field:email}'],
+      ['caps', '10 / 600 / +0.05em', 'font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C', 'PRO']
+    ].map(([token, spec, css, sample]) => ({ token, spec, css, sample }));
+    const radii = [[4, 'chips'], [6, 'controls'], [8, 'cards in panels'], [10, 'surfaces'], [12, 'dialogs']].map(([v, use]) => ({ v, use }));
+    const space = [[4, 'icon gaps'], [8, 'inline groups'], [12, 'toolbar gaps'], [16, 'field stacks'], [20, 'panel padding'], [24, 'section padding'], [32, 'major blocks'], [48, 'page rhythm']].map(([v, use]) => ({ v, use }));
+    const shadows = [
+      ['--fb-ring', '0 0 0 1px rgba(28,27,25,0.05)', 'every surface'],
+      ['--fb-sheet', '0 1px 2px rgba(28,27,25,0.05), 0 12px 32px -12px rgba(28,27,25,0.12)', 'the form sheet'],
+      ['--fb-float', '0 24px 60px -12px rgba(28,27,25,0.28), 0 0 0 1px rgba(28,27,25,0.06)', 'popovers, modals']
+    ].map(([name, v, use]) => ({ name, v, use }));
+    const tag = { Restyle: 'background: #F1F0EC; color: #3E3B36', Custom: 'background: #FBEAE3; color: #8F2F12', 'As is': 'background: #E6F1EA; color: #245E3C' };
+    const comps = [
+      ['Primary button', 'Button variant="primary"', 'Restyle', 'Ink background, 6 px radius, 32/36 px tall. Disabled state = fill + ink-3, used for “nothing to save”.'],
+      ['Secondary button', 'Button variant="secondary"', 'Restyle', '1 px input border instead of WP blue.'],
+      ['Text inputs', 'TextControl, TextareaControl', 'Restyle', '34 px, 6 px radius, label 12/500 above.'],
+      ['Toggles', 'ToggleControl', 'Restyle', 'Accent track when on. Always paired with a visible label.'],
+      ['Segmented controls', '__experimentalToggleGroupControl', 'Restyle', 'Builder tabs, widths, devices, presets options. Fill track, white raised pill.'],
+      ['Collapsible sections', 'PanelBody', 'Restyle', 'No borders around; hairline between. Closed state shows a summary on the right.'],
+      ['Selects', 'SelectControl / CustomSelectControl', 'Restyle', 'Native select for logic rules (fast, accessible).'],
+      ['Range', 'RangeControl', 'Restyle', 'Corner radius. Value shown in mono beside the label.'],
+      ['Color swatches', 'ColorPalette + ColorPicker', 'Restyle', 'Round 26 px swatches, ring on the selected one.'],
+      ['Overflow menus', 'DropdownMenu', 'As is', 'Default WP styling reads fine here.'],
+      ['Modals', 'Modal', 'Restyle', 'Upgrade and destructive confirms only. 12 px radius, float shadow.'],
+      ['Toasts', 'SnackbarList (core/notices)', 'Restyle', 'Ink background. Undo action on every destructive change.'],
+      ['Field picker', 'Popover + SearchControl + Composite', 'Custom', 'Composite gives arrow-key navigation across the two-column list.'],
+      ['Canvas fields', '@dnd-kit/sortable + DragOverlay', 'Custom', 'KeyboardSensor with sortableKeyboardCoordinates; custom announcements in plain language.'],
+      ['Entries table', '@wordpress/dataviews (optional)', 'Custom', 'Our row styling; DataViews handles paging, filters and bulk actions if adopted.'],
+      ['Icons', '@wordpress/icons + own set', 'Custom', 'Stroke 1.75, 16 px in UI. Field types use mono glyph tiles instead of icons.']
+    ].map(([ui, wp, how, note]) => ({ ui, wp, how, note, tagCss: tag[how] }));
+    const code = [
+      '/* admin/src/style.scss */',
+      '.fb-admin {',
+      '  --fb-bg: #F4F3F0;        --fb-surface: #FFFFFF;',
+      '  --fb-ink: #1C1B19;       --fb-ink-2: #57544E;   --fb-ink-3: #6E6A63;',
+      '  --fb-line: #E7E5E0;      --fb-line-input: #E2E0DA;',
+      '  --fb-accent: #E0542C;    --fb-accent-ink: #B5401C;',
+      '  --fb-radius: 6px;        --fb-font: "Geist", system-ui, sans-serif;',
+      '',
+      '  /* hand the accent to WP components that read the admin theme color */',
+      '  --wp-admin-theme-color: var(--fb-accent);',
+      '  --wp-components-color-accent: var(--fb-accent);',
+      '  font-family: var(--fb-font);',
+      '  color: var(--fb-ink);',
+      '}',
+      '',
+      '.fb-admin .components-button.is-primary {',
+      '  background: var(--fb-ink);',
+      '  border-radius: var(--fb-radius);',
+      '}',
+      '.fb-admin .components-button.is-primary:disabled {',
+      '  background: #ECEAE5; color: var(--fb-ink-3);',
+      '}',
+      '',
+      '/* selection on the canvas */',
+      '.fb-field.is-selected {',
+      '  box-shadow: 0 0 0 1.5px var(--fb-accent);',
+      '  background: color-mix(in srgb, var(--fb-accent) 3.5%, transparent);',
+      '}'
+    ].join('\n');
+    const rules = [
+      ['Selection is a ring, not a border.', '1.5 px accent ring plus a 3.5% tint. Nothing else on screen uses the accent at that strength.'],
+      ['One primary action per view.', 'Update, Save changes, New form. Everything else is secondary or a text link.'],
+      ['Disabled save means saved.', 'The Update button wakes up only with unsaved changes; the status dot says why.'],
+      ['Pro is a word, not a wall.', '“PRO” in 10 px caps, a lock in the picker, a modal only when the user reaches for it.'],
+      ['Copyable things are mono.', 'Field keys, shortcodes, smart tags, IDs and counts.'],
+      ['Editor and form never share a look.', 'The admin uses Geist and persimmon; previews use the form’s own preset or the theme.'],
+      ['Undo beats confirm.', 'Deletes and moves show a toast with Undo instead of an “Are you sure?” dialog.'],
+      ['Every control has a visible label.', 'Icon-only buttons carry aria-label and a tooltip; touch targets reach 44 px on mobile.']
+    ].map(([t, d], i) => ({ n: String(i + 1).padStart(2, '0'), t, d }));
+    return { colors, type, radii, space, shadows, comps, code, rules };
+  }
+}
+</script>
+</body>
+</html>

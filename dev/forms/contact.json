@@ -1,0 +1,19 @@
+{
+	"version": 1,
+	"settings": { "submitLabel": "Send", "layout": "stacked", "cssClass": "" },
+	"fields": [
+		{ "id": "f_a1", "type": "text", "name": "full_name", "label": "Name", "required": true, "width": "1/2", "maxLength": 100 },
+		{ "id": "f_b2", "type": "email", "name": "email", "label": "Email", "required": true, "width": "1/2" },
+		{ "id": "f_c3", "type": "select", "name": "topic", "label": "Topic",
+			"options": [ { "label": "Sales", "value": "sales" }, { "label": "Support", "value": "support" } ] },
+		{ "id": "f_d4", "type": "textarea", "name": "message", "label": "Message", "required": true, "maxLength": 5000 },
+		{ "id": "f_e5", "type": "checkbox", "name": "consent", "label": "Privacy", "required": true,
+			"options": [ { "label": "I agree to the privacy policy.", "value": "yes" } ] },
+		{ "id": "f_f6", "type": "hidden", "name": "source_page", "defaultValue": "{page_url}" }
+	],
+	"notifications": [
+		{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}",
+			"subject": "New lead: {field:full_name}", "body": "{all_fields}" }
+	],
+	"confirmation": { "type": "message", "message": "Thanks, {field:full_name}! We'll get back to you soon.", "redirectUrl": "" }
+}

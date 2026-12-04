@@ -1,0 +1,12 @@
+{
+	"id": "outline",
+	"title": "Outline",
+	"style": {
+		"colors": { "primary": "#3B4CCA", "text": "#1A1A1A", "fieldBg": "#FFFFFF", "border": "#1A1A1A" },
+		"radius": 0,
+		"spacing": "comfortable",
+		"fieldStyle": "outline",
+		"button": { "width": "auto", "style": "outline" },
+		"container": { "type": "card", "shadow": "none", "padding": 32 }
+	}
+}

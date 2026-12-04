@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forms dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3F0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+.fb-row:hover{background:#FAF9F7}
+.fb-row:hover .fb-rowact{opacity:1}
+.fb-navlink{color:#6E6A63;text-decoration:none}
+.fb-navlink:hover{color:#1C1B19}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+
+  <!-- WordPress admin bar (environment) -->
+  <div style="height: 32px; background: #1D2327; color: #C3C4C7; display: flex; align-items: center; gap: 18px; padding: 0 12px; font-size: 13px; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A7AAAD" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M6.5 8.5 9.8 17l2.2-6.2L14.2 17l3.3-8.5"></path></svg>
+    <span>Northlight Studio</span>
+    <span>+ New</span>
+    <span style="margin-left: auto">Howdy, admin</span>
+  </div>
+
+  <div style="display: flex; flex: 1; min-height: 0">
+    <!-- WordPress admin menu, collapsed -->
+    <nav aria-label="WordPress admin" style="width: 36px; flex: none; background: #1D2327; display: flex; flex-direction: column; align-items: center; padding-top: 8px; gap: 4px">
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 8h6V4h-6zM4 20h6v-4H4z"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="m4 16 5-5 4 4 3-3 4 4"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: #2271B1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h8"></path><rect x="15" y="14" width="4" height="5" rx="1"></rect></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></span>
+    </nav>
+
+    <main style="flex: 1; min-width: 0; padding: 0 clamp(16px, 4vw, 56px) 72px">
+      <!-- Plugin nav -->
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 28px; height: 60px; border-bottom: 1px solid #E4E1DA; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 10px; margin-right: 8px">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1" fill="#1C1B19"></rect><rect x="3" y="10" width="11" height="4" rx="1" fill="#1C1B19"></rect><rect x="3" y="16" width="7" height="4" rx="1" fill="#E0542C"></rect></svg>
+          <span style="font-weight: 600; letter-spacing: -0.01em">Forms</span>
+        </div>
+        <a href="Main.dc.html" style="color: #1C1B19; text-decoration: none; font-weight: 500; height: 60px; display: flex; align-items: center; box-shadow: inset 0 -2px 0 #1C1B19">All forms</a>
+        <a class="fb-navlink" href="Entries.dc.html" style="display: flex; align-items: center; gap: 6px">Entries <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #B5401C; background: #FBEAE3; border-radius: 4px; padding: 1px 5px">17</span></a>
+        <a class="fb-navlink" href="GlobalSettings.dc.html">Settings</a>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 13px">
+          <a class="fb-navlink" href="#docs">Docs</a>
+          <span style="color: #6E6A63">Free plan · <a href="#pro" style="text-decoration: none; font-weight: 500">See Pro</a></span>
+        </span>
+      </div>
+
+      <div style="max-width: 1180px; margin: 0 auto">
+        <!-- Header -->
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 44px 0 28px; flex-wrap: wrap">
+          <div>
+            <h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em">Forms</h1>
+            <p style="margin: 10px 0 0; color: #6E6A63; font-size: 15px">6 forms · <span style="color: #1C1B19; font-weight: 500">1,284 entries</span> in the last 30 days, 17 unread</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+            <label style="position: relative; display: flex; align-items: center">
+              <span style="position: absolute; left: 10px; color: #8A867E; display: flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+              <input aria-label="Search forms" placeholder="Search forms" style="height: 36px; width: 220px; box-sizing: border-box; border: 1px solid #DEDBD4; background: #FFFFFF; border-radius: 7px; padding: 0 12px 0 32px; font: inherit; font-size: 13px; color: #1C1B19; outline: none">
+            </label>
+            <a href="NewForm.dc.html" style="height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 12px; background: #1C1B19; color: #FFFFFF; border-radius: 7px; text-decoration: none; font-weight: 500; font-size: 13px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New form
+            </a>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 14px; flex-wrap: wrap">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+            <button onClick="{{ f.pick }}" style="{{ f.css }}">{{ f.label }} <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #8A867E; margin-left: 4px">{{ f.count }}</span></button>
+          </sc-for>
+          <span style="margin-left: auto; font-size: 13px; color: #6E6A63; display: flex; align-items: center; gap: 6px">Sorted by <button style="border: 0; background: none; padding: 0; font: inherit; color: #1C1B19; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; cursor: pointer">Last edited<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+        </div>
+
+        <!-- List -->
+        <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px rgba(28,27,25,0.05), 0 0 0 1px rgba(28,27,25,0.04); overflow-x: auto">
+          <div style="min-width: 900px">
+            <div style="display: grid; grid-template-columns: minmax(0, 2.6fr) 130px 104px 200px 130px 92px; gap: 16px; padding: 12px 24px; font-size: 12px; color: #6E6A63; border-bottom: 1px solid #EFEDE8">
+              <span>Name</span><span>Mode</span><span>Status</span><span>Entries · last 14 days</span><span>Edited</span><span></span>
+            </div>
+            <sc-for list="{{ forms }}" as="r" hint-placeholder-count="6">
+              <div class="fb-row" style="display: grid; grid-template-columns: minmax(0, 2.6fr) 130px 104px 200px 130px 92px; gap: 16px; align-items: center; padding: 16px 24px; border-bottom: 1px solid #F1EFEB">
+                <div style="min-width: 0">
+                  <a href="BuilderFields.dc.html" style="color: #1C1B19; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: -0.01em">{{ r.name }}</a>
+                  <div style="display: flex; gap: 10px; margin-top: 4px; font-size: 12px; color: #6E6A63; align-items: center">
+                    <span style="font-family: 'Geist Mono', monospace">[fb_form id="{{ r.id }}"]</span>
+                    <span>{{ r.fields }} fields</span>
+                  </div>
+                </div>
+                <span style="font-size: 13px; color: #57544E; display: flex; align-items: center; gap: 6px">{{ r.mode }}<sc-if value="{{ r.pro }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: #B5401C">PRO</span></sc-if></span>
+                <span style="font-size: 13px; display: flex; align-items: center; gap: 7px; color: #1C1B19"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{ r.dot }}"></span>{{ r.status }}</span>
+                <div style="display: flex; align-items: center; gap: 14px">
+                  <span style="display: flex; align-items: flex-end; gap: 2px; height: 22px; width: 84px" aria-hidden="true">
+                    <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="14">
+                      <span style="width: 4px; border-radius: 1px; height: {{ b.h }}px; background: {{ b.c }}"></span>
+                    </sc-for>
+                  </span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-variant-numeric: tabular-nums">{{ r.total }}</span>
+                  <sc-if value="{{ r.hasNew }}" hint-placeholder-val="{{ false }}"><a href="Entries.dc.html" style="font-size: 11px; font-weight: 500; color: #B5401C; background: #FBEAE3; border-radius: 4px; padding: 2px 6px; text-decoration: none">{{ r.unread }} new</a></sc-if>
+                </div>
+                <span style="font-size: 13px; color: #6E6A63">{{ r.edited }}</span>
+                <span class="fb-rowact" style="display: flex; gap: 2px; justify-content: flex-end; opacity: 0.35">
+                  <a href="Entries.dc.html" aria-label="View entries" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #57544E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></a>
+                  <a href="Main.dc.html" aria-label="Duplicate" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #57544E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></a>
+                  <a href="Main.dc.html" aria-label="More actions" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #57544E"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg></a>
+                </span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 56px 24px; text-align: center; color: #6E6A63">No forms match this filter.</div>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- Embed hint -->
+        <div style="display: flex; gap: 40px; padding: 28px 4px 0; color: #6E6A63; font-size: 13px; flex-wrap: wrap">
+          <span><span style="color: #1C1B19; font-weight: 500">Embed anywhere.</span> Use the Form block in the editor, or paste a shortcode.</span>
+          <span><span style="color: #1C1B19; font-weight: 500">Standalone pages.</span> Every form also lives at <span style="font-family: 'Geist Mono', monospace; color: #1C1B19">/form/&#123;slug&#125;</span>.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = { filter: 'all' };
+  renderVals() {
+    const mk = (arr, hot) => arr.map((v, i) => ({ h: Math.max(2, v), c: i >= arr.length - 3 && hot ? '#E0542C' : '#D6D2CA' }));
+    const all = [
+      { id: 42, name: 'Project inquiry', fields: 9, mode: 'Classic', pro: false, active: true, total: '342', unread: 12, edited: '2 hours ago', bars: mk([6,9,7,12,8,10,14,9,11,16,13,10,18,15], true) },
+      { id: 38, name: 'Newsletter signup', fields: 2, mode: 'Classic', pro: false, active: true, total: '1,906', unread: 3, edited: 'Yesterday', bars: mk([14,12,16,18,15,20,17,19,22,18,21,16,20,22], true) },
+      { id: 51, name: 'Client onboarding', fields: 14, mode: 'Conversational', pro: true, active: true, total: '58', unread: 0, edited: '3 days ago', bars: mk([2,4,3,2,5,3,6,4,3,5,4,2,3,4], false) },
+      { id: 33, name: 'Workshop registration — March', fields: 7, mode: 'Classic', pro: false, active: true, total: '211', unread: 0, edited: 'Nov 18', bars: mk([8,10,6,9,12,7,5,8,6,4,5,3,4,2], false) },
+      { id: 47, name: 'Renovation quote request', fields: 11, mode: 'Classic', pro: false, active: true, total: '97', unread: 2, edited: 'Nov 12', bars: mk([3,5,4,6,3,7,5,4,6,5,8,4,6,7], true) },
+      { id: 55, name: 'Customer feedback (NPS)', fields: 4, mode: 'Conversational', pro: true, active: false, total: '0', unread: 0, edited: 'Nov 9', bars: mk([0,0,0,0,0,0,0,0,0,0,0,0,0,0], false) }
+    ].map(r => ({ ...r, status: r.active ? 'Active' : 'Draft', dot: r.active ? '#2F7A4F' : '#B9B5AC', hasNew: r.unread > 0 }));
+    const f = this.state.filter;
+    const forms = all.filter(r => f === 'all' || (f === 'active' && r.active) || (f === 'draft' && !r.active));
+    const filters = [['all','All',6],['active','Active',5],['draft','Drafts',1]].map(([k,l,c]) => ({
+      label: l, count: c, pick: () => this.setState({ filter: k }),
+      css: 'height: 30px; padding: 0 12px; border-radius: 6px; border: 0; font: inherit; font-size: 13px; cursor: pointer; ' + (f === k ? 'background: #E9E7E2; color: #1C1B19; font-weight: 500' : 'background: transparent; color: #57544E')
+    }));
+    return { forms, filters, isEmpty: forms.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

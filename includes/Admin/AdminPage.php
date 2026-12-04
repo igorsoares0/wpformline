@@ -1,0 +1,155 @@
+<?php
+/**
+ * wp-admin screens: forms list and the full-screen builder (one React app).
+ *
+ * @package Formline
+ */
+
+namespace Formline\Admin;
+
+use Formline\Install\Installer;
+use Formline\Plugin;
+use Formline\Render\Shortcode;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Registers the "Formline" menu and loads the admin app.
+ * `admin.php?page=formline-forms` shows the list; `&form=<id>` opens the builder.
+ */
+final class AdminPage {
+
+	const SLUG          = 'formline-forms';
+	const ENTRIES_SLUG  = 'formline-entries';
+	const SETTINGS_SLUG = 'formline-settings';
+
+	/**
+	 * Hook suffixes of our screens, keyed by screen name.
+	 *
+	 * @var array<string, string>
+	 */
+	private static $hooks = array();
+
+	/**
+	 * Registers hooks.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
+	}
+
+	/**
+	 * Adds the top-level menu.
+	 *
+	 * @return void
+	 */
+	public static function add_menu() {
+		self::$hooks['forms'] = (string) add_menu_page(
+			__( 'Formline', 'formline' ),
+			__( 'Formline', 'formline' ),
+			Installer::CAPABILITY,
+			self::SLUG,
+			array( __CLASS__, 'render' ),
+			'dashicons-feedback',
+			30
+		);
+		add_submenu_page( self::SLUG, __( 'All forms', 'formline' ), __( 'All forms', 'formline' ), Installer::CAPABILITY, self::SLUG );
+		self::$hooks['entries']  = (string) add_submenu_page( self::SLUG, __( 'Entries', 'formline' ), __( 'Entries', 'formline' ), Installer::CAPABILITY, self::ENTRIES_SLUG, array( __CLASS__, 'render' ) );
+		self::$hooks['settings'] = (string) add_submenu_page( self::SLUG, __( 'Form settings', 'formline' ), __( 'Settings', 'formline' ), Installer::CAPABILITY, self::SETTINGS_SLUG, array( __CLASS__, 'render' ) );
+	}
+
+	/**
+	 * App mount point.
+	 *
+	 * @return void
+	 */
+	public static function render() {
+		echo '<div id="formline-admin-root" class="formline-admin"></div>';
+	}
+
+	/**
+	 * Whether the current screen is the builder.
+	 *
+	 * @return bool
+	 */
+	private static function is_builder() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing.
+		return isset( $_GET['page'], $_GET['form'] ) && self::SLUG === $_GET['page'] && absint( $_GET['form'] ) > 0;
+	}
+
+	/**
+	 * Marks the builder screen so CSS can hide the wp-admin chrome.
+	 *
+	 * @param string $classes Body classes.
+	 * @return string
+	 */
+	public static function body_class( $classes ) {
+		return self::is_builder() ? $classes . ' formline-is-builder' : $classes;
+	}
+
+	/**
+	 * Loads the admin app on our screen only.
+	 *
+	 * @param string $hook_suffix Current screen hook.
+	 * @return void
+	 */
+	public static function enqueue( $hook_suffix ) {
+		$screen = array_search( $hook_suffix, self::$hooks, true );
+		if ( false === $screen || '' === $hook_suffix ) {
+			return;
+		}
+		if ( 'forms' === $screen && self::is_builder() ) {
+			$screen = 'builder';
+			wp_enqueue_media(); // Image and heading blocks pick images from the media library.
+		}
+
+		$asset_file = FORMLINE_PLUGIN_DIR . 'build/admin/index.asset.php';
+		if ( ! file_exists( $asset_file ) ) {
+			add_action(
+				'admin_notices',
+				static function () {
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'The Forms admin app is not built. Run `npm run build`.', 'formline' ) . '</p></div>';
+				}
+			);
+			return;
+		}
+		$asset = require $asset_file;
+
+		// The canvas previews forms with the same stylesheet the site uses.
+		wp_enqueue_style( 'formline-form', FORMLINE_PLUGIN_URL . 'assets/css/form.css', array(), FORMLINE_VERSION );
+		wp_enqueue_style( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.css', array( 'wp-components', 'formline-form' ), $asset['version'] );
+		wp_enqueue_script( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'formline-admin', 'formline', FORMLINE_PLUGIN_DIR . 'languages' );
+
+		wp_add_inline_script( 'formline-admin', 'window.formlineAdmin=' . wp_json_encode( self::app_data( $screen ) ) . ';', 'before' );
+	}
+
+	/**
+	 * Bootstrap data for the app.
+	 *
+	 * @param string $screen forms | builder | entries | settings.
+	 * @return array<string, mixed>
+	 */
+	private static function app_data( $screen ) {
+		$types = array();
+		foreach ( Plugin::instance()->fields()->all() as $field ) {
+			$types[] = $field->to_builder_meta();
+		}
+
+		return array(
+			'screen'          => $screen,
+			'entriesUrl'      => admin_url( 'admin.php?page=' . self::ENTRIES_SLUG ),
+			'settingsUrl'     => admin_url( 'admin.php?page=' . self::SETTINGS_SLUG ),
+			'restUrl'         => esc_url_raw( rest_url() ),
+			'restNonce'       => wp_create_nonce( 'wp_rest' ),
+			'privacyToolsUrl' => admin_url( 'export-personal-data.php' ),
+			'formsUrl'        => admin_url( 'admin.php?page=' . self::SLUG ),
+			'shortcodeTag'    => Shortcode::TAG,
+			'fieldTypes'      => $types,
+			'siteName'        => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+		);
+	}
+}

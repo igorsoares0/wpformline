@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New form — templates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+.fb-tpl:hover .fb-use{opacity:1}
+.fb-tpl:hover .fb-thumb{box-shadow:0 0 0 1px rgba(28,27,25,0.12),0 10px 24px -12px rgba(28,27,25,0.25)}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+  <header style="height: 52px; display: flex; align-items: center; padding: 0 12px; gap: 12px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+    <a href="Main.dc.html" aria-label="Close" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #57544E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+    <span style="font-weight: 600">New form</span>
+    <span style="margin-left: auto; font-size: 13px; color: #6E6A63">Step 1 of 2 · Choose a starting point</span>
+  </header>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 48px) 80px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 36px">
+      <div>
+        <h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em">What are you building?</h1>
+        <p style="margin: 10px 0 0; color: #6E6A63; font-size: 15px; max-width: 520px">Start from a template — fields, emails and style come ready, and you can change everything.</p>
+      </div>
+      <label style="position: relative; display: flex; align-items: center">
+        <span style="position: absolute; left: 10px; color: #8A867E; display: flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+        <input aria-label="Search templates" placeholder="Search templates" style="height: 36px; width: 240px; box-sizing: border-box; border: 1px solid #DEDBD4; background: #FFFFFF; border-radius: 7px; padding: 0 12px 0 32px; font: inherit; font-size: 13px; outline: none">
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
+      <nav aria-label="Template categories" style="flex: 1 1 170px; max-width: 200px; display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+          <button onClick="{{ c.pick }}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 6px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; {{ c.css }}">{{ c.label }}<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">{{ c.count }}</span></button>
+        </sc-for>
+      </nav>
+
+      <div style="flex: 999 1 600px; min-width: 0">
+        <!-- Blank starts -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 40px">
+          <a href="States.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(28,27,25,0.06); text-decoration: none; color: #1C1B19">
+            <span style="width: 44px; height: 44px; border-radius: 8px; border: 1.5px dashed #C9C5BC; display: flex; align-items: center; justify-content: center; color: #57544E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+            <span><span style="display: block; font-weight: 600">Blank form</span><span style="font-size: 13px; color: #6E6A63">Start from an empty canvas</span></span>
+          </a>
+          <a href="Conversational.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(28,27,25,0.06); text-decoration: none; color: #1C1B19">
+            <span style="width: 44px; height: 44px; border-radius: 8px; background: #1C1B19; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 12px">1 →</span>
+            <span><span style="display: flex; gap: 6px; align-items: center; font-weight: 600">Blank conversational <span style="font-size: 9px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span></span><span style="font-size: 13px; color: #6E6A63">One question per screen</span></span>
+          </a>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">{{ heading }}</h2>
+          <span style="font-size: 13px; color: #6E6A63">{{ shown }}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 20px">
+          <sc-for list="{{ tpls }}" as="t" hint-placeholder-count="6">
+            <div class="fb-tpl" style="position: relative">
+              <div class="fb-thumb" style="height: 230px; border-radius: 10px; overflow: hidden; padding: 22px 26px; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; box-shadow: 0 0 0 1px rgba(28,27,25,0.06); background: {{ t.page }}">
+                <div style="width: 100%; max-width: 220px; border-radius: {{ t.cardR }}px; padding: {{ t.cardPad }}px; box-sizing: border-box; font-family: 'Inter', sans-serif; background: {{ t.card }}; box-shadow: {{ t.cardShadow }}">
+                  <div style="font-family: {{ t.titleFont }}; font-size: 13px; font-weight: 600; color: {{ t.ink }}; margin-bottom: 3px">{{ t.title }}</div>
+                  <div style="font-size: 8px; color: {{ t.muted }}; margin-bottom: 9px">{{ t.sub }}</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 7px 6px">
+                    <sc-for list="{{ t.fields }}" as="f" hint-placeholder-count="3">
+                      <div style="width: {{ f.w }}">
+                        <div style="font-size: 7px; font-weight: 500; color: {{ t.ink }}; margin-bottom: 3px">{{ f.label }}</div>
+                        <sc-if value="{{ f.isBox }}" hint-placeholder-val="{{ true }}"><div style="height: {{ f.h }}px; border-radius: {{ t.fieldR }}px; background: {{ t.fieldBg }}; box-shadow: {{ t.fieldLine }}"></div></sc-if>
+                        <sc-if value="{{ f.isChoice }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><span style="font-size: 6.5px; color: {{ t.ink }}; padding: 3px 5px; border-radius: 3px; background: {{ t.fieldBg }}; box-shadow: {{ t.fieldLine }}">{{ o.l }}</span></sc-for></div></sc-if>
+                        <sc-if value="{{ f.isNps }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="11"><span style="font-size: 6px; text-align: center; color: {{ t.ink }}; padding: 3px 0; border-radius: 2px; background: {{ t.fieldBg }}; box-shadow: {{ t.fieldLine }}">{{ o.l }}</span></sc-for></div></sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top: 10px; height: 18px; border-radius: {{ t.fieldR }}px; background: {{ t.primary }}; color: {{ t.btnInk }}; font-size: 7px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ t.btn }}</div>
+                </div>
+              </div>
+              <a href="BuilderFields.dc.html" class="fb-use" style="position: absolute; top: 12px; right: 12px; opacity: 0; height: 30px; padding: 0 12px; border-radius: 6px; background: #1C1B19; color: #FFFFFF; font-size: 12px; font-weight: 500; text-decoration: none; display: flex; align-items: center">Use template</a>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; gap: 8px">
+                <span style="font-weight: 600; font-size: 14px">{{ t.name }}</span>
+                <sc-if value="{{ t.pro }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span></sc-if>
+              </div>
+              <div style="font-size: 13px; color: #6E6A63; margin-top: 2px">{{ t.meta }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  state = { cat: 'all' };
+  renderVals() {
+    const S = {
+      soft: { page: '#EFEDE7', card: '#FFFFFF', cardR: 10, cardPad: 14, cardShadow: '0 6px 18px -8px rgba(31,42,38,0.25)', ink: '#1F2A26', muted: '#5B6661', fieldBg: '#F2F1EC', fieldLine: 'none', fieldR: 5, primary: '#23483C', btnInk: '#FFFFFF', titleFont: "'Source Serif 4', serif", preset: 'Soft Card' },
+      minimal: { page: '#FFFFFF', card: 'transparent', cardR: 0, cardPad: 4, cardShadow: 'none', ink: '#1C1B19', muted: '#6E6A63', fieldBg: '#FFFFFF', fieldLine: 'inset 0 0 0 1px #CFCBC3', fieldR: 3, primary: '#1C1B19', btnInk: '#FFFFFF', titleFont: "'Inter', sans-serif", preset: 'Minimal' },
+      bold: { page: '#F2EFE6', card: 'transparent', cardR: 0, cardPad: 4, cardShadow: 'none', ink: '#111111', muted: '#3D3D3D', fieldBg: '#FFFFFF', fieldLine: 'inset 0 0 0 1.5px #111111', fieldR: 0, primary: '#111111', btnInk: '#FFFFFF', titleFont: "'Inter', sans-serif", preset: 'Bold' },
+      dark: { page: '#121413', card: '#1B1E1D', cardR: 10, cardPad: 14, cardShadow: 'none', ink: '#ECEDEA', muted: '#A3ABA7', fieldBg: '#242827', fieldLine: 'none', fieldR: 4, primary: '#E7D9C4', btnInk: '#121413', titleFont: "'Inter', sans-serif", preset: 'Dark' },
+      outline: { page: '#FBFAF7', card: 'transparent', cardR: 0, cardPad: 4, cardShadow: 'none', ink: '#2A3B5C', muted: '#5A6478', fieldBg: 'transparent', fieldLine: 'inset 0 -1px 0 #7C879C', fieldR: 0, primary: '#2B4C8C', btnInk: '#FFFFFF', titleFont: "'Source Serif 4', serif", preset: 'Outline' },
+      glass: { page: '#36544A', card: 'rgba(255,255,255,0.14)', cardR: 12, cardPad: 14, cardShadow: 'inset 0 0 0 1px rgba(255,255,255,0.25)', ink: '#FFFFFF', muted: '#D6E2DC', fieldBg: 'rgba(255,255,255,0.16)', fieldLine: 'none', fieldR: 5, primary: '#F1E6D2', btnInk: '#1D2E29', titleFont: "'Inter', sans-serif", preset: 'Glass' }
+    };
+    const box = (label, w, h) => ({ label, w: w === 'half' ? 'calc(50% - 3px)' : '100%', h: h || 14, isBox: true });
+    const choice = (label, opts) => ({ label, w: '100%', isChoice: true, opts: opts.map(l => ({ l })) });
+    const nps = (label) => ({ label, w: '100%', isNps: true, opts: Array.from({ length: 11 }, (_, i) => ({ l: String(i) })) });
+    const all = [
+      { cat: 'contact', name: 'Simple contact', meta: '3 fields · Minimal', pro: false, s: 'minimal', title: 'Get in touch', sub: 'We usually reply the same day.', btn: 'Send message', fields: [box('Name', 'half'), box('Email', 'half'), box('Message', 'full', 40)] },
+      { cat: 'contact', name: 'Studio inquiry', meta: '8 fields · Soft Card', pro: false, s: 'soft', title: 'Tell us about your project', sub: 'We reply within two working days.', btn: 'Send inquiry', fields: [box('Full name', 'half'), box('Work email', 'half'), box('Budget'), choice('Services', ['Brand', 'Website', 'Product'])] },
+      { cat: 'newsletter', name: 'Newsletter signup', meta: '2 fields · Bold', pro: false, s: 'bold', title: 'The Monday Letter', sub: 'One useful idea a week. No spam.', btn: 'SUBSCRIBE', fields: [box('Email'), choice('Topics', ['Design', 'Business'])] },
+      { cat: 'lead', name: 'Free consultation', meta: '6 fields · Dark', pro: true, s: 'dark', title: 'Book a free strategy call', sub: '30 minutes, no obligations.', btn: 'Request my call', fields: [box('Name', 'half'), box('Work email', 'half'), box('Company size'), box('Main goal', 'full', 26)] },
+      { cat: 'quote', name: 'Renovation quote', meta: '9 fields · Outline', pro: true, s: 'outline', title: 'Get a free quote', sub: 'Tell us about the space.', btn: 'Get my quote', fields: [box('Name', 'half'), box('Phone', 'half'), choice('Project', ['Kitchen', 'Bathroom', 'Full home']), box('Budget')] },
+      { cat: 'survey', name: 'Customer feedback', meta: '3 fields · Soft Card', pro: false, s: 'soft', title: 'How did we do?', sub: 'Takes under a minute.', btn: 'Send feedback', fields: [nps('How likely are you to recommend us?'), box('What could we improve?', 'full', 30)] },
+      { cat: 'registration', name: 'Workshop registration', meta: '7 fields · Minimal', pro: true, s: 'minimal', title: 'Type & Layout Workshop', sub: 'March 14 · Lisbon', btn: 'Reserve my seat', fields: [box('Name', 'half'), box('Email', 'half'), choice('Ticket', ['Early bird', 'Standard', 'Student']), box('Dietary notes')] },
+      { cat: 'booking', name: 'Table reservation', meta: '6 fields · Glass', pro: true, s: 'glass', title: 'Reserve a table', sub: 'Dinner, Tuesday to Sunday.', btn: 'Request booking', fields: [box('Date', 'half'), box('Time', 'half'), choice('Guests', ['2', '3–4', '5–8']), box('Phone')] },
+      { cat: 'survey', name: 'Product research', meta: 'Conversational · 8 questions', pro: true, s: 'dark', title: 'Help shape what we build', sub: 'Question 1 of 8', btn: 'OK  ↵', fields: [choice('A  Weekly   B  Monthly   C  Rarely', ['A', 'B', 'C'])] }
+    ];
+    const catDefs = [['all', 'All templates'], ['contact', 'Contact'], ['newsletter', 'Newsletter'], ['lead', 'Lead generation'], ['quote', 'Quote request'], ['survey', 'Survey'], ['registration', 'Registration'], ['booking', 'Booking']];
+    const cat = this.state.cat;
+    const cats = catDefs.map(([k, l]) => ({ label: l, count: k === 'all' ? all.length : all.filter(t => t.cat === k).length, pick: () => this.setState({ cat: k }), css: k === cat ? 'background: #E9E7E2; color: #1C1B19; font-weight: 500' : 'background: transparent; color: #57544E' }));
+    const tpls = all.filter(t => cat === 'all' || t.cat === cat).map(t => ({ ...t, ...S[t.s] }));
+    return { cats, tpls, heading: cat === 'all' ? 'All templates' : catDefs.find(c => c[0] === cat)[1], shown: tpls.length + (tpls.length === 1 ? ' template' : ' templates') };
+  }
+}
+</script>
+</body>
+</html>

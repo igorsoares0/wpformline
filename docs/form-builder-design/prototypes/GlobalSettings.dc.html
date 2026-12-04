@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3F0}
+a{color:#B5401C}a:hover{color:#8F2F12}
+.fb-navlink{color:#6E6A63;text-decoration:none}
+.fb-navlink:hover{color:#1C1B19}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+  <div style="height: 32px; background: #1D2327; color: #C3C4C7; display: flex; align-items: center; gap: 18px; padding: 0 12px; font-size: 13px; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A7AAAD" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M6.5 8.5 9.8 17l2.2-6.2L14.2 17l3.3-8.5"></path></svg>
+    <span>Northlight Studio</span><span>+ New</span><span style="margin-left: auto">Howdy, admin</span>
+  </div>
+  <div style="display: flex; flex: 1">
+    <nav aria-label="WordPress admin" style="width: 36px; flex: none; background: #1D2327; display: flex; flex-direction: column; align-items: center; padding-top: 8px; gap: 4px">
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 8h6V4h-6zM4 20h6v-4H4z"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="m4 16 5-5 4 4 3-3 4 4"></path></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: #2271B1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h8"></path><rect x="15" y="14" width="4" height="5" rx="1"></rect></svg></span>
+      <span style="width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; color: #A7AAAD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></span>
+    </nav>
+
+    <main style="flex: 1; min-width: 0; padding: 0 clamp(16px, 4vw, 56px) 72px">
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 28px; height: 60px; border-bottom: 1px solid #E4E1DA; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 10px; margin-right: 8px">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1" fill="#1C1B19"></rect><rect x="3" y="10" width="11" height="4" rx="1" fill="#1C1B19"></rect><rect x="3" y="16" width="7" height="4" rx="1" fill="#E0542C"></rect></svg>
+          <span style="font-weight: 600">Forms</span>
+        </div>
+        <a class="fb-navlink" href="Main.dc.html">All forms</a>
+        <a class="fb-navlink" href="Entries.dc.html">Entries</a>
+        <a href="GlobalSettings.dc.html" style="color: #1C1B19; text-decoration: none; font-weight: 500; height: 60px; display: flex; align-items: center; box-shadow: inset 0 -2px 0 #1C1B19">Settings</a>
+        <span style="margin-left: auto; font-size: 13px; color: #6E6A63">Applies to every form · each form can override</span>
+      </div>
+
+      <div style="max-width: 1180px; margin: 0 auto; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <nav aria-label="Settings groups" style="flex: 1 1 200px; max-width: 230px; display: flex; flex-direction: column; gap: 2px">
+          <h1 style="margin: 0 0 18px 10px; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">Settings</h1>
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+            <button onClick="{{ n.pick }}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 6px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; {{ n.css }}">{{ n.label }}<span style="font-size: 11px; color: {{ n.metaColor }}">{{ n.meta }}</span></button>
+          </sc-for>
+        </nav>
+
+        <div style="flex: 999 1 520px; min-width: 0; max-width: 760px">
+
+          <!-- SPAM & SECURITY -->
+          <sc-if value="{{ is.spam }}" hint-placeholder-val="{{ true }}">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Spam &amp; security</h2>
+            <p style="margin: 6px 0 24px; color: #6E6A63">Every layer is free and on by default. Most sites never need a challenge.</p>
+
+            <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap">
+              <div style="flex: 1 1 160px"><div style="font-family: 'Geist Mono', monospace; font-size: 22px; letter-spacing: -0.02em">1,031</div><div style="font-size: 12px; color: #6E6A63">spam submissions blocked, last 30 days</div></div>
+              <div style="flex: 1 1 160px"><div style="font-family: 'Geist Mono', monospace; font-size: 22px; letter-spacing: -0.02em">96%</div><div style="font-size: 12px; color: #6E6A63">caught by the honeypot alone</div></div>
+              <div style="flex: 1 1 160px"><div style="font-family: 'Geist Mono', monospace; font-size: 22px; letter-spacing: -0.02em">3</div><div style="font-size: 12px; color: #6E6A63">kept in Spam for review · <a href="Entries.dc.html" style="text-decoration: none">open</a></div></div>
+            </div>
+
+            <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center">
+                <div><div style="font-weight: 500">Honeypot and time trap</div><div style="font-size: 13px; color: #6E6A63">Invisible to people. Works on cached pages — no nonce needed.</div></div>
+                <span style="font-size: 12px; color: #2F7A4F; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Always on</span>
+              </div>
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+                <div><div style="font-weight: 500">Default rate limit</div><div style="font-size: 13px; color: #6E6A63">Per visitor, per minute. Forms can set their own.</div></div>
+                <input aria-label="Submissions per minute" value="5" style="width: 64px; height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 13px">
+              </div>
+
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; flex-direction: column; gap: 14px">
+                <div><div style="font-weight: 500">Challenge provider</div><div style="font-size: 13px; color: #6E6A63">Connect once here, then switch it on per form.</div></div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{ providers }}" as="p" hint-placeholder-count="3">
+                    <button onClick="{{ p.pick }}" style="text-align: left; padding: 12px; border: 0; border-radius: 8px; font: inherit; cursor: pointer; background: #FFFFFF; {{ p.ring }}">
+                      <span style="display: block; font-size: 13px; font-weight: 500">{{ p.label }}</span>
+                      <span style="display: block; font-size: 12px; color: #6E6A63; margin-top: 2px">{{ p.hint }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ showKeys }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+                    <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">Site key</span><input value="{{ siteKey }}" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px"></label>
+                    <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">Secret key</span><input type="password" value="0x4AAAAAAABbbbCCCddd" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px"></label>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; color: #2F7A4F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Keys verified with {{ providerName }}</span>
+                    <span style="color: #6E6A63">· used on 1 form</span>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; align-items: center">
+                <div><div style="font-weight: 500">Blocked words</div><div style="font-size: 13px; color: #6E6A63">Reuse the list from <span style="color: #1C1B19">Settings › Discussion</span> to catch link spam.</div></div>
+                <button aria-pressed="{{ blocked }}" aria-label="Use blocked words" onClick="{{ toggleBlocked }}" style="width: 34px; height: 20px; border: 0; border-radius: 10px; padding: 2px; cursor: pointer; display: flex; flex: none; {{ blockedCss }}"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)"></span></button>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- EMAIL -->
+          <sc-if value="{{ is.email }}" hint-placeholder-val="{{ false }}">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Email</h2>
+            <p style="margin: 6px 0 24px; color: #6E6A63">Defaults for new notifications. Sending goes through WordPress, so any SMTP plugin you use applies.</p>
+            <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+              <div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-bottom: 1px solid #F1EFEB">
+                <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">From name</span><input value="Northlight Studio" style="height: 36px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 14px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">From email</span><input value="forms@northlight.studio" style="height: 36px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 14px"></label>
+              </div>
+              <div style="padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+                <div><div style="font-weight: 500">Check delivery</div><div style="font-size: 13px; color: #6E6A63">Sends a short test to admin@northlight.studio.</div></div>
+                <button style="height: 34px; padding: 0 14px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer">Send test email</button>
+              </div>
+            </div>
+            <div style="margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: #FBF4E4; font-size: 13px; line-height: 1.5; color: #5C4510">Your From address uses a different domain than this site's mail server. If emails land in spam, set up SPF and DKIM or use an SMTP plugin.</div>
+          </sc-if>
+
+          <!-- PRIVACY -->
+          <sc-if value="{{ is.privacy }}" hint-placeholder-val="{{ false }}">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Privacy</h2>
+            <p style="margin: 6px 0 24px; color: #6E6A63">Defaults for new forms. Personal data requests are handled by WordPress' own tools.</p>
+            <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+                <div><div style="font-weight: 500">Default retention</div><div style="font-size: 13px; color: #6E6A63">New forms delete entries older than this.</div></div>
+                <span style="font-size: 13px; display: flex; align-items: center; gap: 6px; border: 1px solid #E2E0DA; border-radius: 6px; height: 34px; padding: 0 10px">Keep forever<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+              </div>
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center">
+                <div><div style="font-weight: 500">Store IP address and browser</div><div style="font-size: 13px; color: #6E6A63">Saved as a salted hash. Off by default.</div></div>
+                <span aria-hidden="true" style="width: 34px; height: 20px; border-radius: 10px; background: #E4E1DA; display: flex; padding: 2px; box-sizing: border-box; flex: none"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+              </div>
+              <div style="padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+                <div><div style="font-weight: 500">Export and erase requests</div><div style="font-size: 13px; color: #6E6A63">Entries are found by email address in Tools › Export / Erase Personal Data.</div></div>
+                <a href="#tools" style="font-size: 13px; text-decoration: none; font-weight: 500">Open Tools</a>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- PLAN -->
+          <sc-if value="{{ is.plan }}" hint-placeholder-val="{{ false }}">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Plan &amp; license</h2>
+            <p style="margin: 6px 0 24px; color: #6E6A63">You're on Free. Forms, entries and CSV export are unlimited, and always will be.</p>
+            <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05); overflow-x: auto">
+              <div style="min-width: 600px">
+                <div style="display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); padding: 16px 24px; border-bottom: 1px solid #F1EFEB; font-size: 13px; align-items: end">
+                  <span></span>
+                  <span style="font-weight: 600">Free<br><span style="font-weight: 400; font-size: 12px; color: #2F7A4F">Current</span></span>
+                  <span style="font-weight: 600">Starter<br><span style="font-weight: 400; font-size: 12px; color: #6E6A63">1 site</span></span>
+                  <span style="font-weight: 600">Pro<br><span style="font-weight: 400; font-size: 12px; color: #6E6A63">5 sites</span></span>
+                  <span style="font-weight: 600">Agency<br><span style="font-weight: 400; font-size: 12px; color: #6E6A63">Unlimited</span></span>
+                </div>
+                <sc-for list="{{ planRows }}" as="r" hint-placeholder-count="6">
+                  <div style="display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); padding: 0 24px; height: 40px; align-items: center; border-bottom: 1px solid #F5F3EF; font-size: 13px">
+                    <span style="color: #3E3B36">{{ r.f }}</span>
+                    <sc-for list="{{ r.c }}" as="c" hint-placeholder-count="4"><span style="color: {{ c.color }}">{{ c.t }}</span></sc-for>
+                  </div>
+                </sc-for>
+                <div style="padding: 16px 24px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+                  <a href="#pro" style="height: 34px; padding: 0 14px; border-radius: 6px; background: #1C1B19; color: #FFFFFF; font-size: 13px; font-weight: 500; text-decoration: none; display: flex; align-items: center">Compare all features</a>
+                  <span style="font-size: 13px; color: #6E6A63">Already bought Pro? <a href="#license" style="text-decoration: none">Activate a license key</a></span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- ADVANCED -->
+          <sc-if value="{{ is.advanced }}" hint-placeholder-val="{{ false }}">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Advanced</h2>
+            <p style="margin: 6px 0 24px; color: #6E6A63">Rarely needed. Safe defaults are already set.</p>
+            <div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(28,27,25,0.05)">
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center">
+                <div><div style="font-weight: 500">Load styles only where a form appears</div><div style="font-size: 13px; color: #6E6A63">Keeps every other page free of form CSS and JavaScript.</div></div>
+                <span aria-hidden="true" style="width: 34px; height: 20px; border-radius: 10px; background: #E0542C; display: flex; justify-content: flex-end; padding: 2px; box-sizing: border-box; flex: none"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+              </div>
+              <div style="padding: 18px 24px; border-bottom: 1px solid #F1EFEB; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+                <div><div style="font-weight: 500">Standalone page address</div><div style="font-size: 13px; color: #6E6A63">The base for full-screen form links.</div></div>
+                <span style="display: flex; align-items: center; height: 34px; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font-family: 'Geist Mono', monospace; font-size: 12px"><span style="color: #6E6A63">northlight.studio/</span>form<span style="color: #6E6A63">/&#123;slug&#125;</span></span>
+              </div>
+              <div style="padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; align-items: center">
+                <div><div style="font-weight: 500">Delete all data when uninstalling</div><div style="font-size: 13px; color: #6E6A63">Removes forms, entries and uploads for good. Deactivating keeps everything.</div></div>
+                <span aria-hidden="true" style="width: 34px; height: 20px; border-radius: 10px; background: #E4E1DA; display: flex; padding: 2px; box-sizing: border-box; flex: none"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; align-items: center">
+            <span style="font-size: 12px; color: #6E6A63">{{ saveNote }}</span>
+            <button onClick="{{ save }}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; {{ saveCss }}">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = { tab: 'spam', provider: 'turnstile', blocked: true };
+  renderVals() {
+    const { tab, provider, blocked, dirty } = this.state;
+    const nav = [['spam', 'Spam & security', 'On', '#2F7A4F'], ['email', 'Email', '', ''], ['privacy', 'Privacy', '', ''], ['plan', 'Plan & license', 'Free', '#6E6A63'], ['advanced', 'Advanced', '', '']].map(([k, l, m, c]) => ({
+      label: l, meta: m, metaColor: c, pick: () => this.setState({ tab: k }),
+      css: k === tab ? 'background: #E9E7E2; color: #1C1B19; font-weight: 500' : 'background: transparent; color: #57544E'
+    }));
+    const is = { spam: tab === 'spam', email: tab === 'email', privacy: tab === 'privacy', plan: tab === 'plan', advanced: tab === 'advanced' };
+    const providers = [['none', 'None', 'Invisible layers only'], ['turnstile', 'Cloudflare Turnstile', 'Private, no puzzles'], ['recaptcha', 'reCAPTCHA v3', 'Score-based, by Google']].map(([k, l, h]) => ({
+      label: l, hint: h, pick: () => this.setState({ provider: k, dirty: true }),
+      ring: k === provider ? 'box-shadow: inset 0 0 0 1.5px #E0542C' : 'box-shadow: inset 0 0 0 1px #E7E5E0'
+    }));
+    const Y = (t) => ({ t: t || '✓', color: '#1C1B19' }), N = { t: '—', color: '#B9B5AC' };
+    const planRows = [
+      ['Unlimited forms & entries, CSV export', [Y(), Y(), Y(), Y()]],
+      ['Spam protection, Turnstile / reCAPTCHA', [Y(), Y(), Y(), Y()]],
+      ['Conditional logic, multi-step, file upload', [N, Y(), Y(), Y()]],
+      ['All style presets & visual fields', [N, Y(), Y(), Y()]],
+      ['Conversational forms, payments, calculations', [N, N, Y(), Y()]],
+      ['Webhooks & integrations', [N, N, Y(), Y()]],
+      ['White label, priority support', [N, N, N, Y()]]
+    ].map(([f, c]) => ({ f, c }));
+    return {
+      nav, is, providers, planRows,
+      showKeys: provider !== 'none', providerName: provider === 'turnstile' ? 'Cloudflare' : 'Google',
+      siteKey: provider === 'turnstile' ? '0x4AAAAAAAB7n2kQ_eS1pLq' : '6LcR8xUqAAAAAJ2pVv0f9mB3',
+      blocked, blockedCss: blocked ? 'background: #E0542C; justify-content: flex-end' : 'background: #D6D2CA; justify-content: flex-start',
+      toggleBlocked: () => this.setState({ blocked: !blocked, dirty: true }),
+      saveNote: dirty ? 'Unsaved changes' : 'All changes saved',
+      saveCss: dirty ? 'background: #1C1B19; color: #FFFFFF' : 'background: #ECEAE5; color: #6E6A63',
+      save: () => this.setState({ dirty: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

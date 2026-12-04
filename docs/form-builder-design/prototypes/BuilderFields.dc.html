@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Builder — Fields</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3F0; color: #1C1B19; font-family: 'Geist', system-ui, sans-serif; font-size: 14px">
+
+  <!-- Toolbar -->
+  <header style="min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <a href="Main.dc.html" aria-label="Back to forms" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 6px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Forms
+    </a>
+    <span style="width: 1px; height: 18px; background: #E7E5E0"></span>
+    <input aria-label="Form name" value="{{ formName }}" onChange="{{ onName }}" style="height: 32px; width: 200px; box-sizing: border-box; border: 1px solid transparent; border-radius: 6px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 600; color: #1C1B19; background: transparent; outline: none">
+    <span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: {{ saveColor }}">
+      <span style="width: 6px; height: 6px; border-radius: 50%; background: {{ saveDot }}"></span>{{ saveLabel }}
+    </span>
+
+    <nav aria-label="Builder sections" style="margin: 0 auto; display: flex; gap: 2px; background: #F1F0EC; padding: 3px; border-radius: 8px">
+      <a href="BuilderFields.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; color: #1C1B19; background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.08)">Fields</a>
+      <a href="BuilderStyle.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Style</a>
+      <a href="BuilderSettings.dc.html" style="height: 28px; padding: 0 14px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; text-decoration: none; color: #57544E">Settings</a>
+    </nav>
+
+    <span style="display: flex; align-items: center; gap: 8px">
+      <a href="Conversational.dc.html" style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 6px; color: #57544E; text-decoration: none; font-size: 13px">Classic<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+      <button style="height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px; color: #1C1B19; cursor: pointer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Preview
+      </button>
+      <button onClick="{{ onSave }}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; {{ saveBtnCss }}">{{ saveBtnLabel }}</button>
+      <button aria-label="More actions" style="width: 32px; height: 32px; border: 0; background: transparent; border-radius: 6px; color: #57544E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+      </button>
+    </span>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+    <!-- Canvas -->
+    <section aria-label="Form canvas" style="flex: 999 1 560px; min-width: 0; position: relative; padding: 18px 24px 64px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 760px; margin: 0 auto 16px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">Inherits theme fonts · Soft Card preset</span>
+        <span style="display: flex; align-items: center; gap: 10px">
+          <span style="display: flex; gap: 2px; background: #EAE8E3; padding: 2px; border-radius: 7px">
+            <sc-for list="{{ devices }}" as="d" hint-placeholder-count="3">
+              <button aria-label="{{ d.label }}" onClick="{{ d.pick }}" style="width: 30px; height: 26px; border: 0; border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; {{ d.css }}">
+                <sc-if value="{{ d.isDesktop }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></sc-if>
+                <sc-if value="{{ d.isTablet }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M11 18h2"></path></svg></sc-if>
+                <sc-if value="{{ d.isMobile }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg></sc-if>
+              </button>
+            </sc-for>
+          </span>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63; width: 48px">{{ frameLabel }}</span>
+        </span>
+      </div>
+
+      <!-- The form sheet -->
+      <div style="margin: 0 auto; max-width: {{ frameW }}px; background: #FFFFFF; border-radius: {{ sheetRadius }}px; box-shadow: 0 1px 2px rgba(28,27,25,0.05), 0 12px 32px -12px rgba(28,27,25,0.12); padding: {{ sheetPad }}px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A26">
+
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 48px 0; font-family: 'Geist', system-ui, sans-serif; color: #1C1B19">
+            <div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Start with a field</div>
+            <p style="margin: 8px 0 22px; color: #6E6A63; font-size: 14px">Most contact forms begin with these three.</p>
+            <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap">
+              <sc-for list="{{ starters }}" as="s" hint-placeholder-count="3">
+                <button onClick="{{ s.add }}" style="height: 34px; padding: 0 14px; border: 1px solid #E2E0DA; background: #FFFFFF; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; color: #1C1B19">+ {{ s.label }}</button>
+              </sc-for>
+            </div>
+            <button onClick="{{ openPicker }}" style="margin-top: 16px; border: 0; background: none; font: inherit; font-size: 13px; color: #B5401C; cursor: pointer">Browse all fields <span style="font-family: 'Geist Mono', monospace; color: #6E6A63">/</span></button>
+          </div>
+        </sc-if>
+
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 16px; row-gap: 20px">
+          <sc-for list="{{ items }}" as="f" hint-placeholder-count="8">
+            <div style="grid-column: span {{ f.span }}; position: relative; padding: 10px; margin: -10px; border-radius: 6px; {{ f.selCss }}">
+
+              <!-- Click target that selects the field -->
+              <button aria-label="Select {{ f.label }}" onClick="{{ f.select }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; z-index: 1; border-radius: 6px"></button>
+
+              <!-- Contextual toolbar on the selected field -->
+              <sc-if value="{{ f.selected }}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; top: -34px; left: 6px; z-index: 3; display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 4px; background: #1C1B19; color: #FFFFFF; border-radius: 6px; font-family: 'Geist', system-ui, sans-serif; font-size: 12px; box-shadow: 0 4px 12px rgba(28,27,25,0.18); white-space: nowrap">
+                  <span aria-label="Drag to reorder" style="width: 22px; height: 24px; display: flex; align-items: center; justify-content: center; color: #A9A59C; cursor: grab">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.4"></circle><circle cx="15" cy="6" r="1.4"></circle><circle cx="9" cy="12" r="1.4"></circle><circle cx="15" cy="12" r="1.4"></circle><circle cx="9" cy="18" r="1.4"></circle><circle cx="15" cy="18" r="1.4"></circle></svg>
+                  </span>
+                  <span style="padding: 0 8px 0 2px; color: #E7E3DA">{{ f.typeName }}</span>
+                  <span style="width: 1px; height: 14px; background: #3A3833"></span>
+                  <sc-if value="{{ f.hasWidth }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; gap: 1px; padding: 0 4px">
+                      <sc-for list="{{ f.widths }}" as="w" hint-placeholder-count="4">
+                        <button aria-label="Width {{ w.aria }}" onClick="{{ w.pick }}" style="height: 22px; min-width: 28px; padding: 0 5px; border: 0; border-radius: 4px; font-family: 'Geist Mono', monospace; font-size: 11px; cursor: pointer; {{ w.css }}">{{ w.label }}</button>
+                      </sc-for>
+                    </span>
+                    <span style="width: 1px; height: 14px; background: #3A3833"></span>
+                  </sc-if>
+                  <button aria-label="Move up" onClick="{{ f.up }}" style="width: 26px; height: 24px; border: 0; background: transparent; color: #E7E3DA; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+                  <button aria-label="Move down" onClick="{{ f.down }}" style="width: 26px; height: 24px; border: 0; background: transparent; color: #E7E3DA; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg></button>
+                  <button aria-label="Duplicate" onClick="{{ f.dup }}" style="width: 26px; height: 24px; border: 0; background: transparent; color: #E7E3DA; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+                  <button aria-label="Insert field below" onClick="{{ openPicker }}" style="width: 26px; height: 24px; border: 0; background: transparent; color: #E7E3DA; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                  <button aria-label="Delete" onClick="{{ f.del }}" style="width: 26px; height: 24px; border: 0; background: transparent; color: #F2A68E; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                </div>
+              </sc-if>
+
+              <!-- Heading block -->
+              <sc-if value="{{ f.isHeading }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: #1F2A26">{{ f.label }}</div>
+                  <p style="margin: 8px 0 4px; font-size: 15px; line-height: 1.5; color: #5B6661">{{ f.desc }}</p>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ f.isDivider }}" hint-placeholder-val="{{ false }}">
+                <div style="height: 1px; background: #E6E3DC; margin: 8px 0"></div>
+              </sc-if>
+
+              <sc-if value="{{ f.isHtml }}" hint-placeholder-val="{{ false }}">
+                <div style="border: 1px dashed #D3CFC6; border-radius: 6px; padding: 14px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E6A63">&lt;p&gt;Custom HTML block&lt;/p&gt;</div>
+              </sc-if>
+
+              <sc-if value="{{ f.isImage }}" hint-placeholder-val="{{ false }}">
+                <div style="height: 140px; border-radius: 8px; background: #ECEAE4; display: flex; align-items: center; justify-content: center; color: #6E6A63; font-family: 'Geist', sans-serif; font-size: 13px; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>Choose from Media Library</div>
+              </sc-if>
+
+              <sc-if value="{{ f.isHidden }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 8px; font-family: 'Geist', sans-serif; font-size: 12px; color: #6E6A63; background: #F6F5F1; border-radius: 6px; padding: 8px 10px">
+                  <span style="font-family: 'Geist Mono', monospace">&#123; &#125;</span>Hidden · <span style="font-family: 'Geist Mono', monospace">{{ f.label }}</span> = <span style="font-family: 'Geist Mono', monospace">&#123;page_url&#125;</span> <span style="margin-left: auto">Not shown to visitors</span>
+                </div>
+              </sc-if>
+
+              <!-- Labelled inputs -->
+              <sc-if value="{{ f.hasLabel }}" hint-placeholder-val="{{ true }}">
+                <div style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 7px; color: #1F2A26">{{ f.label }}<sc-if value="{{ f.required }}" hint-placeholder-val="{{ false }}"><span style="color: #8A5A44; margin-left: 3px">*</span></sc-if></div>
+                <sc-if value="{{ f.hasDesc }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size: 13px; color: #5B6661; margin: -3px 0 8px">{{ f.desc }}</div>
+                </sc-if>
+              </sc-if>
+
+              <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
+                <div style="height: 44px; box-sizing: border-box; border-radius: 10px; background: #F5F4F0; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: #75716A">
+                  <span>{{ f.placeholder }}</span>
+                  <sc-if value="{{ f.isDate }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7A75" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
+                <div style="height: 44px; box-sizing: border-box; border-radius: 10px; background: #F5F4F0; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: #75716A">
+                  <span>{{ f.placeholder }}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B4A44" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+                <div style="height: 112px; box-sizing: border-box; border-radius: 10px; background: #F5F4F0; padding: 12px 14px; font-size: 15px; color: #75716A">{{ f.placeholder }}</div>
+              </sc-if>
+
+              <sc-if value="{{ f.isChoice }}" hint-placeholder-val="{{ false }}">
+                <div style="display: grid; grid-template-columns: repeat({{ f.choiceCols }}, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3">
+                    <div style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 10px; background: #F5F4F0; font-size: 14px; color: #1F2A26">
+                      <span style="width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid #8E9893; background: #FFFFFF; border-radius: {{ f.markRadius }}"></span>{{ o.label }}
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ hasFields }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ openPicker }}" style="position: relative; z-index: 2; margin-top: 20px; width: 100%; height: 44px; border: 1px dashed #D3CFC6; background: transparent; border-radius: 10px; font-family: 'Geist', system-ui, sans-serif; font-size: 13px; color: #57544E; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add field<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63; border: 1px solid #E2E0DA; border-radius: 4px; padding: 0 5px; margin-left: 4px">/</span>
+          </button>
+          <div style="margin-top: 24px; height: 48px; border-radius: 10px; background: #23483C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500">Send inquiry</div>
+          <p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #6B746F">We'll only use your details to reply to this inquiry.</p>
+        </sc-if>
+      </div>
+
+      <!-- Field picker -->
+      <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+        <button aria-label="Close field picker" onClick="{{ closePicker }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(28,27,25,0.08); z-index: 10; cursor: default"></button>
+        <div role="dialog" aria-label="Add a field" style="position: absolute; z-index: 11; top: 64px; left: 50%; transform: translateX(-50%); width: min(600px, calc(100% - 32px)); background: #FFFFFF; border-radius: 12px; box-shadow: 0 24px 60px -12px rgba(28,27,25,0.28), 0 0 0 1px rgba(28,27,25,0.06); overflow: hidden; font-family: 'Geist', system-ui, sans-serif">
+          <label style="display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 52px; border-bottom: 1px solid #EFEDE8">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A63" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input aria-label="Search fields" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search fields — try “email” or “date”" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 15px; color: #1C1B19; background: transparent">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63; border: 1px solid #E2E0DA; border-radius: 4px; padding: 1px 6px">esc</span>
+          </label>
+          <div style="display: flex; flex-wrap: wrap">
+            <div style="flex: 1 1 300px; min-width: 0; max-height: 400px; overflow-y: auto; padding: 8px">
+              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+                <div style="padding: 10px 8px 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6E6A63; display: flex; justify-content: space-between">{{ g.name }}<sc-if value="{{ g.pro }}" hint-placeholder-val="{{ false }}"><span style="color: #B5401C; letter-spacing: 0.04em">Starter &amp; up</span></sc-if></div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px">
+                  <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+                    <button onClick="{{ it.add }}" onMouseEnter="{{ it.hover }}" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; text-align: left; cursor: pointer; {{ it.css }}">
+                      <span style="width: 26px; height: 26px; flex: none; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px; {{ it.glyphCss }}">{{ it.glyph }}</span>
+                      <span style="flex: 1">{{ it.name }}</span>
+                      <sc-if value="{{ it.pro }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B5401C" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 32px 12px; text-align: center; color: #6E6A63; font-size: 13px">No field called “{{ query }}”. Try “choice” or “text”.</div>
+              </sc-if>
+            </div>
+            <aside style="flex: 0 1 220px; min-width: 200px; background: #FAF9F7; border-left: 1px solid #EFEDE8; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px">
+              <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">{{ pv.name }}</span>
+              <span style="font-size: 13px; line-height: 1.5; color: #57544E">{{ pv.desc }}</span>
+              <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; box-shadow: 0 0 0 1px #EFEDE8; font-family: 'Inter', sans-serif">
+                <div style="font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #1F2A26">{{ pv.sample }}</div>
+                <div style="height: 30px; border-radius: 6px; background: #F5F4F0"></div>
+              </div>
+              <sc-if value="{{ pv.pro }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #57544E">Included in every paid plan, from Starter.</div>
+                <a href="#pro" style="height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #FBEAE3; color: #8F2F12; text-decoration: none; font-size: 13px; font-weight: 500">See plans</a>
+              </sc-if>
+              <sc-if value="{{ pv.free }}" hint-placeholder-val="{{ true }}">
+                <span style="margin-top: auto; font-size: 12px; color: #6E6A63">Press <span style="font-family: 'Geist Mono', monospace; border: 1px solid #E2E0DA; border-radius: 4px; padding: 0 5px">↵</span> to insert below “{{ selLabel }}”</span>
+              </sc-if>
+            </aside>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <!-- Properties panel -->
+    <aside aria-label="Field properties" style="flex: 1 1 320px; max-width: 100%; min-width: 0; background: #FFFFFF; border-left: 1px solid #E7E5E0">
+      <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px 14px">
+          <span style="width: 28px; height: 28px; border-radius: 6px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px; color: #1C1B19">{{ sel.glyph }}</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-weight: 600; font-size: 14px">{{ sel.typeName }}</div>
+            <div style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6A63">{{ sel.id }}</div>
+          </div>
+          <button aria-label="Duplicate field" onClick="{{ sel.dup }}" style="width: 30px; height: 30px; border: 0; background: transparent; border-radius: 6px; color: #57544E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+          <button aria-label="Delete field" onClick="{{ sel.del }}" style="width: 30px; height: 30px; border: 0; background: transparent; border-radius: 6px; color: #57544E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+        </div>
+
+        <div style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #F1EFEB">
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 500; color: #57544E">{{ sel.labelName }}</span>
+            <input value="{{ sel.label }}" onChange="{{ onLabel }}" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; color: #1C1B19; outline: none">
+          </label>
+          <sc-if value="{{ sel.showDesc }}" hint-placeholder-val="{{ true }}">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 500; color: #57544E">Description <span style="font-weight: 400; color: #6E6A63">· optional</span></span>
+              <input value="{{ sel.desc }}" onChange="{{ onDesc }}" placeholder="Help text shown under the label" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; color: #1C1B19; outline: none">
+            </label>
+          </sc-if>
+          <sc-if value="{{ sel.showPh }}" hint-placeholder-val="{{ true }}">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 500; color: #57544E">Placeholder</span>
+              <input value="{{ sel.placeholder }}" onChange="{{ onPh }}" style="height: 34px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; color: #1C1B19; outline: none">
+            </label>
+          </sc-if>
+
+          <sc-if value="{{ sel.isChoice }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 500; color: #57544E">Options</span>
+              <sc-for list="{{ sel.opts }}" as="o" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 4px">
+                  <span aria-hidden="true" style="width: 18px; display: flex; justify-content: center; color: #A9A59C"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span>
+                  <input aria-label="Option {{ o.n }}" value="{{ o.label }}" onChange="{{ o.edit }}" style="flex: 1; min-width: 0; height: 32px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; color: #1C1B19; outline: none">
+                  <button aria-label="Remove option {{ o.n }}" onClick="{{ o.remove }}" style="width: 28px; height: 28px; border: 0; background: transparent; color: #6E6A63; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+                </div>
+              </sc-for>
+              <button onClick="{{ addOpt }}" style="align-self: flex-start; margin-left: 22px; border: 0; background: none; padding: 4px 0; font: inherit; font-size: 13px; color: #B5401C; cursor: pointer">+ Add option</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sel.showReq }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <span style="font-size: 13px">Required</span>
+              <button aria-label="Required" aria-pressed="{{ sel.required }}" onClick="{{ toggleReq }}" style="width: 34px; height: 20px; border: 0; border-radius: 10px; padding: 2px; cursor: pointer; display: flex; {{ sel.toggleCss }}"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)"></span></button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sel.hasWidth }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 500; color: #57544E">Width</span>
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: #F1F0EC; border-radius: 7px; padding: 2px">
+                <sc-for list="{{ sel.widths }}" as="w" hint-placeholder-count="4">
+                  <button onClick="{{ w.pick }}" style="height: 28px; border: 0; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 2px; {{ w.panelCss }}" aria-label="{{ w.aria }}">
+                    <span style="display: flex; gap: 2px; width: 30px; height: 10px">
+                      <span style="height: 10px; border-radius: 2px; flex: {{ w.a }}; background: {{ w.fill }}"></span>
+                      <span style="height: 10px; border-radius: 2px; flex: {{ w.b }}; background: #D6D2CA"></span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Progressive disclosure -->
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="4">
+          <div style="border-bottom: 1px solid #F1EFEB">
+            <button onClick="{{ s.toggle }}" aria-expanded="{{ s.open }}" style="width: 100%; height: 46px; padding: 0 20px; border: 0; background: transparent; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 500; color: #1C1B19; cursor: pointer; text-align: left">
+              <span style="flex: 1">{{ s.title }}</span>
+              <span style="font-size: 12px; font-weight: 400; color: #6E6A63">{{ s.hint }}</span>
+              <sc-if value="{{ s.pro }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #B5401C">PRO</span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6A63" stroke-width="2" style="transform: rotate({{ s.rot }}deg)" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+            </button>
+            <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 20px 18px; display: flex; flex-direction: column; gap: 12px">
+                <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="2">
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ true }}">
+                    <label style="display: flex; flex-direction: column; gap: 6px">
+                      <span style="font-size: 12px; font-weight: 500; color: #57544E">{{ r.label }}</span>
+                      <input value="{{ r.value }}" placeholder="{{ r.ph }}" style="height: 32px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; color: #1C1B19; outline: none; {{ r.mono }}">
+                    </label>
+                  </sc-if>
+                  <sc-if value="{{ r.isNote }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; line-height: 1.5; color: #6E6A63">{{ r.label }}</span>
+                  </sc-if>
+                  <sc-if value="{{ r.isPair }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                      <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">{{ r.a }}</span><input placeholder="{{ r.aPh }}" style="height: 32px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; outline: none"></label>
+                      <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 500; color: #57544E">{{ r.b }}</span><input placeholder="{{ r.bPh }}" style="height: 32px; box-sizing: border-box; border: 1px solid #E2E0DA; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13px; outline: none"></label>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isUpsell }}" hint-placeholder-val="{{ false }}">
+                    <div style="background: #FAF9F7; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+                      <div style="font-size: 12px; color: #57544E; font-family: 'Geist Mono', monospace; line-height: 1.7">Show this field when<br><span style="color: #1C1B19">Budget</span> is <span style="color: #1C1B19">$50k+</span></div>
+                      <span style="font-size: 12px; line-height: 1.5; color: #57544E">Show, hide or require fields based on earlier answers.</span>
+                      <a href="#pro" style="align-self: flex-start; font-size: 12px; font-weight: 500; text-decoration: none">Unlock with Starter →</a>
+                    </div>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pickerOpen":{"editor":"boolean","default":false},"device":{"editor":"enum","options":["desktop","tablet","mobile"],"default":"desktop"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = {};
+
+  types() {
+    return {
+      text: { name: 'Text', glyph: 'Aa', group: 'Basic', desc: 'One line of text — a name, a company, a city.', sample: 'Company' },
+      textarea: { name: 'Long text', glyph: '¶', group: 'Basic', desc: 'Several lines for messages and details.', sample: 'Message' },
+      email: { name: 'Email', glyph: '@', group: 'Basic', desc: 'Checks the address is valid, on the visitor’s side and on your server.', sample: 'Work email' },
+      number: { name: 'Number', glyph: '12', group: 'Basic', desc: 'Whole or decimal numbers with optional min, max and step.', sample: 'Guests' },
+      phone: { name: 'Phone', glyph: '+()', group: 'Basic', desc: 'Digits, spaces and + ( ) - only.', sample: 'Phone' },
+      date: { name: 'Date', glyph: '31', group: 'Basic', desc: 'A date picker with optional earliest and latest dates.', sample: 'Preferred date' },
+      select: { name: 'Dropdown', glyph: '▾', group: 'Choice', desc: 'One answer from a compact list.', sample: 'Budget' },
+      radio: { name: 'Radio', glyph: '○', group: 'Choice', desc: 'One answer, all options visible.', sample: 'Ideal start' },
+      checkbox: { name: 'Checkboxes', glyph: '□', group: 'Choice', desc: 'Any number of answers.', sample: 'Services' },
+      heading: { name: 'Heading', glyph: 'H', group: 'Layout', desc: 'A title and intro text for the form or a section.', sample: 'About your project' },
+      image: { name: 'Image', glyph: '▣', group: 'Layout', desc: 'Any image from your Media Library, with caption.', sample: 'Image' },
+      divider: { name: 'Divider', glyph: '—', group: 'Layout', desc: 'A quiet line between sections.', sample: 'Divider' },
+      html: { name: 'HTML', glyph: '</>', group: 'Layout', desc: 'Your own markup, sanitised on save.', sample: 'HTML' },
+      hidden: { name: 'Hidden', glyph: '{ }', group: 'Layout', desc: 'Stores a value visitors never see — like the page URL.', sample: 'utm_source' },
+      file: { name: 'File upload', glyph: '↑', group: 'Pro', pro: true, desc: 'Visitors attach files. Stored privately, downloadable only by admins.', sample: 'Brief or moodboard' },
+      calculation: { name: 'Calculation', glyph: 'Σ', group: 'Pro', pro: true, desc: 'Totals and estimates, recalculated on the server.', sample: 'Estimated total' },
+      page_break: { name: 'Page break', glyph: '⋯', group: 'Pro', pro: true, desc: 'Split long forms into steps with a progress bar.', sample: 'Step 2 of 3' },
+      payment: { name: 'Payment', glyph: '$', group: 'Pro', pro: true, desc: 'Take a deposit or full payment with Stripe.', sample: 'Deposit' },
+      rating: { name: 'Rating', glyph: '★', group: 'Pro', pro: true, desc: 'Stars or emoji scale, 1 to 5.', sample: 'How was it?' },
+      nps: { name: 'NPS', glyph: '0–10', group: 'Pro', pro: true, desc: 'How likely are they to recommend you, 0 to 10.', sample: 'Would you recommend us?' }
+    };
+  }
+
+  initialFields() {
+    return [
+      { id: 'f_h0', type: 'heading', label: 'Tell us about your project', desc: 'We reply within two working days. A little detail now makes the first call far more useful.' },
+      { id: 'f_a1', type: 'text', name: 'full_name', label: 'Full name', placeholder: 'Jane Cooper', required: true, width: '1/2', desc: '' },
+      { id: 'f_b2', type: 'email', name: 'email', label: 'Work email', placeholder: 'jane@company.com', required: true, width: '1/2', desc: '' },
+      { id: 'f_c3', type: 'text', name: 'company', label: 'Company', placeholder: 'Acme Inc.', required: false, width: '1/2', desc: '' },
+      { id: 'f_d4', type: 'select', name: 'budget', label: 'Budget', placeholder: 'Select a range', required: true, width: '1/2', desc: '', options: ['Under $10k', '$10k – $25k', '$25k – $50k', '$50k+'] },
+      { id: 'f_e5', type: 'checkbox', name: 'services', label: 'What do you need help with?', required: false, width: '1/1', desc: 'Choose all that apply.', options: ['Brand identity', 'Website', 'Product design', 'Content & copy'] },
+      { id: 'f_f6', type: 'radio', name: 'start', label: 'Ideal start', required: false, width: '1/1', desc: '', options: ['As soon as possible', 'In 1–3 months', 'Just exploring'] },
+      { id: 'f_g7', type: 'textarea', name: 'details', label: 'Project details', placeholder: 'Goals, audience, links to anything we should see…', required: true, width: '1/1', desc: '' }
+    ];
+  }
+
+  get fields() { return this.state.fields ?? this.initialFields(); }
+  get selId() { return this.state.sel === undefined ? 'f_b2' : this.state.sel; }
+
+  setFields(fields, extra) { this.setState({ fields, dirty: true, saved: false, ...(extra || {}) }); }
+  patchSel(patch) {
+    const id = this.selId;
+    this.setFields(this.fields.map(f => f.id === id ? { ...f, ...patch } : f));
+  }
+  move(id, dir) {
+    const fs = [...this.fields]; const i = fs.findIndex(f => f.id === id); const j = i + dir;
+    if (j < 0 || j >= fs.length) return;
+    [fs[i], fs[j]] = [fs[j], fs[i]]; this.setFields(fs);
+  }
+  dup(id) {
+    const fs = [...this.fields]; const i = fs.findIndex(f => f.id === id);
+    const nid = 'f_' + Math.random().toString(36).slice(2, 6);
+    fs.splice(i + 1, 0, { ...fs[i], id: nid, label: fs[i].label + ' (copy)' });
+    this.setFields(fs, { sel: nid });
+  }
+  del(id) {
+    const fs = this.fields; const i = fs.findIndex(f => f.id === id);
+    const rest = fs.filter(f => f.id !== id);
+    const next = rest[Math.min(i, rest.length - 1)];
+    this.setFields(rest, { sel: next ? next.id : null });
+  }
+  insert(type) {
+    const T = this.types()[type];
+    const nid = 'f_' + Math.random().toString(36).slice(2, 6);
+    const base = { id: nid, type, name: type + '_' + nid.slice(2), label: T.sample, placeholder: '', required: false, width: '1/1', desc: '' };
+    if (['select', 'radio', 'checkbox'].includes(type)) base.options = ['Option one', 'Option two', 'Option three'];
+    if (type === 'select') base.placeholder = 'Select…';
+    if (type === 'heading') base.desc = 'A short line of context for this section.';
+    const fs = [...this.fields]; const i = fs.findIndex(f => f.id === this.selId);
+    fs.splice(i < 0 ? fs.length : i + 1, 0, base);
+    this.setFields(fs, { sel: nid, picker: false, query: '' });
+  }
+
+  renderVals() {
+    const T = this.types();
+    const device = this.state.device ?? this.props.device ?? 'desktop';
+    const pickerOpen = this.state.picker ?? this.props.pickerOpen ?? false;
+    const fields = this.fields;
+    const selId = this.selId;
+    const spanOf = { '1/1': 6, '1/2': 3, '1/3': 2, '2/3': 4 };
+    const WIDTHS = [['1/1', '1/1', 'Full width', 1, 0], ['1/2', '½', 'Half', 1, 1], ['1/3', '⅓', 'One third', 1, 2], ['2/3', '⅔', 'Two thirds', 2, 1]];
+    const narrow = device === 'mobile';
+
+    const widthsFor = (f) => WIDTHS.map(([k, lab, aria, a, b]) => {
+      const on = (f.width || '1/1') === k;
+      return {
+        label: lab, aria, a, b,
+        fill: on ? '#E0542C' : '#8A867E',
+        css: on ? 'background: #FFFFFF; color: #1C1B19' : 'background: transparent; color: #CFCAC0',
+        panelCss: on ? 'background: #FFFFFF; box-shadow: 0 1px 2px rgba(28,27,25,0.1)' : 'background: transparent',
+        pick: () => { this.setState({ sel: f.id }); this.setFields(this.fields.map(x => x.id === f.id ? { ...x, width: k } : x), { sel: f.id }); }
+      };
+    });
+
+    const inputTypes = ['text', 'email', 'number', 'phone', 'date'];
+    const valued = (t) => !['heading', 'divider', 'html', 'image', 'hidden'].includes(t);
+    const items = fields.map(f => {
+      const selected = f.id === selId;
+      const t = f.type;
+      return {
+        ...f,
+        typeName: T[t].name,
+        span: narrow || !valued(t) ? 6 : (spanOf[f.width] || 6),
+        selected,
+        selCss: selected ? 'background: rgba(224,84,44,0.035); box-shadow: 0 0 0 1.5px #E0542C' : 'background: transparent',
+        hasWidth: valued(t),
+        widths: widthsFor(f),
+        isHeading: t === 'heading', isDivider: t === 'divider', isHtml: t === 'html', isImage: t === 'image', isHidden: t === 'hidden',
+        hasLabel: valued(t),
+        hasDesc: !!f.desc && valued(t),
+        isInput: inputTypes.includes(t), isDate: t === 'date',
+        isSelect: t === 'select', isArea: t === 'textarea',
+        isChoice: t === 'radio' || t === 'checkbox',
+        choiceCols: t === 'checkbox' && !narrow ? 2 : 1,
+        markRadius: t === 'radio' ? '50%' : '4px',
+        opts: (f.options || []).map(o => ({ label: o })),
+        placeholder: f.placeholder || (t === 'date' ? 'mm / dd / yyyy' : ''),
+        select: () => this.setState({ sel: f.id }),
+        up: () => this.move(f.id, -1), down: () => this.move(f.id, 1),
+        dup: () => this.dup(f.id), del: () => this.del(f.id)
+      };
+    });
+
+    const s = fields.find(f => f.id === selId);
+    let sel = null, sections = [];
+    if (s) {
+      const t = s.type; const isChoice = ['select', 'radio', 'checkbox'].includes(t);
+      sel = {
+        ...s, typeName: T[t].name + (t === 'heading' ? ' block' : ' field'), glyph: T[t].glyph,
+        labelName: t === 'heading' ? 'Title' : (t === 'hidden' ? 'Field name' : 'Label'),
+        showDesc: !['divider', 'html', 'image', 'hidden'].includes(t),
+        showPh: inputTypes.includes(t) || t === 'textarea' || t === 'select',
+        showReq: valued(t), required: !!s.required,
+        toggleCss: s.required ? 'background: #E0542C; justify-content: flex-end' : 'background: #D6D2CA; justify-content: flex-start',
+        hasWidth: valued(t), widths: widthsFor(s), isChoice,
+        opts: (s.options || []).map((o, i) => ({
+          label: o, n: i + 1,
+          edit: (e) => { const opts = [...s.options]; opts[i] = e.target.value; this.patchSel({ options: opts }); },
+          remove: () => this.patchSel({ options: s.options.filter((_, j) => j !== i) })
+        })),
+        dup: () => this.dup(s.id), del: () => this.del(s.id)
+      };
+      const open = this.state.open || { validation: false };
+      const mk = (key, title, hint, rows, pro) => ({
+        title, hint, pro: !!pro, open: !!open[key], rot: open[key] ? 90 : 0, rows,
+        toggle: () => this.setState({ open: { ...open, [key]: !open[key] } })
+      });
+      const inp = (label, value, ph, mono) => ({ isInput: true, label, value: value || '', ph: ph || '', mono: mono ? "font-family: 'Geist Mono', monospace; font-size: 12px" : '' });
+      const note = (label) => ({ isNote: true, label });
+      const pair = (a, aPh, b, bPh) => ({ isPair: true, a, aPh, b, bPh });
+      let val = [];
+      if (t === 'email') val = [note('Must be a valid email address — checked in the browser and again on your server.'), inp('Error message', 'Please enter a valid email address.')];
+      else if (t === 'text' || t === 'textarea') val = [pair('Min length', '0', 'Max length', t === 'text' ? '120' : '5000'), inp('Pattern', '', 'Regular expression (optional)', true)];
+      else if (t === 'number') val = [pair('Min', '0', 'Max', '100'), inp('Step', '1')];
+      else if (t === 'date') val = [pair('Earliest', 'Today', 'Latest', '+ 6 months')];
+      else if (t === 'phone') val = [note('Accepts digits, spaces and + ( ) -.')];
+      else if (isChoice) val = [note('Answers must match one of your options. Anything else is rejected on the server.')];
+      if (valued(t)) {
+        sections = [
+          mk('def', 'Default value', s.def ? '' : 'None', [inp('Default value', '', t === 'hidden' ? '{page_url}' : 'Leave empty', false), note('Supports smart tags like {page_url} or {date}.')]),
+          mk('validation', 'Validation', '', val.length ? val : [note('No extra rules for this field.')]),
+          mk('logic', 'Conditional logic', '', [{ isUpsell: true }], true),
+          mk('adv', 'Advanced', '', [inp('Field key', s.name, '', true), note('Used in smart tags as {field:' + (s.name || 'key') + '} and in CSV exports. Changing it keeps old entries intact.'), inp('CSS class', '', 'e.g. is-highlighted', true)])
+        ];
+      } else {
+        sections = [mk('adv', 'Advanced', '', [inp('CSS class', '', 'e.g. is-highlighted', true)])];
+      }
+    }
+
+    // Picker
+    const q = (this.state.query || '').trim().toLowerCase();
+    const hov = this.state.hover || 'email';
+    const groupNames = ['Basic', 'Choice', 'Layout', 'Pro'];
+    const groups = groupNames.map(g => ({
+      name: g === 'Pro' ? 'More fields' : g, pro: g === 'Pro',
+      items: Object.entries(T).filter(([k, v]) => v.group === g && (!q || v.name.toLowerCase().includes(q) || k.includes(q))).map(([k, v]) => ({
+        name: v.name, glyph: v.glyph, pro: !!v.pro,
+        css: k === hov ? 'background: #F4F3F0; color: #1C1B19' : 'background: transparent; color: #1C1B19',
+        glyphCss: v.pro ? 'background: #FBEAE3; color: #8F2F12' : (k === hov ? 'background: #1C1B19; color: #FFFFFF' : 'background: #F1F0EC; color: #1C1B19'),
+        hover: () => this.setState({ hover: k }),
+        add: () => v.pro ? this.setState({ hover: k }) : this.insert(k)
+      }))
+    })).filter(g => g.items.length);
+    const H = T[hov];
+    const pv = { name: H.name, desc: H.desc, sample: H.sample, pro: !!H.pro, free: !H.pro };
+
+    const frame = { desktop: [720, 48, 12, 'Desktop'], tablet: [560, 36, 12, '768 px'], mobile: [380, 22, 14, '375 px'] }[device];
+    const devices = ['desktop', 'tablet', 'mobile'].map(d => ({
+      label: d[0].toUpperCase() + d.slice(1) + ' preview', isDesktop: d === 'desktop', isTablet: d === 'tablet', isMobile: d === 'mobile',
+      css: d === device ? 'background: #FFFFFF; color: #1C1B19; box-shadow: 0 1px 2px rgba(28,27,25,0.1)' : 'background: transparent; color: #6E6A63',
+      pick: () => this.setState({ device: d })
+    }));
+
+    const saving = !!this.state.saving; const dirty = !!this.state.dirty;
+    const saveLabel = saving ? 'Saving…' : dirty ? 'Unsaved changes' : (this.state.saved ? 'Saved just now' : 'Saved');
+    const starters = [['text', 'Name'], ['email', 'Email'], ['textarea', 'Message']].map(([k, l]) => ({ label: l, add: () => this.insert(k) }));
+
+    return {
+      formName: this.state.formName ?? 'Project inquiry',
+      onName: (e) => this.setState({ formName: e.target.value, dirty: true }),
+      saveLabel, saveDot: dirty ? '#E0542C' : (saving ? '#C9A227' : '#2F7A4F'), saveColor: dirty ? '#1C1B19' : '#6E6A63',
+      saveBtnLabel: saving ? 'Updating…' : 'Update',
+      saveBtnCss: dirty ? 'background: #1C1B19; color: #FFFFFF' : 'background: #ECEAE5; color: #6E6A63',
+      onSave: () => { if (!dirty) return; this.setState({ saving: true, dirty: false }); setTimeout(() => this.setState({ saving: false, saved: true }), 900); },
+      devices, frameW: frame[0], sheetPad: frame[1], sheetRadius: frame[2], frameLabel: frame[3],
+      items, isEmpty: items.length === 0, hasFields: items.length > 0, starters,
+      hasSel: !!sel, sel: sel || {}, sections,
+      onLabel: (e) => this.patchSel({ label: e.target.value }),
+      onDesc: (e) => this.patchSel({ desc: e.target.value }),
+      onPh: (e) => this.patchSel({ placeholder: e.target.value }),
+      toggleReq: () => this.patchSel({ required: !(s && s.required) }),
+      addOpt: () => this.patchSel({ options: [...((s && s.options) || []), 'New option'] }),
+      pickerOpen, groups, noResults: groups.length === 0, pv, query: this.state.query || '',
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      openPicker: () => this.setState({ picker: true }),
+      closePicker: () => this.setState({ picker: false, query: '' }),
+      selLabel: s ? s.label : 'the last field'
+    };
+  }
+}
+</script>
+</body>
+</html>
