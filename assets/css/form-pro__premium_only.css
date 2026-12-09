@@ -262,6 +262,21 @@
 
 :where(.formline-split__form) { align-self: center; }
 
+/* A background color fills the whole split; the form inside sits on it. */
+:where(.formline-split--surface) { background: var(--formline-surface); }
+
+:where(.formline-split--surface) :where(.formline-has-surface) { background: transparent; }
+
+:where(.formline-split--surface) :where(.formline-split__form) { padding: clamp(20px, 3vw, 40px); }
+
+/* Inset: the image sits inside the panel with a margin around it. */
+:where(.formline-split--inset) {
+	gap: clamp(16px, 3vw, 40px);
+	padding: clamp(16px, 3vw, 40px);
+}
+
+:where(.formline-split--inset) :where(.formline-layout__img) { border-radius: var(--formline-radius); }
+
 :where(.formline-bg) {
 	position: relative;
 	display: grid;
@@ -281,6 +296,7 @@
 	:where(.formline-split) { grid-template-columns: 1fr; }
 	:where(.formline-split--right) :where(.formline-split__media) { order: 0; }
 	:where(.formline-split__media) { min-height: 180px; }
+	:where(.formline-split--surface) :where(.formline-split__form) { padding: 24px 20px; }
 	:where(.formline-form-wrap) :where(.formline-nps__options) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 

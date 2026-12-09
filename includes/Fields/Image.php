@@ -10,7 +10,7 @@ namespace Formline\Fields;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `image`: layout-only image from the media library, with alignment, width and caption.
+ * `image`: layout-only image from the media library, with alignment, width, shape and caption.
  */
 class Image extends AbstractField {
 
@@ -70,6 +70,7 @@ class Image extends AbstractField {
 			'align'      => $align,
 			'imageWidth' => $width,
 			'caption'    => isset( $raw['caption'] ) && is_scalar( $raw['caption'] ) ? sanitize_text_field( (string) $raw['caption'] ) : '',
+			'shape'      => isset( $raw['shape'] ) && in_array( $raw['shape'], array( 'square', 'circle' ), true ) ? $raw['shape'] : 'default',
 		);
 	}
 
@@ -85,7 +86,8 @@ class Image extends AbstractField {
 			return '';
 		}
 		$html = sprintf(
-			'<figure class="formline-image formline-align-%s" style="--formline-image-width:%d%%">%s',
+			'<figure class="formline-image formline-image--%s formline-align-%s" style="--formline-image-width:%d%%">%s',
+			esc_attr( isset( $field['shape'] ) ? $field['shape'] : 'default' ),
 			esc_attr( isset( $field['align'] ) ? $field['align'] : 'center' ),
 			isset( $field['imageWidth'] ) ? (int) $field['imageWidth'] : 100,
 			$img

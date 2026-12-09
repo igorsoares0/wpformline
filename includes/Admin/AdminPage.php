@@ -139,6 +139,54 @@ final class AdminPage {
 		wp_set_script_translations( 'formline-admin', 'formline', FORMLINE_PLUGIN_DIR . 'languages' );
 
 		wp_add_inline_script( 'formline-admin', 'window.formlineAdmin=' . wp_json_encode( self::app_data( $screen ) ) . ';', 'before' );
+
+		// The theme's own fonts (theme.json), so the canvas can use the site's typography.
+		if ( function_exists( 'wp_print_font_faces' ) ) {
+			add_action( 'admin_print_styles', 'wp_print_font_faces', 50 );
+		}
+	}
+
+	/**
+	 * The site's base and heading typography from the theme's global styles, with presets resolved.
+	 * Empty on classic themes without theme.json typography.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function site_typography() {
+		if ( ! function_exists( 'wp_get_global_styles' ) ) {
+			return array();
+		}
+		$options = array( 'transforms' => array( 'resolve-variables' ) );
+		$get     = static function ( array $path ) use ( $options ) {
+			$value = wp_get_global_styles( $path, $options );
+			return is_array( $value ) ? $value : array();
+		};
+		$root    = $get( array( 'typography' ) );
+		$heading = $get( array( 'elements', 'heading', 'typography' ) );
+		$h2      = $get( array( 'elements', 'h2', 'typography' ) );
+		$h3      = $get( array( 'elements', 'h3', 'typography' ) );
+
+		$map = array(
+			'font'              => array( $root, 'fontFamily' ),
+			'size'              => array( $root, 'fontSize' ),
+			'weight'            => array( $root, 'fontWeight' ),
+			'lineHeight'        => array( $root, 'lineHeight' ),
+			'letterSpacing'     => array( $root, 'letterSpacing' ),
+			'headingFont'       => array( $heading, 'fontFamily' ),
+			'headingWeight'     => array( $heading, 'fontWeight' ),
+			'headingLineHeight' => array( $heading, 'lineHeight' ),
+			'h2'                => array( $h2, 'fontSize' ),
+			'h3'                => array( $h3, 'fontSize' ),
+		);
+		$out = array();
+		foreach ( $map as $key => $source ) {
+			$value = isset( $source[0][ $source[1] ] ) ? $source[0][ $source[1] ] : '';
+			// Plain CSS values only (no braces or tags), as the theme defines them.
+			if ( is_scalar( $value ) && '' !== (string) $value && ! preg_match( '/[{};<>]/', (string) $value ) ) {
+				$out[ $key ] = (string) $value;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -194,6 +242,7 @@ final class AdminPage {
 			'isPro'           => Plan::is_pro(),
 			'upgradeUrl'      => Plan::upgrade_url(),
 			'proTeasers'      => Plan::is_pro() ? array() : self::pro_teasers(),
+			'siteType'        => self::site_typography(),
 		);
 	}
 }

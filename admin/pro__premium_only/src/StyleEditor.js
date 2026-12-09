@@ -1,20 +1,79 @@
 /**
  * Full style editor (Pro): colors, typography, fields, button, container and multi-step progress.
  */
+import { useState } from '@wordpress/element';
 import {
 	RangeControl,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components';
 
 import MediaPicker from '../../src/components/MediaPicker';
 import Section from '../../src/components/Section';
+import { FONTS, isBundled } from './fonts';
 
 const control = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
 
-function ColorInput( { label, value, onChange } ) {
+/**
+ * Font picker: bundled fonts, the theme's font, or any family the theme loads.
+ *
+ * @param {Object}   props
+ * @param {string}   props.label    Label.
+ * @param {string}   props.value    Family or "inherit".
+ * @param {string}   props.inherit  Label for "inherit".
+ * @param {Function} props.onChange ( family ) => void.
+ */
+function FontSelect( { label, value, inherit, onChange } ) {
+	const [ custom, setCustom ] = useState(
+		value !== 'inherit' && ! isBundled( value )
+	);
+	const selected = custom ? '__custom' : value;
+	return (
+		<>
+			<SelectControl
+				{ ...control }
+				label={ label }
+				value={ selected }
+				onChange={ ( next ) => {
+					if ( next === '__custom' ) {
+						setCustom( true );
+						return;
+					}
+					setCustom( false );
+					onChange( next );
+				} }
+			>
+				<option value="inherit">{ inherit }</option>
+				{ [ 'Sans serif', 'Condensed', 'Serif' ].map( ( kind ) => (
+					<optgroup key={ kind } label={ kind }>
+						{ FONTS.filter( ( f ) => f.kind === kind ).map(
+							( f ) => (
+								<option key={ f.family } value={ f.family }>
+									{ f.family }
+								</option>
+							)
+						) }
+					</optgroup>
+				) ) }
+				<option value="__custom">Another font from my theme…</option>
+			</SelectControl>
+			{ custom && (
+				<TextControl
+					{ ...control }
+					label="Font name"
+					help="It must already be loaded by your theme."
+					value={ value === 'inherit' ? '' : value }
+					onChange={ ( family ) => onChange( family || 'inherit' ) }
+				/>
+			) }
+		</>
+	);
+}
+
+function ColorInput( { label, value, onChange, clearable = false } ) {
 	return (
 		<div className="formline-color-input">
 			<input
@@ -32,6 +91,15 @@ function ColorInput( { label, value, onChange } ) {
 				value={ value || '' }
 				onChange={ onChange }
 			/>
+			{ clearable && value && (
+				<button
+					type="button"
+					className="formline-link-button formline-color-input__clear"
+					onClick={ () => onChange( '' ) }
+				>
+					Clear
+				</button>
+			) }
 		</div>
 	);
 }
@@ -50,7 +118,26 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 
 	return (
 		<>
-			<Section title="More colors" summary="Text, fields, border">
+			<Section
+				title="More colors"
+				summary="Background, text, headings, fields"
+			>
+				<ColorInput
+					clearable
+					label="Form background"
+					value={ resolved.colors.background }
+					onChange={ ( background ) =>
+						update( { colors: { background } } )
+					}
+				/>
+				<ColorInput
+					clearable
+					label="Headings"
+					value={ resolved.colors.heading }
+					onChange={ ( heading ) =>
+						update( { colors: { heading } } )
+					}
+				/>
 				<ColorInput
 					label="Text"
 					value={ resolved.colors.text }
@@ -64,6 +151,14 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 					}
 				/>
 				<ColorInput
+					clearable
+					label="Field text"
+					value={ resolved.colors.fieldText }
+					onChange={ ( fieldText ) =>
+						update( { colors: { fieldText } } )
+					}
+				/>
+				<ColorInput
 					label="Border"
 					value={ resolved.colors.border }
 					onChange={ ( border ) => update( { colors: { border } } ) }
@@ -72,31 +167,89 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 
 			<Section
 				title="Typography"
-				summary={
+				summary={ [
 					resolved.font.family === 'inherit'
 						? 'Theme font'
-						: resolved.font.family
-				}
+						: resolved.font.family,
+					resolved.font.heading !== 'inherit' &&
+						resolved.font.heading,
+				]
+					.filter( Boolean )
+					.join( ' + ' ) }
 			>
-				<TextControl
-					{ ...control }
-					label="Font family"
-					help="“inherit” uses your theme’s font. Other names must already be loaded by your theme."
+				<FontSelect
+					label="Text font"
+					inherit="Theme font"
 					value={ resolved.font.family }
-					onChange={ ( family ) =>
-						update( { font: { family: family || 'inherit' } } )
+					onChange={ ( family ) => update( { font: { family } } ) }
+				/>
+				<FontSelect
+					label="Heading font"
+					inherit="Same as text"
+					value={ resolved.font.heading }
+					onChange={ ( heading ) => update( { font: { heading } } ) }
+				/>
+				<ToggleGroupControl
+					{ ...control }
+					isBlock
+					label="Heading size"
+					value={ resolved.font.headingSize }
+					onChange={ ( headingSize ) =>
+						headingSize && update( { font: { headingSize } } )
+					}
+				>
+					<ToggleGroupControlOption value="sm" label="S" />
+					<ToggleGroupControlOption value="md" label="M" />
+					<ToggleGroupControlOption value="lg" label="L" />
+					<ToggleGroupControlOption value="xl" label="XL" />
+				</ToggleGroupControl>
+				<div className="formline-row-2">
+					<SelectControl
+						{ ...control }
+						label="Heading weight"
+						value={ String( resolved.font.headingWeight ) }
+						options={ [
+							{ label: 'Light', value: '300' },
+							{ label: 'Regular', value: '400' },
+							{ label: 'Medium', value: '500' },
+							{ label: 'Semibold', value: '600' },
+							{ label: 'Bold', value: '700' },
+						] }
+						onChange={ ( w ) =>
+							update( { font: { headingWeight: Number( w ) } } )
+						}
+					/>
+					<SelectControl
+						{ ...control }
+						label="Label weight"
+						value={ String( resolved.font.labelWeight ) }
+						options={ [ 400, 500, 600, 700 ].map( ( w ) => ( {
+							label: String( w ),
+							value: String( w ),
+						} ) ) }
+						onChange={ ( w ) =>
+							update( { font: { labelWeight: Number( w ) } } )
+						}
+					/>
+				</div>
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label="Headings in capitals"
+					checked={ resolved.font.headingCase === 'upper' }
+					onChange={ ( on ) =>
+						update( {
+							font: { headingCase: on ? 'upper' : 'none' },
+						} )
 					}
 				/>
-				<SelectControl
-					{ ...control }
-					label="Label weight"
-					value={ String( resolved.font.labelWeight ) }
-					options={ [ 400, 500, 600, 700 ].map( ( w ) => ( {
-						label: String( w ),
-						value: String( w ),
-					} ) ) }
-					onChange={ ( w ) =>
-						update( { font: { labelWeight: Number( w ) } } )
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label="Labels, placeholders and button in small capitals"
+					checked={ resolved.font.controlsCase === 'upper' }
+					onChange={ ( on ) =>
+						update( {
+							font: { controlsCase: on ? 'upper' : 'none' },
+						} )
 					}
 				/>
 			</Section>
@@ -135,6 +288,33 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 					/>
 					<ToggleGroupControlOption value="airy" label="Airy" />
 				</ToggleGroupControl>
+				<ToggleGroupControl
+					{ ...control }
+					isBlock
+					label="Labels"
+					help={
+						resolved.labelPosition === 'hidden'
+							? 'Labels show inside the fields as placeholders. Screen readers still read them.'
+							: undefined
+					}
+					value={ resolved.labelPosition }
+					onChange={ ( labelPosition ) =>
+						labelPosition && update( { labelPosition } )
+					}
+				>
+					<ToggleGroupControlOption value="top" label="Above" />
+					<ToggleGroupControlOption value="hidden" label="Inside" />
+				</ToggleGroupControl>
+				<ToggleGroupControl
+					{ ...control }
+					isBlock
+					label="Alignment"
+					value={ resolved.align }
+					onChange={ ( align ) => align && update( { align } ) }
+				>
+					<ToggleGroupControlOption value="left" label="Left" />
+					<ToggleGroupControlOption value="center" label="Center" />
+				</ToggleGroupControl>
 			</Section>
 
 			<Section
@@ -165,6 +345,36 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 					<ToggleGroupControlOption value="solid" label="Solid" />
 					<ToggleGroupControlOption value="outline" label="Outline" />
 				</ToggleGroupControl>
+				<ToggleGroupControl
+					{ ...control }
+					isBlock
+					label="Shape"
+					value={ resolved.button.shape }
+					onChange={ ( shape ) =>
+						shape && update( { button: { shape } } )
+					}
+				>
+					<ToggleGroupControlOption value="default" label="Corners" />
+					<ToggleGroupControlOption value="pill" label="Pill" />
+				</ToggleGroupControl>
+				{ resolved.button.width === 'auto' && (
+					<ToggleGroupControl
+						{ ...control }
+						isBlock
+						label="Position"
+						value={ resolved.button.align }
+						onChange={ ( align ) =>
+							align && update( { button: { align } } )
+						}
+					>
+						<ToggleGroupControlOption value="left" label="Left" />
+						<ToggleGroupControlOption
+							value="center"
+							label="Center"
+						/>
+						<ToggleGroupControlOption value="right" label="Right" />
+					</ToggleGroupControl>
+				) }
 			</Section>
 
 			<Section title="Container" summary={ container.type }>
@@ -222,6 +432,16 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 								update( { container: { image } } )
 							}
 						/>
+						{ container.type === 'split' && (
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label="Margin around the image"
+								checked={ !! container.inset }
+								onChange={ ( inset ) =>
+									update( { container: { inset } } )
+								}
+							/>
+						) }
 						{ container.type === 'split' ? (
 							<ToggleGroupControl
 								{ ...control }
@@ -257,9 +477,8 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 							/>
 						) }
 						<p className="formline-help">
-							The canvas shows the form only; use Preview to see
-							the layout with its image. On phones, split layouts
-							put the image above the form.
+							On phones, split layouts put the image above the
+							form.
 						</p>
 					</>
 				) }

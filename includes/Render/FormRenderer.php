@@ -52,11 +52,14 @@ final class FormRenderer {
 		$settings = $schema->settings();
 		$uid      = 'formline-' . $form_id . '-' . self::$instances;
 		$page_url = SmartTags::current_url();
+		$style    = $schema->style();
 		$ctx      = array(
 			'form_id'  => $form_id,
 			'uid'      => $uid,
 			'schema'   => $schema,
 			'page_url' => $page_url,
+			// With hidden labels, the label doubles as the placeholder (it stays for screen readers).
+			'labels'   => isset( $style['labelPosition'] ) ? $style['labelPosition'] : 'top',
 		);
 
 		$status = self::nojs_status( $form_id );
@@ -66,7 +69,6 @@ final class FormRenderer {
 
 		$classes  = trim( 'formline-form ' . $settings['cssClass'] );
 		$layout   = sanitize_html_class( $settings['layout'] );
-		$style    = $schema->style();
 		$provider = Captcha::active_provider( $settings['challenge'] );
 
 		$html  = sprintf(

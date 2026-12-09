@@ -45,6 +45,7 @@ final class Styling {
 		$clean['style']['container']['type']    = $type;
 		$clean['style']['container']['image']   = $image;
 		$clean['style']['container']['side']    = isset( $container['side'] ) && 'right' === $container['side'] ? 'right' : 'left';
+		$clean['style']['container']['inset']   = ! empty( $container['inset'] );
 		$clean['style']['container']['overlay'] = isset( $container['overlay'] ) && is_numeric( $container['overlay'] ) ? max( 0, min( 0.9, round( (float) $container['overlay'], 2 ) ) ) : 0.4;
 		return $clean;
 	}
@@ -68,9 +69,14 @@ final class Styling {
 		$img = Image::render_image( $container['image'], 'large', 'formline-layout__img' );
 
 		if ( 'split' === $type ) {
+			// The background color covers the whole split (both halves), not only the form.
+			$surface = isset( $style['colors']['background'] ) ? (string) $style['colors']['background'] : '';
 			return sprintf(
-				'<div class="formline-split formline-split--%s"><div class="formline-split__media">%s</div><div class="formline-split__form">%s</div></div>',
+				'<div class="formline-split formline-split--%s%s%s"%s><div class="formline-split__media">%s</div><div class="formline-split__form">%s</div></div>',
 				esc_attr( $container['side'] ),
+				! empty( $container['inset'] ) ? ' formline-split--inset' : '',
+				'' !== $surface ? ' formline-split--surface' : '',
+				'' !== $surface ? ' style="' . esc_attr( '--formline-surface:' . $surface . ';--formline-radius:' . (int) $style['radius'] . 'px' ) . '"' : '',
 				$img,
 				$html
 			);

@@ -267,10 +267,28 @@ abstract class AbstractField {
 		if ( ! empty( $field['required'] ) ) {
 			$attrs['required'] = true;
 		}
-		if ( ! empty( $field['placeholder'] ) ) {
-			$attrs['placeholder'] = $field['placeholder'];
+		$placeholder = self::placeholder( $field, $ctx );
+		if ( '' !== $placeholder ) {
+			$attrs['placeholder'] = $placeholder;
 		}
 		return $attrs;
+	}
+
+	/**
+	 * The placeholder: the field's own, or its label when the form hides labels.
+	 *
+	 * @param array<string, mixed> $field Field definition.
+	 * @param array<string, mixed> $ctx   Render context.
+	 * @return string
+	 */
+	protected static function placeholder( array $field, array $ctx ) {
+		if ( ! empty( $field['placeholder'] ) ) {
+			return (string) $field['placeholder'];
+		}
+		if ( isset( $ctx['labels'] ) && 'hidden' === $ctx['labels'] && ! empty( $field['label'] ) ) {
+			return (string) $field['label'];
+		}
+		return '';
 	}
 
 	/**

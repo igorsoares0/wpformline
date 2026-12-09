@@ -100,7 +100,7 @@ try {
 	// Style.
 	await page.getByRole( 'radio', { name: 'Style' } ).click();
 	await page.getByRole( 'radio', { name: /Minimal/ } ).click();
-	const wrapClass = await page.locator( '.formline-sheet > .formline-form-wrap' ).getAttribute( 'class' );
+	const wrapClass = await page.locator( '.formline-sheet .formline-form-wrap' ).getAttribute( 'class' );
 	check( wrapClass.includes( 'formline-preset-minimal' ), 'preset applies to the preview' );
 	await shot( page, 'style' );
 

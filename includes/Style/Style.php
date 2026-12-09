@@ -22,6 +22,13 @@ final class Style {
 	const FIELD_STYLES = array( 'filled', 'outline', 'underline' );
 	const SHADOWS      = array( 'none', 'sm', 'md', 'lg' );
 	const CONTAINERS   = array( 'none', 'card', 'split', 'background' );
+	const HEADING_SIZE = array(
+		'sm' => '1.25em',
+		'md' => '1.6em',
+		'lg' => '2.25em',
+		'xl' => '3.25em',
+	);
+	const WEIGHTS      = array( 300, 400, 500, 600, 700 );
 
 	/**
 	 * Cached presets.
@@ -81,22 +88,33 @@ final class Style {
 		return array(
 			'preset'        => self::DEFAULT_PRESET,
 			'colors'        => array(
-				'primary' => '#2271B1',
-				'text'    => '',
-				'fieldBg' => '#FFFFFF',
-				'border'  => '#8C8F94',
+				'primary'    => '#2271B1',
+				'text'       => '',
+				'fieldBg'    => '#FFFFFF',
+				'border'     => '#8C8F94',
+				'background' => '',
+				'heading'    => '',
+				'fieldText'  => '',
 			),
 			'font'          => array(
-				'family'      => 'inherit',
-				'labelWeight' => 600,
+				'family'        => 'inherit',
+				'labelWeight'   => 600,
+				'heading'       => 'inherit',
+				'headingSize'   => 'md',
+				'headingWeight' => 600,
+				'headingCase'   => 'none',
+				'controlsCase'  => 'none',
 			),
 			'radius'        => 6,
 			'spacing'       => 'comfortable',
 			'fieldStyle'    => 'outline',
 			'labelPosition' => 'top',
+			'align'         => 'left',
 			'button'        => array(
 				'width' => 'auto',
 				'style' => 'solid',
+				'align' => 'left',
+				'shape' => 'default',
 			),
 			'container'     => array(
 				'type'    => 'none',
@@ -120,8 +138,13 @@ final class Style {
 		$clean['preset'] = isset( self::presets()[ $preset ] ) ? $preset : self::DEFAULT_PRESET;
 
 		if ( isset( $raw['colors'] ) && is_array( $raw['colors'] ) ) {
-			foreach ( array( 'primary', 'text', 'fieldBg', 'border' ) as $key ) {
+			foreach ( array( 'primary', 'text', 'fieldBg', 'border', 'background', 'heading', 'fieldText' ) as $key ) {
 				if ( isset( $raw['colors'][ $key ] ) ) {
+					// Optional colors can be cleared back to "use the preset".
+					if ( '' === $raw['colors'][ $key ] && in_array( $key, array( 'text', 'background', 'heading', 'fieldText' ), true ) ) {
+						$clean['colors'][ $key ] = '';
+						continue;
+					}
 					$color = self::color( $raw['colors'][ $key ] );
 					if ( null !== $color ) {
 						$clean['colors'][ $key ] = $color;
@@ -130,13 +153,25 @@ final class Style {
 			}
 		}
 		if ( isset( $raw['font'] ) && is_array( $raw['font'] ) ) {
-			if ( isset( $raw['font']['family'] ) ) {
-				// Only "inherit" or a plain family name; never a URL or CSS fragment.
-				$family                  = preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) $raw['font']['family'] );
-				$clean['font']['family'] = '' !== trim( (string) $family ) ? trim( (string) $family ) : 'inherit';
+			foreach ( array( 'family', 'heading' ) as $key ) {
+				if ( isset( $raw['font'][ $key ] ) ) {
+					// Only "inherit" or a plain family name; never a URL or CSS fragment.
+					$family                = preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) $raw['font'][ $key ] );
+					$clean['font'][ $key ] = '' !== trim( (string) $family ) ? trim( (string) $family ) : 'inherit';
+				}
 			}
 			if ( isset( $raw['font']['labelWeight'] ) ) {
 				$clean['font']['labelWeight'] = in_array( (int) $raw['font']['labelWeight'], array( 400, 500, 600, 700 ), true ) ? (int) $raw['font']['labelWeight'] : 600;
+			}
+			if ( isset( $raw['font']['headingWeight'] ) && in_array( (int) $raw['font']['headingWeight'], self::WEIGHTS, true ) ) {
+				$clean['font']['headingWeight'] = (int) $raw['font']['headingWeight'];
+			}
+			$font = array();
+			self::pick( $raw['font'], $font, 'headingSize', array_keys( self::HEADING_SIZE ) );
+			self::pick( $raw['font'], $font, 'headingCase', array( 'none', 'upper' ) );
+			self::pick( $raw['font'], $font, 'controlsCase', array( 'none', 'upper' ) );
+			if ( $font ) {
+				$clean['font'] = array_merge( isset( $clean['font'] ) ? $clean['font'] : array(), $font );
 			}
 		}
 		if ( isset( $raw['radius'] ) && is_numeric( $raw['radius'] ) ) {
@@ -144,12 +179,15 @@ final class Style {
 		}
 		self::pick( $raw, $clean, 'spacing', self::SPACINGS );
 		self::pick( $raw, $clean, 'fieldStyle', self::FIELD_STYLES );
-		self::pick( $raw, $clean, 'labelPosition', array( 'top' ) );
+		self::pick( $raw, $clean, 'labelPosition', array( 'top', 'hidden' ) );
+		self::pick( $raw, $clean, 'align', array( 'left', 'center' ) );
 
 		if ( isset( $raw['button'] ) && is_array( $raw['button'] ) ) {
 			$button = array();
 			self::pick( $raw['button'], $button, 'width', array( 'full', 'auto' ) );
 			self::pick( $raw['button'], $button, 'style', array( 'solid', 'outline' ) );
+			self::pick( $raw['button'], $button, 'align', array( 'left', 'center', 'right' ) );
+			self::pick( $raw['button'], $button, 'shape', array( 'default', 'pill' ) );
 			if ( $button ) {
 				$clean['button'] = $button;
 			}
@@ -235,10 +273,41 @@ final class Style {
 		if ( '' !== $s['colors']['text'] ) {
 			$vars['--formline-text'] = $s['colors']['text'];
 		}
-		if ( 'inherit' !== $s['font']['family'] ) {
-			$vars['--formline-font'] = '"' . $s['font']['family'] . '", inherit';
+		if ( '' !== $s['colors']['background'] ) {
+			$vars['--formline-surface'] = $s['colors']['background'];
 		}
+		if ( '' !== $s['colors']['heading'] ) {
+			$vars['--formline-heading-color'] = $s['colors']['heading'];
+		}
+		if ( '' !== $s['colors']['fieldText'] ) {
+			$vars['--formline-field-text'] = $s['colors']['fieldText'];
+		}
+		if ( 'inherit' !== $s['font']['family'] ) {
+			$vars['--formline-font'] = self::font_stack( $s['font']['family'] );
+		}
+		if ( 'inherit' !== $s['font']['heading'] ) {
+			$vars['--formline-heading-font'] = self::font_stack( $s['font']['heading'] );
+		}
+		$vars['--formline-heading-size']   = isset( self::HEADING_SIZE[ $s['font']['headingSize'] ] ) ? self::HEADING_SIZE[ $s['font']['headingSize'] ] : self::HEADING_SIZE['md'];
+		$vars['--formline-heading-weight'] = (string) (int) $s['font']['headingWeight'];
 		return $vars;
+	}
+
+	/**
+	 * A font-family value for a chosen family. The fallback must be a generic family:
+	 * `inherit` is not allowed inside a list and would void the whole declaration.
+	 *
+	 * @param string $family Family name (already sanitized).
+	 * @return string
+	 */
+	public static function font_stack( $family ) {
+		/**
+		 * Filters the font stack of a chosen family (e.g. to fall back to a serif).
+		 *
+		 * @param string $stack  Default stack: the family, then sans-serif.
+		 * @param string $family Family name.
+		 */
+		return (string) apply_filters( 'formline_font_stack', '"' . $family . '", sans-serif', $family );
 	}
 
 	/**
@@ -248,13 +317,33 @@ final class Style {
 	 * @return string[]
 	 */
 	public static function classes( array $s ) {
-		return array(
+		$classes = array(
 			'formline-preset-' . sanitize_html_class( $s['preset'] ),
 			'formline-fields-' . $s['fieldStyle'],
 			'formline-container-' . $s['container']['type'],
 			'formline-button-' . $s['button']['width'],
 			'formline-button-' . $s['button']['style'],
 		);
+		$flags   = array(
+			'formline-labels-hidden'       => 'hidden' === $s['labelPosition'],
+			'formline-text-center'         => 'center' === $s['align'],
+			'formline-has-surface'         => '' !== $s['colors']['background'],
+			'formline-heading-upper'       => 'upper' === $s['font']['headingCase'],
+			// Chosen heading type beats the theme's h2 rules; untouched headings keep the theme's.
+			'formline-heading-font'        => 'inherit' !== $s['font']['heading'],
+			'formline-heading-sized'       => 'md' !== $s['font']['headingSize'] || 600 !== (int) $s['font']['headingWeight'],
+			'formline-heading-colored'     => '' !== $s['colors']['heading'],
+			'formline-controls-upper'      => 'upper' === $s['font']['controlsCase'],
+			'formline-button-pill'         => 'pill' === $s['button']['shape'],
+			'formline-button-align-center' => 'center' === $s['button']['align'],
+			'formline-button-align-right'  => 'right' === $s['button']['align'],
+		);
+		foreach ( $flags as $class => $on ) {
+			if ( $on ) {
+				$classes[] = $class;
+			}
+		}
+		return $classes;
 	}
 
 	/**

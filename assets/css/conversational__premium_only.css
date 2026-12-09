@@ -102,6 +102,8 @@
 :where(.formline-conv) :where(.formline-conv__body .formline-label),
 :where(.formline-conv__title) {
 	margin: 0;
+	font-family: var(--formline-heading-font, inherit);
+	color: var(--formline-heading-color, inherit);
 	font-size: clamp(1.4em, 3vw, 2em);
 	font-weight: 600;
 	line-height: 1.2;

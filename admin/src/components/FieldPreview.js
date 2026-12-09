@@ -2,9 +2,16 @@
  * Renders a field with the same markup and classes as Formline\Fields\* in PHP, so the canvas
  * preview uses the site's form.css. Controls are inert: clicks select the field instead.
  */
+import { createContext, useContext } from '@wordpress/element';
+
 import { safePreviewHtml } from '../utils';
 import { WIDTHS } from '../schema';
 import { applyFilters } from '../extensions';
+
+/**
+ * Style facts the preview needs beyond CSS: with hidden labels, labels become placeholders.
+ */
+export const PreviewStyle = createContext( { labelsHidden: false } );
 
 const widthClass = ( width ) =>
 	'formline-w-' +
@@ -25,7 +32,9 @@ function Control( { field } ) {
 		readOnly: true,
 		'aria-hidden': true,
 	};
-	const placeholder = field.placeholder || '';
+	const { labelsHidden } = useContext( PreviewStyle );
+	const placeholder =
+		field.placeholder || ( labelsHidden ? field.label || '' : '' );
 
 	switch ( field.type ) {
 		case 'textarea':
@@ -162,7 +171,7 @@ export default function FieldPreview( { field, mobile = false } ) {
 			<div className={ classes.join( ' ' ) }>
 				{ field.image && field.image.url ? (
 					<figure
-						className={ `formline-image formline-align-${ field.align || 'center' }` }
+						className={ `formline-image formline-image--${ field.shape || 'default' } formline-align-${ field.align || 'center' }` }
 						style={ {
 							'--formline-image-width': `${ field.imageWidth || 100 }%`,
 						} }

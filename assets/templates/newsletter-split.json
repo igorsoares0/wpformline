@@ -1,0 +1,32 @@
+{
+	"id": "newsletter-split",
+	"title": "Newsletter (bold split)",
+	"category": "newsletter",
+	"pro": true,
+	"description": "A big light headline in capitals on a bold color, with a full-height image.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Join the list" },
+		"style": {
+			"preset": "minimal",
+			"colors": { "primary": "#111111", "text": "#111111", "heading": "#111111", "background": "#E4573D", "fieldBg": "rgba(0,0,0,0)", "border": "#111111", "fieldText": "#111111" },
+			"font": { "family": "Inter", "heading": "Josefin Sans", "headingSize": "lg", "headingWeight": 300, "headingCase": "upper", "controlsCase": "upper" },
+			"radius": 0,
+			"spacing": "compact",
+			"fieldStyle": "outline",
+			"labelPosition": "hidden",
+			"align": "left",
+			"button": { "width": "auto", "style": "solid", "align": "center" },
+			"container": { "type": "split", "side": "left", "image": { "url": "{assets}/templates/images/heels-green.svg", "alt": "" } }
+		},
+		"fields": [
+			{ "id": "f_head01", "type": "heading", "align": "left", "title": "Let’s get creative", "subtitle": "Dreaming of taking your work to the next level? Sign up below for weekly tips on crafting imagery that invites clicks." },
+			{ "id": "f_name01", "type": "text", "name": "first_name", "label": "First name" },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Email address", "required": true }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New subscriber: {field:email}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "You’re on the list. See you in your inbox!" }
+	}
+}

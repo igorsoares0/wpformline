@@ -39,7 +39,9 @@ final class Templates {
 	public static function all() {
 		$templates = array();
 		foreach ( (array) glob( FORMLINE_PLUGIN_DIR . 'assets/templates/*.json' ) as $file ) {
-			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+			// "{assets}" in a template points at the plugin's assets folder (sample images).
+			$json = str_replace( '{assets}', untrailingslashit( esc_url_raw( FORMLINE_PLUGIN_URL . 'assets' ) ), (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+			$data = json_decode( $json, true );
 			if ( is_array( $data ) && ! empty( $data['id'] ) && isset( $data['schema'] ) ) {
 				$templates[ $data['id'] ] = $data;
 			}

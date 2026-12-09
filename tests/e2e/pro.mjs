@@ -106,7 +106,7 @@ try {
 	await page.getByRole( 'radio', { name: /Bold/ } ).click();
 	await page.getByRole( 'button', { name: 'Field style' } ).click();
 	await page.getByRole( 'radio', { name: 'Underline' } ).click();
-	check( ( await page.locator( '.formline-sheet > .formline-form-wrap' ).getAttribute( 'class' ) ).includes( 'formline-fields-underline' ), 'full style editor applies' );
+	check( ( await page.locator( '.formline-sheet .formline-form-wrap' ).getAttribute( 'class' ) ).includes( 'formline-fields-underline' ), 'full style editor applies' );
 
 	// Settings: activate, second notification with a condition.
 	await page.getByRole( 'radio', { name: 'Settings' } ).click();

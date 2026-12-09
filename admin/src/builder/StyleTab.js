@@ -206,24 +206,27 @@ export default function StyleTab( { style = {}, presets, dispatch } ) {
 				/>
 			</Section>
 
-			<Section title="Typography" summary="Inherit from theme">
-				<p className="formline-help">
-					The form uses your theme’s fonts, so it matches the rest of
-					the site.
-				</p>
-			</Section>
+			{ ! config.isPro && (
+				<Section title="Typography" summary="Inherit from theme">
+					<p className="formline-help">
+						The form uses your theme’s fonts, so it matches the rest
+						of the site.
+					</p>
+				</Section>
+			) }
 
 			{ applyFilters(
 				'formline.style.sections',
 				<Section
-					title="Field style, spacing, button and container"
+					title="Fonts, backgrounds, fields, button and layout"
 					pro
-					proText="Filled, outline or underline fields, spacing, button width and style, and split or background-image layouts."
+					proText="Bundled fonts for text and headings, background and heading colors, labels inside the fields, centered layouts, pill buttons, filled or underline fields, and split or background-image layouts."
 				>
 					<p className="formline-help">
-						Filled, outline or underline fields, spacing, button
-						width and style, and split or background layouts.
-						Included in every paid plan, from Starter.
+						Eight bundled fonts, background and heading colors,
+						labels inside the fields, centered layouts, pill
+						buttons, field styles and split or background-image
+						layouts. Included in every paid plan, from Starter.
 					</p>
 				</Section>,
 				{ style, resolved, update, dispatch, presets }

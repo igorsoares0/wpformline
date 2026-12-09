@@ -1,0 +1,34 @@
+{
+	"id": "meal-plan",
+	"title": "Free plan (warm)",
+	"category": "lead",
+	"pro": true,
+	"description": "Soft colors, a serif font and a pill button: name and email for a free plan.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Get the guide" },
+		"style": {
+			"preset": "minimal",
+			"colors": { "primary": "#8A3B12", "text": "#A0582F", "heading": "#8A3B12", "background": "#FDF0DC", "fieldBg": "rgba(0,0,0,0)", "border": "#B9764F", "fieldText": "#8A3B12" },
+			"font": { "family": "Fraunces", "heading": "Fraunces", "headingSize": "lg", "headingWeight": 400, "labelWeight": 400 },
+			"radius": 8,
+			"spacing": "compact",
+			"fieldStyle": "outline",
+			"labelPosition": "hidden",
+			"align": "center",
+			"button": { "width": "full", "style": "solid", "shape": "pill" },
+			"container": { "type": "card", "shadow": "none", "padding": 56 }
+		},
+		"fields": [
+			{ "id": "f_avatar1", "type": "image", "image": { "url": "{assets}/templates/images/portrait-soft.svg", "alt": "" }, "shape": "circle", "imageWidth": 24, "align": "center" },
+			{ "id": "f_head01", "type": "heading", "align": "center", "title": "Take charge of your health with my free 3-month plan", "subtitle": "Rethink your food and nourish your body in just 3 months with my free meal plan guide." },
+			{ "id": "f_name01", "type": "text", "name": "name", "label": "Name", "required": true },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Email", "required": true },
+			{ "id": "f_photo1", "type": "image", "image": { "url": "{assets}/templates/images/flatlay-pear.svg", "alt": "" }, "imageWidth": 80, "align": "center" }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New sign-up: {field:name}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "Thanks, {field:name}! Your plan is on its way." }
+	}
+}

@@ -32,11 +32,12 @@ import {
 	tablet,
 } from '@wordpress/icons';
 
-import { typeMeta } from '../config';
+import { config, typeMeta } from '../config';
 import { fieldDisplayName } from '../schema';
-import FieldPreview from '../components/FieldPreview';
+import FieldPreview, { PreviewStyle } from '../components/FieldPreview';
 import FieldToolbar from './FieldToolbar';
 import { cssVars, styleClasses } from '../style';
+import { applyFilters } from '../extensions';
 
 const DEVICES = {
 	desktop: { label: 'Desktop', width: 720 },
@@ -177,6 +178,39 @@ function EmptyState( { onQuickAdd, onBrowse } ) {
 }
 
 /**
+ * Lets extensions (Pro) draw the form's layout around it, e.g. the split image, so the canvas
+ * matches the site.
+ *
+ * @param {Object}  props
+ * @param {Object}  props.style    Resolved style.
+ * @param {Element} props.children The form.
+ * @return {Element} Layout.
+ */
+const SITE_TYPE_VARS = {
+	font: '--formline-site-font',
+	size: '--formline-site-size',
+	weight: '--formline-site-weight',
+	lineHeight: '--formline-site-line-height',
+	letterSpacing: '--formline-site-letter-spacing',
+	headingFont: '--formline-site-heading-font',
+	headingWeight: '--formline-site-heading-weight',
+	headingLineHeight: '--formline-site-heading-line-height',
+	h2: '--formline-site-h2',
+	h3: '--formline-site-h3',
+};
+
+// The site's typography (theme global styles) as CSS variables for the sheet.
+const siteTypeVars = Object.fromEntries(
+	Object.entries( config.siteType || {} )
+		.filter( ( [ key ] ) => SITE_TYPE_VARS[ key ] )
+		.map( ( [ key, value ] ) => [ SITE_TYPE_VARS[ key ], value ] )
+);
+
+function CanvasLayout( { style, children } ) {
+	return applyFilters( 'formline.canvas.layout', children, { style } );
+}
+
+/**
  * @param {Object}   props
  * @param {Object}   props.schema      Draft schema.
  * @param {string}   props.selectedId  Selected field id.
@@ -285,7 +319,16 @@ export default function Canvas( {
 				style={ { maxWidth: DEVICES[ device ].width } }
 			>
 				<span className="formline-mono formline-muted">
-					Inherits theme fonts · { presetTitle || 'Default' } preset
+					{ style && style.font && style.font.family !== 'inherit'
+						? style.font.family
+						: 'Inherits theme fonts' }
+					{ style &&
+					style.font &&
+					style.font.heading &&
+					style.font.heading !== 'inherit'
+						? ` + ${ style.font.heading }`
+						: '' }{ ' ' }
+					· { presetTitle || 'Default' } preset
 				</span>
 				<div className="formline-device">
 					<ToggleGroupControl
@@ -325,113 +368,156 @@ export default function Canvas( {
 			{ /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */ }
 			<div
 				className={ `formline-sheet formline-device-${ device }` }
-				style={ { maxWidth: DEVICES[ device ].width } }
+				style={ { maxWidth: DEVICES[ device ].width, ...siteTypeVars } }
 				onClick={ ( e ) =>
 					e.target === e.currentTarget &&
 					dispatch( { type: 'SELECT', id: null } )
 				}
 			>
-				<div
-					className={ `formline-form-wrap ${ style ? styleClasses( style ) : '' }` }
-					style={ style ? cssVars( style ) : undefined }
-				>
-					{ fields.length === 0 ? (
-						<EmptyState
-							onQuickAdd={ ( type, label ) =>
-								dispatch( {
-									type: 'ADD_FIELD',
-									meta: typeMeta( type ),
-									patch: { label },
-								} )
-							}
-							onBrowse={ () => openPicker( null ) }
-						/>
-					) : (
-						<DndContext
-							sensors={ sensors }
-							collisionDetection={ closestCenter }
-							accessibility={ { announcements } }
-							onDragStart={ ( { active } ) => {
-								setActiveId( active.id );
-								dispatch( { type: 'SELECT', id: active.id } );
-							} }
-							onDragOver={ ( { over } ) =>
-								setOverId( over ? over.id : null )
-							}
-							onDragEnd={ finish }
-							onDragCancel={ () => {
-								setActiveId( null );
-								setOverId( null );
-							} }
+				<div className="formline-site-type">
+					<CanvasLayout style={ style }>
+						<div
+							className={ `formline-form-wrap ${ style ? styleClasses( style ) : '' }` }
+							style={ style ? cssVars( style ) : undefined }
 						>
-							<SortableContext
-								items={ ids }
-								strategy={ () => null }
-							>
-								<div className="formline-fields">
-									{ fields.map( ( field, index ) => (
-										<SortableField
-											key={ field.id }
-											field={ field }
-											index={ index }
-											count={ fields.length }
-											selected={ field.id === selectedId }
-											errors={ fieldErrors[ field.id ] }
-											dropSide={ dropSide( field.id ) }
-											justDropped={
-												justDropped === field.id
-											}
-											device={ device }
-											dispatch={ dispatch }
-											onInsert={ () =>
-												openPicker( field.id )
-											}
-											onDelete={ onDelete }
-										/>
-									) ) }
-								</div>
-							</SortableContext>
-							<DragOverlay
-								dropAnimation={ {
-									duration: 150,
-									easing: 'cubic-bezier(0.2, 0, 0, 1)',
+							<PreviewStyle.Provider
+								value={ {
+									labelsHidden:
+										!! style &&
+										style.labelPosition === 'hidden',
 								} }
 							>
-								{ activeField ? (
-									<div
-										className={ `formline-drag-overlay formline-form-wrap ${ style ? styleClasses( style ) : '' }` }
-										style={
-											style ? cssVars( style ) : undefined
+								{ fields.length === 0 ? (
+									<EmptyState
+										onQuickAdd={ ( type, label ) =>
+											dispatch( {
+												type: 'ADD_FIELD',
+												meta: typeMeta( type ),
+												patch: { label },
+											} )
+										}
+										onBrowse={ () => openPicker( null ) }
+									/>
+								) : (
+									<DndContext
+										sensors={ sensors }
+										collisionDetection={ closestCenter }
+										accessibility={ { announcements } }
+										onDragStart={ ( { active } ) => {
+											setActiveId( active.id );
+											dispatch( {
+												type: 'SELECT',
+												id: active.id,
+											} );
+										} }
+										onDragOver={ ( { over } ) =>
+											setOverId( over ? over.id : null )
+										}
+										onDragEnd={ finish }
+										onDragCancel={ () => {
+											setActiveId( null );
+											setOverId( null );
+										} }
+									>
+										<SortableContext
+											items={ ids }
+											strategy={ () => null }
+										>
+											<div className="formline-fields">
+												{ fields.map(
+													( field, index ) => (
+														<SortableField
+															key={ field.id }
+															field={ field }
+															index={ index }
+															count={
+																fields.length
+															}
+															selected={
+																field.id ===
+																selectedId
+															}
+															errors={
+																fieldErrors[
+																	field.id
+																]
+															}
+															dropSide={ dropSide(
+																field.id
+															) }
+															justDropped={
+																justDropped ===
+																field.id
+															}
+															device={ device }
+															dispatch={
+																dispatch
+															}
+															onInsert={ () =>
+																openPicker(
+																	field.id
+																)
+															}
+															onDelete={
+																onDelete
+															}
+														/>
+													)
+												) }
+											</div>
+										</SortableContext>
+										<DragOverlay
+											dropAnimation={ {
+												duration: 150,
+												easing: 'cubic-bezier(0.2, 0, 0, 1)',
+											} }
+										>
+											{ activeField ? (
+												<div
+													className={ `formline-drag-overlay formline-form-wrap ${ style ? styleClasses( style ) : '' }` }
+													style={
+														style
+															? cssVars( style )
+															: undefined
+													}
+												>
+													<FieldPreview
+														field={ {
+															...activeField,
+															width: '1/1',
+														} }
+													/>
+												</div>
+											) : null }
+										</DragOverlay>
+									</DndContext>
+								) }
+
+								{ fields.length > 0 && (
+									<button
+										type="button"
+										className="formline-add-field"
+										onClick={ () =>
+											openPicker( selectedId )
 										}
 									>
-										<FieldPreview
-											field={ {
-												...activeField,
-												width: '1/1',
-											} }
-										/>
-									</div>
-								) : null }
-							</DragOverlay>
-						</DndContext>
-					) }
+										<Icon icon={ plus } size={ 18 } /> Add
+										field <kbd>/</kbd>
+									</button>
+								) }
 
-					{ fields.length > 0 && (
-						<button
-							type="button"
-							className="formline-add-field"
-							onClick={ () => openPicker( selectedId ) }
-						>
-							<Icon icon={ plus } size={ 18 } /> Add field{ ' ' }
-							<kbd>/</kbd>
-						</button>
-					) }
-
-					<div className="formline-actions">
-						<span className="formline-submit" aria-hidden="true">
-							{ schema.settings.submitLabel || 'Send' }
-						</span>
-					</div>
+								<div className="formline-actions">
+									<span
+										className="formline-submit"
+										aria-hidden="true"
+									>
+										{ schema.settings.submitLabel ||
+											'Send' }
+									</span>
+								</div>
+							</PreviewStyle.Provider>
+						</div>
+					</CanvasLayout>
 				</div>
 			</div>
 		</div>

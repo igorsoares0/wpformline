@@ -1,0 +1,32 @@
+{
+	"id": "lead-magnet-guide",
+	"title": "Free guide (portrait)",
+	"category": "lead",
+	"pro": true,
+	"description": "A portrait, a big serif headline and one email field to send a free guide.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Send me the guide" },
+		"style": {
+			"preset": "minimal",
+			"colors": { "primary": "#1F1D1A", "text": "#1F1D1A", "background": "#A39E98", "fieldBg": "rgba(0,0,0,0)", "border": "#1F1D1A", "fieldText": "#1F1D1A" },
+			"font": { "family": "Inter", "heading": "Cormorant Garamond", "headingSize": "lg", "headingWeight": 500, "headingCase": "upper" },
+			"radius": 0,
+			"fieldStyle": "outline",
+			"labelPosition": "hidden",
+			"align": "center",
+			"button": { "width": "auto", "style": "outline" },
+			"container": { "type": "card", "shadow": "none", "padding": 56 }
+		},
+		"fields": [
+			{ "id": "f_avatar1", "type": "image", "image": { "url": "{assets}/templates/images/portrait-warm.svg", "alt": "" }, "shape": "circle", "imageWidth": 22, "align": "center" },
+			{ "id": "f_head01", "type": "heading", "align": "center", "title": "Join a vibrant community of photographers learning and growing together", "subtitle": "Download my free pricing guide that has helped hundreds of photographers pass six figures in their business." },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Your email", "required": true },
+			{ "id": "f_photo1", "type": "image", "image": { "url": "{assets}/templates/images/flatlay-flowers.svg", "alt": "" }, "shape": "square", "imageWidth": 100, "align": "center" }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New guide download: {field:email}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "It’s on its way. Check your inbox!" }
+	}
+}

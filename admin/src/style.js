@@ -1,3 +1,5 @@
+import { applyFilters } from './extensions';
+
 /**
  * Client mirror of Formline\Style\Style: resolves a form's `style` against its preset and produces
  * the same CSS variables and classes the PHP renderer prints, so the preview matches the site.
@@ -12,16 +14,34 @@ export const BASE_STYLE = {
 		text: '',
 		fieldBg: '#FFFFFF',
 		border: '#8C8F94',
+		background: '',
+		heading: '',
+		fieldText: '',
 	},
-	font: { family: 'inherit', labelWeight: 600 },
+	font: {
+		family: 'inherit',
+		labelWeight: 600,
+		heading: 'inherit',
+		headingSize: 'md',
+		headingWeight: 600,
+		headingCase: 'none',
+		controlsCase: 'none',
+	},
 	radius: 6,
 	spacing: 'comfortable',
 	fieldStyle: 'outline',
 	labelPosition: 'top',
-	button: { width: 'auto', style: 'solid' },
+	align: 'left',
+	button: { width: 'auto', style: 'solid', align: 'left', shape: 'default' },
 	container: { type: 'none', shadow: 'none', padding: 0 },
 };
 
+export const HEADING_SIZES = {
+	sm: '1.25em',
+	md: '1.6em',
+	lg: '2.25em',
+	xl: '3.25em',
+};
 const GAPS = { compact: '0.75rem', comfortable: '1.25rem', airy: '1.75rem' };
 const SHADOWS = {
 	none: 'none',
@@ -92,6 +112,20 @@ export function contrast( color ) {
 }
 
 /**
+ * Font stack for a family (mirrors Style::font_stack and its `formline_font_stack` filter).
+ *
+ * @param {string} family Family name.
+ * @return {string} font-family value.
+ */
+export function fontStack( family ) {
+	return applyFilters(
+		'formline.fontStack',
+		`"${ family }", sans-serif`,
+		family
+	);
+}
+
+/**
  * CSS custom properties as a React style object.
  *
  * @param {Object} s Resolved style.
@@ -112,9 +146,24 @@ export function cssVars( s ) {
 	if ( s.colors.text ) {
 		vars[ '--formline-text' ] = s.colors.text;
 	}
-	if ( s.font.family && s.font.family !== 'inherit' ) {
-		vars[ '--formline-font' ] = `"${ s.font.family }", inherit`;
+	if ( s.colors.background ) {
+		vars[ '--formline-surface' ] = s.colors.background;
 	}
+	if ( s.colors.heading ) {
+		vars[ '--formline-heading-color' ] = s.colors.heading;
+	}
+	if ( s.colors.fieldText ) {
+		vars[ '--formline-field-text' ] = s.colors.fieldText;
+	}
+	if ( s.font.family && s.font.family !== 'inherit' ) {
+		vars[ '--formline-font' ] = fontStack( s.font.family );
+	}
+	if ( s.font.heading && s.font.heading !== 'inherit' ) {
+		vars[ '--formline-heading-font' ] = fontStack( s.font.heading );
+	}
+	vars[ '--formline-heading-size' ] =
+		HEADING_SIZES[ s.font.headingSize ] || HEADING_SIZES.md;
+	vars[ '--formline-heading-weight' ] = String( s.font.headingWeight || 600 );
 	return vars;
 }
 
@@ -131,7 +180,24 @@ export function styleClasses( s ) {
 		`formline-container-${ s.container.type }`,
 		`formline-button-${ s.button.width }`,
 		`formline-button-${ s.button.style }`,
-	].join( ' ' );
+		s.labelPosition === 'hidden' && 'formline-labels-hidden',
+		s.align === 'center' && 'formline-text-center',
+		s.colors.background && 'formline-has-surface',
+		s.font.headingCase === 'upper' && 'formline-heading-upper',
+		s.font.heading &&
+			s.font.heading !== 'inherit' &&
+			'formline-heading-font',
+		( s.font.headingSize !== 'md' ||
+			Number( s.font.headingWeight ) !== 600 ) &&
+			'formline-heading-sized',
+		s.colors.heading && 'formline-heading-colored',
+		s.font.controlsCase === 'upper' && 'formline-controls-upper',
+		s.button.shape === 'pill' && 'formline-button-pill',
+		s.button.align === 'center' && 'formline-button-align-center',
+		s.button.align === 'right' && 'formline-button-align-right',
+	]
+		.filter( Boolean )
+		.join( ' ' );
 }
 
 /**

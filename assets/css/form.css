@@ -60,7 +60,7 @@
 	width: 100%;
 	padding: var(--formline-padding-y) var(--formline-padding-x);
 	font: inherit;
-	color: inherit;
+	color: var(--formline-field-text, inherit);
 	background: var(--formline-field-bg);
 	border: 1px solid var(--formline-border);
 	border-radius: var(--formline-radius);
@@ -163,7 +163,7 @@
 /* Container: card. */
 :where(.formline-container-card) {
 	padding: var(--formline-container-padding, 32px);
-	background: #fff;
+	background: var(--formline-surface, #fff);
 	border-radius: calc(var(--formline-radius) + 6px);
 	box-shadow: var(--formline-shadow, none);
 }
@@ -218,12 +218,15 @@
 
 :where(.formline-form-wrap) :where(.formline-heading__title) {
 	margin: 0;
-	font-size: 1.6em;
-	line-height: 1.2;
+	font-family: var(--formline-heading-font, inherit);
+	font-size: var(--formline-heading-size, 1.6em);
+	font-weight: var(--formline-heading-weight, 600);
+	line-height: 1.15;
+	color: var(--formline-heading-color, inherit);
 }
 
 :where(.formline-form-wrap) :where(h3.formline-heading__title) {
-	font-size: 1.25em;
+	font-size: calc(var(--formline-heading-size, 1.6em) * 0.78);
 }
 
 :where(.formline-form-wrap) :where(.formline-heading__subtitle) {
@@ -267,6 +270,97 @@
 :where(.formline-form-wrap) :where(.formline-captcha) {
 	margin-top: var(--formline-gap);
 }
+
+/* Image shapes. */
+:where(.formline-form-wrap) :where(.formline-image--square .formline-image__img) { border-radius: 0; }
+
+:where(.formline-form-wrap) :where(.formline-image--circle .formline-image__img) {
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+/* ---- Style pack: surface, alignment, labels, type ---------------------------------------- */
+
+/* A background color turns a plain form into a panel. */
+:where(.formline-has-surface) { background: var(--formline-surface); }
+
+:where(.formline-has-surface.formline-container-none) {
+	padding: max(var(--formline-container-padding, 0px), 28px);
+	border-radius: calc(var(--formline-radius) + 6px);
+}
+
+/* Placeholders follow the field's own text color. */
+:where(.formline-form-wrap) :where(.formline-input::placeholder) {
+	color: color-mix(in srgb, var(--formline-field-text, currentColor) 60%, transparent);
+	opacity: 1;
+}
+
+/* Hidden labels stay for screen readers; the label doubles as the placeholder. */
+:where(.formline-labels-hidden) :where(label.formline-label) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+
+:where(.formline-text-center) { text-align: center; }
+
+:where(.formline-text-center) :where(.formline-input) { text-align: center; text-align-last: center; }
+
+:where(.formline-text-center) :where(.formline-heading) { align-items: center; }
+
+:where(.formline-text-center, .formline-button-align-center) :where(.formline-actions) {
+	display: flex;
+	justify-content: center;
+}
+
+:where(.formline-button-align-right) :where(.formline-actions) {
+	display: flex;
+	justify-content: flex-end;
+}
+
+:where(.formline-button-pill) :where(.formline-submit) { border-radius: 999px; }
+
+:where(.formline-heading-upper) :where(.formline-heading__title) {
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+:where(.formline-controls-upper) :where(.formline-submit, label.formline-label) {
+	font-size: 0.85em;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+/* Pseudo-elements can't go inside :where(), so placeholders get their own rule. */
+:where(.formline-controls-upper) .formline-input::placeholder {
+	font-size: 0.85em;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+/* Chosen heading type. Stronger than :where() on purpose, so the theme's h2 rules don't win. */
+.formline-form-wrap.formline-heading-font .formline-heading__title { font-family: var(--formline-heading-font); }
+
+/* Big headings shrink with the block's width (narrow columns, split layouts, phones). */
+.formline-form-wrap.formline-heading-sized .formline-heading { container-type: inline-size; }
+
+.formline-form-wrap.formline-heading-sized .formline-heading__title {
+	font-size: min(var(--formline-heading-size), 20cqi);
+	font-weight: var(--formline-heading-weight);
+	text-wrap: balance;
+}
+
+.formline-form-wrap.formline-heading-sized h3.formline-heading__title { font-size: min(calc(var(--formline-heading-size) * 0.78), 15cqi); }
+
+.formline-form-wrap.formline-heading-colored .formline-heading__title { color: var(--formline-heading-color); }
 
 /* Anything marked hidden (conditional logic, other steps) stays hidden, whatever its display. */
 :where(.formline-form-wrap) [hidden] {

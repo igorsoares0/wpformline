@@ -7,14 +7,19 @@ import { useEffect, useMemo, useState } from '@wordpress/element';
 import { Icon, closeSmall, plus } from '@wordpress/icons';
 
 import { describeError, getPresets, getTemplates } from '../api';
-import FieldPreview from '../components/FieldPreview';
+import FieldPreview, { PreviewStyle } from '../components/FieldPreview';
 import { cssVars, resolveStyle, styleClasses } from '../style';
 
 function Thumb( { template, presets } ) {
 	const style = resolveStyle( template.schema.style || {}, presets );
-	const fields = ( template.schema.fields || [] ).slice( 0, 4 );
-	return (
-		<div className="formline-template__thumb" aria-hidden="true">
+	const fields = ( template.schema.fields || [] ).slice( 0, 5 );
+	const container = style.container || {};
+	const splitImage =
+		container.type === 'split' && container.image && container.image.url;
+	const form = (
+		<PreviewStyle.Provider
+			value={ { labelsHidden: style.labelPosition === 'hidden' } }
+		>
 			<div
 				className={ `formline-template__render formline-form-wrap ${ styleClasses( style ) }` }
 				style={ cssVars( style ) }
@@ -32,6 +37,23 @@ function Thumb( { template, presets } ) {
 					</span>
 				</div>
 			</div>
+		</PreviewStyle.Provider>
+	);
+	return (
+		<div className="formline-template__thumb" aria-hidden="true">
+			{ splitImage ? (
+				<div
+					className={ `formline-template__split${ container.side === 'right' ? ' is-right' : '' }` }
+					style={ {
+						background: style.colors.background || undefined,
+					} }
+				>
+					<img src={ container.image.url } alt="" />
+					{ form }
+				</div>
+			) : (
+				form
+			) }
 		</div>
 	);
 }
@@ -224,7 +246,10 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 									) }
 								</span>
 								<span className="formline-secondary">
-									{ valueCount( template ) } fields
+									{ valueCount( template ) }{ ' ' }
+									{ valueCount( template ) === 1
+										? 'field'
+										: 'fields' }
 									{ presetName( template )
 										? ` · ${ presetName( template ) }`
 										: '' }

@@ -52,6 +52,21 @@ npm run cli -- wp config set FORMLINE_DEV_PRO false --raw   # free
 npm run cli -- wp config set FORMLINE_DEV_PRO true --raw    # Pro
 ```
 
+### Style pack
+
+The Pro style editor adds: a form background color (it fills split layouts too), heading and
+field-text colors, eight bundled fonts for text and headings (Inter, DM Sans, Space Grotesk,
+Josefin Sans, Oswald, Fraunces, Playfair Display, Cormorant Garamond) or any font the theme loads,
+heading size/weight/capitals, labels inside the fields (they stay for screen readers), centered
+layouts, pill buttons and button position, and a margin around split images. Image blocks can be
+square or circular (free).
+
+Fonts are variable `woff2` files under `assets/fonts__premium_only/` (SIL Open Font License 1.1,
+license next to each font). They're served from the plugin, never from Google, and only the fonts a
+form uses are loaded. Four lead-capture templates (free guide, warm plan, discount split, newsletter
+split) use them, with original SVG illustrations in `assets/templates/images/`; `{assets}` in a
+template's JSON points at the plugin's `assets` folder.
+
 ### Conversational mode
 
 Settings › Conversational switches a form to one question per screen, with an optional welcome
@@ -155,5 +170,5 @@ Submit responses: `200 {type: "message", html}` or `{type: "redirect", url}`, `4
 `formline_notification_args`, `formline_send_notifications_async`, `formline_max_notifications`, `formline_export_row`,
 `formline_export_exit`, `formline_style_presets`, `formline_form_templates`, `formline_before_delete_entries` and
 `formline_form_page_base_changed`; since the second Pro wave also `formline_status_notices`,
-`formline_entry_response` and, from Pro, `formline_pro_deliver_now`, `formline_payment_completed`.
+`formline_entry_response`, `formline_font_stack` and, from Pro, `formline_pro_deliver_now`, `formline_payment_completed`.
 Front-end DOM events on the `<form>`: `formline:submit` (cancelable), `formline:success`, `formline:error`.

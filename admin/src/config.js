@@ -17,6 +17,9 @@ export const config = {
 	isPro: !! data.isPro,
 	upgradeUrl: data.upgradeUrl || '',
 	proTeasers: Array.isArray( data.proTeasers ) ? data.proTeasers : [],
+	// The theme's base and heading typography (see AdminPage::site_typography).
+	siteType:
+		data.siteType && typeof data.siteType === 'object' ? data.siteType : {},
 };
 
 /**

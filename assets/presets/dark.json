@@ -3,7 +3,7 @@
 	"title": "Dark",
 	"pro": true,
 	"style": {
-		"colors": { "primary": "#F2C94C", "text": "#F4F3F0", "fieldBg": "#2A2926", "border": "#3A3935" },
+		"colors": { "primary": "#F2C94C", "text": "#F4F3F0", "fieldBg": "#2A2926", "border": "#3A3935", "background": "#1C1B19" },
 		"radius": 10,
 		"spacing": "comfortable",
 		"fieldStyle": "filled",

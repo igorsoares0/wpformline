@@ -35,6 +35,8 @@
 
   /* Type */
   --formline-font: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Same font, under a name the form preview doesn't redefine (for UI drawn inside the canvas). */
+  --formline-ui-font: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --formline-font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --formline-text-display: 600 40px/1.05 var(--formline-font);   /* letter-spacing: -0.035em */
   --formline-text-title: 600 26px/1.2 var(--formline-font);      /* letter-spacing: -0.025em */

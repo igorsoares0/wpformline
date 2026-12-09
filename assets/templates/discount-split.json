@@ -1,0 +1,32 @@
+{
+	"id": "discount-split",
+	"title": "Discount code (split)",
+	"category": "newsletter",
+	"pro": true,
+	"description": "Black panel with an image beside the form, white fields and an outline button.",
+	"schema": {
+		"version": 1,
+		"settings": { "submitLabel": "Send me the code" },
+		"style": {
+			"preset": "minimal",
+			"colors": { "primary": "#FFFFFF", "text": "#FFFFFF", "heading": "#FFFFFF", "background": "#000000", "fieldBg": "#FFFFFF", "border": "#FFFFFF", "fieldText": "#111111" },
+			"font": { "family": "Inter", "heading": "Oswald", "headingSize": "xl", "headingWeight": 300, "controlsCase": "upper" },
+			"radius": 0,
+			"spacing": "compact",
+			"fieldStyle": "filled",
+			"labelPosition": "hidden",
+			"align": "center",
+			"button": { "width": "full", "style": "outline" },
+			"container": { "type": "split", "side": "left", "inset": true, "image": { "url": "{assets}/templates/images/chili-yellow.svg", "alt": "" } }
+		},
+		"fields": [
+			{ "id": "f_head01", "type": "heading", "align": "center", "title": "Get 10% off", "subtitle": "Sign up below to get 10% off your first purchase and weekly insider updates." },
+			{ "id": "f_name01", "type": "text", "name": "first_name", "label": "First name" },
+			{ "id": "f_mail01", "type": "email", "name": "email", "label": "Email address", "required": true }
+		],
+		"notifications": [
+			{ "id": "n1", "enabled": true, "to": "{admin_email}", "replyTo": "{field:email}", "subject": "New subscriber: {field:email}", "body": "{all_fields}" }
+		],
+		"confirmation": { "type": "message", "message": "Your code is on its way. Check your inbox!" }
+	}
+}

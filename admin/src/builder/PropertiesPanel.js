@@ -414,6 +414,22 @@ export default function PropertiesPanel( {
 								}
 							/>
 						</div>
+						<SelectControl
+							{ ...control }
+							label="Shape"
+							help={
+								field.shape === 'circle'
+									? 'Cropped to a circle, nice for a portrait. Try a width of 25–30%.'
+									: undefined
+							}
+							value={ field.shape || 'default' }
+							options={ [
+								{ label: 'Rounded corners', value: 'default' },
+								{ label: 'Square corners', value: 'square' },
+								{ label: 'Circle', value: 'circle' },
+							] }
+							onChange={ ( shape ) => update( { shape } ) }
+						/>
 					</>
 				) }
 

@@ -173,7 +173,7 @@
 .formline-chip-button {
 	height: 32px;
 	padding: 0 var(--formline-space-3);
-	font: 500 13px/1 var(--formline-font);
+	font: 500 13px/1 var(--formline-ui-font);
 	color: var(--formline-ink);
 	background: var(--formline-surface);
 	border: 1px solid var(--formline-line-input);
@@ -882,6 +882,9 @@ body.formline-is-builder {
 	left: 0;
 	z-index: 5;
 	display: flex;
+	font: 500 13px/1 var(--formline-ui-font);
+	letter-spacing: normal;
+	text-transform: none;
 	gap: 2px;
 	align-items: center;
 	height: 32px;
@@ -903,7 +906,7 @@ body.formline-is-builder {
 
 	&__type {
 		padding: 0 6px;
-		font: 500 13px/1 var(--formline-font);
+		font: 500 13px/1 var(--formline-ui-font);
 	}
 
 	&__sep {
@@ -960,7 +963,8 @@ body.formline-is-builder {
 	width: 100%;
 	height: 48px;
 	margin-top: 24px;
-	font: 500 14px/1 var(--formline-font);
+	font: 500 14px/1 var(--formline-ui-font);
+	letter-spacing: normal;
 	color: var(--formline-ink-2);
 	background: none;
 	border: 1.5px dashed var(--formline-line-input);
@@ -2150,10 +2154,25 @@ body.formline-is-builder {
 		}
 	}
 
+	&__split {
+		display: grid;
+		grid-template-columns: 38% minmax(0, 1fr);
+		height: 100%;
+
+		> img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&.is-right > img {
+			order: 2;
+		}
+	}
+
 	&__render {
 		width: calc(200% - 48px);
 		margin: 12px;
-		font-family: system-ui, sans-serif;
 		font-size: 16px;
 		transform: scale(0.5);
 		transform-origin: top left;
@@ -2225,5 +2244,89 @@ body.formline-is-builder {
 
 	p {
 		margin: 0;
+	}
+}
+
+/* Canvas and template previews: match the site where wp-admin's own rules would leak in. */
+.formline-form-wrap .formline-heading__title {
+	margin: 0;
+}
+
+.formline-labels-hidden .formline-field > span.formline-label:not(.formline-label--legend) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/*
+ * The canvas uses the site's base typography (from the theme's global styles, see
+ * AdminPage::site_typography), so text has the same size and font as on the site.
+ * The form's own choices (chosen fonts, heading sizes) still win.
+ */
+.formline-sheet {
+	// Around the form (not on it), so a font chosen for the form still wins.
+	.formline-site-type {
+		// The admin defines --formline-font for its own UI; the form must not inherit it.
+		--formline-font: initial;
+
+		font-family: var(--formline-site-font, inherit);
+		font-size: var(--formline-site-size, inherit);
+		font-weight: var(--formline-site-weight, inherit);
+		line-height: var(--formline-site-line-height, inherit);
+		letter-spacing: var(--formline-site-letter-spacing, normal);
+	}
+
+	// wp-admin sizes form controls itself; on the site they follow the text.
+	.formline-form-wrap .formline-input,
+	.formline-form-wrap .formline-submit {
+		font-size: inherit;
+		line-height: inherit;
+	}
+
+	// wp-admin fixes p, li and labels at 13px. In the form they follow the text, as on the site,
+	// and the form's own relative sizes are restored on top.
+	.formline-form-wrap {
+		:is(p, li, label, legend) {
+			font-size: 1em;
+			line-height: inherit;
+		}
+
+		.formline-description,
+		.formline-error,
+		.formline-image__caption,
+		.formline-progress__text {
+			font-size: 0.875em;
+		}
+
+		.formline-file__hint,
+		.formline-nps__labels {
+			font-size: 0.8em;
+		}
+
+		.formline-payment__note {
+			font-size: 0.85em;
+		}
+
+		&.formline-controls-upper label.formline-label,
+		&.formline-controls-upper .formline-submit {
+			font-size: 0.85em;
+		}
+	}
+
+	:where(.formline-form-wrap) :where(.formline-heading__title) {
+		font-family: var(--formline-site-heading-font, inherit);
+		font-weight: var(--formline-site-heading-weight, 600);
+		line-height: var(--formline-site-heading-line-height, 1.15);
+	}
+
+	:where(.formline-form-wrap) :where(h2.formline-heading__title) {
+		font-size: var(--formline-site-h2, 1.6em);
+	}
+
+	:where(.formline-form-wrap) :where(h3.formline-heading__title) {
+		font-size: var(--formline-site-h3, 1.25em);
 	}
 }

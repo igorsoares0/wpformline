@@ -61,6 +61,7 @@ final class Pro {
 			Integrations::class,
 			Payments::class,
 			Conversational::class,
+			Fonts::class,
 		);
 	}
 }

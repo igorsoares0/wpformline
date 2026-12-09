@@ -60,7 +60,8 @@ class Select extends AbstractChoiceField {
 		unset( $attrs['placeholder'] );
 		$selected = self::selected_values( $ctx );
 
-		$placeholder = ! empty( $field['placeholder'] ) ? $field['placeholder'] : __( 'Select…', 'formline' );
+		$placeholder = self::placeholder( $field, $ctx );
+		$placeholder = '' !== $placeholder ? $placeholder : __( 'Select…', 'formline' );
 		$html        = '<select' . self::attributes( $attrs ) . '>';
 		$html       .= sprintf( '<option value="">%s</option>', esc_html( $placeholder ) );
 		foreach ( $field['options'] as $option ) {

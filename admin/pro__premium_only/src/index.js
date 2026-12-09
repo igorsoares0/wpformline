@@ -16,10 +16,21 @@ import {
 	isConversational,
 } from './ConversationalUI';
 import StyleEditor from './StyleEditor';
+import { FONTS } from './fonts';
+import canvasLayout from './CanvasLayout';
 import { fieldControls, fieldPreview } from './fields';
 import './pro.scss';
 
 const NS = 'formline/pro';
+
+addFilter( 'formline.canvas.layout', NS, canvasLayout );
+
+// Serif fonts fall back to a serif while loading (mirrors Fonts::stack()).
+addFilter( 'formline.fontStack', NS, ( stack, family ) =>
+	FONTS.some( ( f ) => f.family === family && f.kind === 'Serif' )
+		? `"${ family }", Georgia, serif`
+		: stack
+);
 
 addFilter(
 	'formline.fieldPreview',

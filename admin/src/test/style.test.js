@@ -43,6 +43,41 @@ describe( 'resolveStyle', () => {
 		expect( styleClasses( s ) ).toContain( 'formline-container-card' );
 		expect( styleClasses( s ) ).toContain( 'formline-fields-filled' );
 	} );
+
+	it( 'mirrors the style pack variables and classes', () => {
+		const s = resolveStyle(
+			{
+				preset: 'soft-card',
+				colors: { background: '#000000', fieldText: '#111111' },
+				font: {
+					heading: 'Oswald',
+					headingSize: 'xl',
+					headingCase: 'upper',
+				},
+				labelPosition: 'hidden',
+				align: 'center',
+				button: { shape: 'pill', align: 'center' },
+			},
+			PRESETS
+		);
+		const vars = cssVars( s );
+		expect( vars[ '--formline-surface' ] ).toBe( '#000000' );
+		expect( vars[ '--formline-field-text' ] ).toBe( '#111111' );
+		expect( vars[ '--formline-heading-font' ] ).toBe(
+			'"Oswald", sans-serif'
+		);
+		expect( vars[ '--formline-heading-size' ] ).toBe( '3.25em' );
+		const classes = styleClasses( s ).split( ' ' );
+		[
+			'formline-has-surface',
+			'formline-labels-hidden',
+			'formline-text-center',
+			'formline-heading-upper',
+			'formline-button-pill',
+			'formline-button-align-center',
+		].forEach( ( c ) => expect( classes ).toContain( c ) );
+		expect( classes ).not.toContain( 'false' );
+	} );
 } );
 
 describe( 'helpers', () => {

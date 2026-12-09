@@ -43,6 +43,13 @@
 			border: 1px solid var(--formline-line-input);
 			border-radius: var(--formline-radius-sm);
 		}
+		&:has(.formline-color-input__clear) {
+			grid-template-columns: 40px 1fr auto;
+		}
+
+		.formline-color-input__clear {
+			height: 40px;
+		}
 	}
 
 	.formline-option-icons {
@@ -136,5 +143,20 @@
 
 	.formline-choice-cards--two {
 		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* Canvas device preview: phones stack the split like the site's media query does. */
+.formline-device-mobile {
+	.formline-split {
+		grid-template-columns: 1fr;
+	}
+
+	.formline-split--right .formline-split__media {
+		order: 0;
+	}
+
+	.formline-split__media {
+		min-height: 180px;
 	}
 }
