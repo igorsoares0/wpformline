@@ -57,7 +57,14 @@ class SettingsTest extends TestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$request = new WP_REST_Request( 'PUT', '/formline/v1/settings' );
 		$request->set_header( 'Content-Type', 'application/json' );
-		$request->set_body( wp_json_encode( array( 'rate_limit' => 9, 'recaptcha_secret' => 'abc' ) ) );
+		$request->set_body(
+			wp_json_encode(
+				array(
+					'rate_limit'       => 9,
+					'recaptcha_secret' => 'abc',
+				)
+			)
+		);
 		$data = rest_do_request( $request )->get_data();
 
 		$this->assertSame( 9, $data['rate_limit'] );

@@ -21,6 +21,7 @@ import { config } from '../config';
 import ErrorBox from '../components/ErrorBox';
 import PluginNav from '../components/PluginNav';
 import Toasts from '../components/Toasts';
+import { applyFilters } from '../extensions';
 
 let toastSeq = 0;
 
@@ -387,6 +388,14 @@ function Advanced( { values, set } ) {
 }
 
 export default function SettingsScreen() {
+	// Extensions add sections with their own saving (Pro: Integrations & payments).
+	const extra = applyFilters( 'formline.globalSettings.sections', [], {
+		notify: ( message ) =>
+			setToasts( ( list ) => [
+				...list.slice( -2 ),
+				{ id: ++toastSeq, message },
+			] ),
+	} );
 	const [ saved, setSaved ] = useState( null );
 	const [ draft, setDraft ] = useState( null );
 	const [ section, setSection ] = useState( 'spam' );
@@ -420,6 +429,7 @@ export default function SettingsScreen() {
 	}, [] );
 	useEffect( load, [ load ] );
 
+	const extraCurrent = extra.find( ( item ) => item.key === section );
 	const dirty =
 		saved && draft && JSON.stringify( saved ) !== JSON.stringify( draft );
 	const set = ( patch ) =>
@@ -471,7 +481,7 @@ export default function SettingsScreen() {
 						<h1 className="formline-display formline-settings__heading">
 							Settings
 						</h1>
-						{ SECTIONS.map( ( item ) => (
+						{ [ ...SECTIONS, ...extra ].map( ( item ) => (
 							<button
 								key={ item.key }
 								type="button"
@@ -517,6 +527,7 @@ export default function SettingsScreen() {
 						{ section === 'advanced' && (
 							<Advanced values={ draft } set={ set } />
 						) }
+						{ extraCurrent && extraCurrent.render() }
 					</div>
 				</div>
 			) }

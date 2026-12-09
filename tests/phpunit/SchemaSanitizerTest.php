@@ -38,9 +38,9 @@ class SchemaSanitizerTest extends TestCase {
 	}
 
 	public function test_duplicate_ids_and_names_are_rejected() {
-		$schema                       = $this->contact_schema();
-		$schema['fields'][1]['id']    = 'f_name';
-		$schema['fields'][3]['name']  = 'full_name';
+		$schema                      = $this->contact_schema();
+		$schema['fields'][1]['id']   = 'f_name';
+		$schema['fields'][3]['name'] = 'full_name';
 
 		$paths = $this->error_paths( ( new Sanitizer() )->sanitize( $schema ) );
 

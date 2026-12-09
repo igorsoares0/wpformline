@@ -614,10 +614,49 @@ export default function SettingsTab( {
 		goToFields();
 	};
 
+	// Extensions add sections (Pro: Integrations). The free plugin shows what Integrations would do.
+	const extra = applyFilters(
+		'formline.settings.sections',
+		config.isPro
+			? []
+			: [
+					{
+						key: 'conversational',
+						label: 'Conversational',
+						render: () => (
+							<>
+								<h2 className="formline-title">
+									Conversational
+								</h2>
+								<ProUpsell
+									feature="Conversational mode"
+									text="Show one question per screen, full screen, with a welcome screen, several endings, jump logic and an image or video per question."
+								/>
+							</>
+						),
+					},
+					{
+						key: 'integrations',
+						label: 'Integrations',
+						render: () => (
+							<>
+								<h2 className="formline-title">Integrations</h2>
+								<ProUpsell
+									feature="Integrations"
+									text="Send entries to Mailchimp, Google Sheets, Zapier, Make or any webhook, with retries and a delivery log."
+								/>
+							</>
+						),
+					},
+				],
+		{ form, meta, globals, dispatch, notify }
+	);
+	const current = extra.find( ( item ) => item.key === section );
+
 	return (
 		<div className="formline-settings">
 			<nav className="formline-settings__nav" aria-label="Form settings">
-				{ SECTIONS.map( ( item ) => (
+				{ [ ...SECTIONS, ...extra ].map( ( item ) => (
 					<button
 						key={ item.key }
 						type="button"
@@ -660,6 +699,7 @@ export default function SettingsTab( {
 						globals={ globals }
 					/>
 				) }
+				{ current && current.render() }
 				{ section === 'privacy' && (
 					<Privacy
 						form={ form }

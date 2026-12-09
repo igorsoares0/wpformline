@@ -84,8 +84,8 @@ final class FormRenderer {
 		);
 		$html .= sprintf(
 			'<div class="formline-notice%s" role="status" aria-live="polite" tabindex="-1">%s</div>',
-			'error' === $status ? ' formline-notice--error' : '',
-			'error' === $status ? esc_html__( 'There was a problem with your submission. Please check the fields and try again.', 'formline' ) : ''
+			'' !== $status && 'success' !== $status ? ' formline-notice--error' : '',
+			'' !== $status && 'success' !== $status ? esc_html( self::status_notices()[ $status ] ) : ''
 		);
 
 		$html .= '<div class="formline-fields">';
@@ -206,7 +206,24 @@ final class FormRenderer {
 		}
 		$status = sanitize_key( wp_unslash( $_GET['formline_status'] ) );
 		// phpcs:enable
-		return in_array( $status, array( 'success', 'error' ), true ) ? $status : '';
+		return 'success' === $status || array_key_exists( $status, self::status_notices() ) ? $status : '';
+	}
+
+	/**
+	 * Notices shown above the form for `?formline_status=<key>` (after a no-JS submit or a payment).
+	 *
+	 * @return array<string, string>
+	 */
+	private static function status_notices() {
+		/**
+		 * Filters the notices shown for return statuses, keyed by status.
+		 *
+		 * @param array<string, string> $notices Notices.
+		 */
+		return (array) apply_filters(
+			'formline_status_notices',
+			array( 'error' => __( 'There was a problem with your submission. Please check the fields and try again.', 'formline' ) )
+		);
 	}
 
 	/**

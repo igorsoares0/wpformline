@@ -7,6 +7,14 @@ import { addFilter } from '@wordpress/hooks';
 import Section from '../../src/components/Section';
 import ConditionsEditor, { ruleSources, summarize } from './ConditionsEditor';
 import NotificationsPro from './NotificationsPro';
+import IntegrationsSection from './IntegrationsSection';
+import ProSettingsSection from './ProSettingsSection';
+import Deliveries from './Deliveries';
+import {
+	ConversationalFieldSections,
+	ConversationalSettings,
+	isConversational,
+} from './ConversationalUI';
 import StyleEditor from './StyleEditor';
 import { fieldControls, fieldPreview } from './fields';
 import './pro.scss';
@@ -29,17 +37,29 @@ addFilter(
 	'formline.fieldPanel.conditions',
 	NS,
 	( element, field, { update, schema } ) => (
-		<Section
-			title="Conditional logic"
-			summary={ summarize( field.conditions ) }
-			initialOpen={ !! field.conditions }
-		>
-			<ConditionsEditor
-				value={ field.conditions }
-				sources={ ruleSources( schema ? schema.fields : [], field.id ) }
-				onChange={ ( conditions ) => update( { conditions } ) }
-			/>
-		</Section>
+		<>
+			<Section
+				title="Conditional logic"
+				summary={ summarize( field.conditions ) }
+				initialOpen={ !! field.conditions }
+			>
+				<ConditionsEditor
+					value={ field.conditions }
+					sources={ ruleSources(
+						schema ? schema.fields : [],
+						field.id
+					) }
+					onChange={ ( conditions ) => update( { conditions } ) }
+				/>
+			</Section>
+			{ isConversational( schema ) && (
+				<ConversationalFieldSections
+					field={ field }
+					schema={ schema }
+					update={ update }
+				/>
+			) }
+		</>
 	)
 );
 
@@ -49,7 +69,35 @@ addFilter( 'formline.style.sections', NS, ( element, props ) => (
 	<StyleEditor { ...props } />
 ) );
 
+const PAYMENT_LABELS = {
+	pending: 'Waiting for payment',
+	paid: 'Paid',
+	failed: 'Payment failed',
+	expired: 'Checkout expired',
+	error: 'Couldn’t start checkout',
+};
+
+const paymentTone = ( status ) => {
+	if ( status === 'paid' ) {
+		return 'sent';
+	}
+	return status === 'pending' ? 'skipped' : 'failed';
+};
+
 addFilter( 'formline.entries.answer', NS, ( element, field, value, entry ) => {
+	if ( ! element && field.type === 'payment' && entry.payment ) {
+		const p = entry.payment;
+		return (
+			<span>
+				{ p.currency } { Number( p.amount ).toFixed( 2 ) }{ ' ' }
+				<span
+					className={ `formline-delivery formline-delivery--${ paymentTone( p.status ) }` }
+				>
+					{ PAYMENT_LABELS[ p.status ] || p.status }
+				</span>
+			</span>
+		);
+	}
 	if (
 		element ||
 		field.type !== 'file' ||
@@ -80,3 +128,34 @@ addFilter( 'formline.entries.answer', NS, ( element, field, value, entry ) => {
 		</ul>
 	);
 } );
+
+addFilter( 'formline.settings.sections', NS, ( sections, props ) => [
+	...sections.filter(
+		( s ) => s.key !== 'integrations' && s.key !== 'conversational'
+	),
+	{
+		key: 'conversational',
+		label: 'Conversational',
+		render: () => <ConversationalSettings { ...props } />,
+	},
+	{
+		key: 'integrations',
+		label: 'Integrations',
+		render: () => <IntegrationsSection { ...props } />,
+	},
+] );
+
+addFilter( 'formline.globalSettings.sections', NS, ( sections, props ) => [
+	...sections,
+	{
+		key: 'integrations',
+		label: 'Integrations & payments',
+		render: () => <ProSettingsSection { ...props } />,
+	},
+] );
+
+addFilter(
+	'formline.entries.detail',
+	NS,
+	( element, entry ) => element || <Deliveries entry={ entry } />
+);

@@ -17,8 +17,8 @@ use Formline\Pro\Conditions;
 class ConditionsTest extends ProTestCase {
 
 	private function schema() {
-		$schema                          = $this->contact_schema();
-		$schema['fields'][3]['required'] = true; // f_msg
+		$schema                            = $this->contact_schema();
+		$schema['fields'][3]['required']   = true; // f_msg
 		$schema['fields'][3]['conditions'] = array(
 			'action' => 'show',
 			'match'  => 'all',
@@ -34,18 +34,74 @@ class ConditionsTest extends ProTestCase {
 	}
 
 	public function test_operators() {
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'is', 'value' => 'a' ), array( 'a', 'b' ) ) );
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'is_not', 'value' => 'c' ), 'a' ) );
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'contains', 'value' => 'ACME' ), 'acme inc' ) );
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'gt', 'value' => '10' ), '11' ) );
-		$this->assertFalse( Conditions::rule_matches( array( 'op' => 'lt', 'value' => '10' ), 'x' ) );
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'empty', 'value' => '' ), array() ) );
-		$this->assertTrue( Conditions::rule_matches( array( 'op' => 'not_empty', 'value' => '' ), '0' ) );
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'is',
+					'value' => 'a',
+				),
+				array( 'a', 'b' )
+			)
+		);
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'is_not',
+					'value' => 'c',
+				),
+				'a'
+			)
+		);
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'contains',
+					'value' => 'ACME',
+				),
+				'acme inc'
+			)
+		);
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'gt',
+					'value' => '10',
+				),
+				'11'
+			)
+		);
+		$this->assertFalse(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'lt',
+					'value' => '10',
+				),
+				'x'
+			)
+		);
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'empty',
+					'value' => '',
+				),
+				array()
+			)
+		);
+		$this->assertTrue(
+			Conditions::rule_matches(
+				array(
+					'op'    => 'not_empty',
+					'value' => '',
+				),
+				'0'
+			)
+		);
 	}
 
 	public function test_hidden_required_field_is_skipped_and_not_stored() {
-		$form_id = $this->create_form( $this->schema() );
-		$values  = array(
+		$form_id  = $this->create_form( $this->schema() );
+		$values   = array(
 			'f_name'  => 'Ana',
 			'f_email' => 'ana@example.com',
 			'f_topic' => 'sales',
@@ -60,8 +116,8 @@ class ConditionsTest extends ProTestCase {
 	}
 
 	public function test_visible_required_field_is_validated() {
-		$form_id = $this->create_form( $this->schema() );
-		$values  = array(
+		$form_id  = $this->create_form( $this->schema() );
+		$values   = array(
 			'f_name'  => 'Ana',
 			'f_email' => 'ana@example.com',
 			'f_topic' => 'support',
@@ -72,15 +128,23 @@ class ConditionsTest extends ProTestCase {
 	}
 
 	public function test_conditions_are_saved_pruned_and_rendered() {
-		$schema                             = $this->schema();
+		$schema                            = $this->schema();
 		$schema['fields'][2]['conditions'] = array(
 			'rules' => array(
-				array( 'field' => 'f_topic', 'op' => 'is', 'value' => 'x' ), // Self reference: dropped.
-				array( 'field' => 'f_ghost', 'op' => 'is', 'value' => 'x' ), // Missing field: dropped.
+				array(
+					'field' => 'f_topic',
+					'op'    => 'is',
+					'value' => 'x',
+				), // Self reference: dropped.
+				array(
+					'field' => 'f_ghost',
+					'op'    => 'is',
+					'value' => 'x',
+				), // Missing field: dropped.
 			),
 		);
-		$form_id = $this->create_form( $schema );
-		$saved   = ( new FormRepository() )->get( $form_id )['schema']['fields'];
+		$form_id                           = $this->create_form( $schema );
+		$saved                             = ( new FormRepository() )->get( $form_id )['schema']['fields'];
 
 		$this->assertArrayNotHasKey( 'conditions', $saved[2] );
 		$this->assertSame( 'f_topic', $saved[3]['conditions']['rules'][0]['field'] );

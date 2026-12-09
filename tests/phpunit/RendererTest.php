@@ -59,18 +59,18 @@ class RendererTest extends TestCase {
 	}
 
 	public function test_output_is_escaped() {
-		$schema                         = $this->contact_schema();
-		$schema['fields'][0]['label']   = 'Name "><script>x</script>';
-		$schema['settings']             = array( 'submitLabel' => '<b>Go</b>' );
-		$form_id                        = $this->create_form( $schema );
-		$html                           = do_shortcode( '[formline id="' . $form_id . '"]' );
+		$schema                       = $this->contact_schema();
+		$schema['fields'][0]['label'] = 'Name "><script>x</script>';
+		$schema['settings']           = array( 'submitLabel' => '<b>Go</b>' );
+		$form_id                      = $this->create_form( $schema );
+		$html                         = do_shortcode( '[formline id="' . $form_id . '"]' );
 
 		$this->assertStringNotContainsString( '<script>x', $html );
 		$this->assertStringNotContainsString( '<b>Go', $html );
 	}
 
 	public function test_nojs_success_shows_confirmation() {
-		$form_id           = $this->create_form();
+		$form_id                 = $this->create_form();
 		$_GET['formline_status'] = 'success';
 		$_GET['formline_form']   = (string) $form_id;
 

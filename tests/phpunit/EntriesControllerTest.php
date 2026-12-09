@@ -40,8 +40,22 @@ class EntriesControllerTest extends TestCase {
 		$this->form_id = $this->create_form();
 		$repo          = new Repository();
 		$this->ids     = array(
-			$repo->create( $this->form_id, array( 'f_name' => 'Ana', 'f_email' => 'ana@example.com', 'f_topic' => 'sales' ) ),
-			$repo->create( $this->form_id, array( 'f_name' => 'Bruno', 'f_email' => 'bruno@example.com', 'f_msg' => '=HYPERLINK("http://x")' ) ),
+			$repo->create(
+				$this->form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_topic' => 'sales',
+				)
+			),
+			$repo->create(
+				$this->form_id,
+				array(
+					'f_name'  => 'Bruno',
+					'f_email' => 'bruno@example.com',
+					'f_msg'   => '=HYPERLINK("http://x")',
+				)
+			),
 			$repo->create( $this->form_id, array( 'f_name' => 'Spammy' ), array( 'status' => 'spam' ) ),
 		);
 	}
@@ -67,18 +81,39 @@ class EntriesControllerTest extends TestCase {
 		$this->assertSame( 1, $data['counts']['spam'] );
 		$this->assertArrayNotHasKey( 'ip_hash', $data['items'][0] );
 
-		$spam = $this->request( 'GET', '/formline/v1/entries', array( 'form_id' => $this->form_id, 'view' => 'spam' ) )->get_data();
+		$spam = $this->request(
+			'GET',
+			'/formline/v1/entries',
+			array(
+				'form_id' => $this->form_id,
+				'view'    => 'spam',
+			)
+		)->get_data();
 		$this->assertSame( 'Spammy', $spam['items'][0]['values']->f_name );
 	}
 
 	public function test_search_in_any_answer() {
-		$data = $this->request( 'GET', '/formline/v1/entries', array( 'form_id' => $this->form_id, 'search' => 'ana@' ) )->get_data();
+		$data = $this->request(
+			'GET',
+			'/formline/v1/entries',
+			array(
+				'form_id' => $this->form_id,
+				'search'  => 'ana@',
+			)
+		)->get_data();
 		$this->assertSame( 1, $data['total'] );
 		$this->assertSame( $this->ids[0], $data['items'][0]['id'] );
 	}
 
 	public function test_patch_status_and_star() {
-		$data = $this->request( 'PATCH', '/formline/v1/entries/' . $this->ids[0], array( 'status' => 'read', 'starred' => true ) )->get_data();
+		$data = $this->request(
+			'PATCH',
+			'/formline/v1/entries/' . $this->ids[0],
+			array(
+				'status'  => 'read',
+				'starred' => true,
+			)
+		)->get_data();
 		$this->assertSame( 'read', $data['status'] );
 		$this->assertTrue( $data['starred'] );
 
@@ -88,12 +123,26 @@ class EntriesControllerTest extends TestCase {
 	}
 
 	public function test_bulk_actions_and_delete() {
-		$this->request( 'POST', '/formline/v1/entries/bulk', array( 'ids' => array( $this->ids[0], $this->ids[1] ), 'action' => 'trash' ) );
+		$this->request(
+			'POST',
+			'/formline/v1/entries/bulk',
+			array(
+				'ids'    => array( $this->ids[0], $this->ids[1] ),
+				'action' => 'trash',
+			)
+		);
 		$counts = ( new Repository() )->counts( $this->form_id );
 		$this->assertSame( 0, $counts['all'] );
 		$this->assertSame( 2, $counts['trash'] );
 
-		$this->request( 'POST', '/formline/v1/entries/bulk', array( 'ids' => array( $this->ids[0] ), 'action' => 'restore' ) );
+		$this->request(
+			'POST',
+			'/formline/v1/entries/bulk',
+			array(
+				'ids'    => array( $this->ids[0] ),
+				'action' => 'restore',
+			)
+		);
 		$this->assertSame( 1, ( new Repository() )->counts( $this->form_id )['all'] );
 
 		$this->assertSame( 200, $this->request( 'DELETE', '/formline/v1/entries/' . $this->ids[1] )->get_status() );

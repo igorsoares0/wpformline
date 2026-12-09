@@ -18,8 +18,21 @@ class PrivacyTest extends TestCase {
 	public function test_export_and_erase_by_email() {
 		$form_id = $this->create_form();
 		$repo    = new Repository();
-		$mine    = $repo->create( $form_id, array( 'f_name' => 'Ana', 'f_email' => 'ana@example.com', 'f_topic' => 'support' ) );
-		$other   = $repo->create( $form_id, array( 'f_name' => 'Bob', 'f_email' => 'bob@example.com' ) );
+		$mine    = $repo->create(
+			$form_id,
+			array(
+				'f_name'  => 'Ana',
+				'f_email' => 'ana@example.com',
+				'f_topic' => 'support',
+			)
+		);
+		$other   = $repo->create(
+			$form_id,
+			array(
+				'f_name'  => 'Bob',
+				'f_email' => 'bob@example.com',
+			)
+		);
 
 		$export = Privacy::export( 'ana@example.com' );
 		$this->assertTrue( $export['done'] );

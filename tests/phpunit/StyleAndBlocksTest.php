@@ -40,7 +40,12 @@ class StyleAndBlocksTest extends TestCase {
 	}
 
 	public function test_resolve_merges_preset_and_overrides() {
-		$resolved = Style::resolve( array( 'preset' => 'minimal', 'radius' => 12 ) );
+		$resolved = Style::resolve(
+			array(
+				'preset' => 'minimal',
+				'radius' => 12,
+			)
+		);
 
 		$this->assertSame( 'outline', $resolved['fieldStyle'], 'From the preset' );
 		$this->assertSame( 12, $resolved['radius'], 'User override wins' );
@@ -81,7 +86,10 @@ class StyleAndBlocksTest extends TestCase {
 			array(
 				'id'      => 'f_img',
 				'type'    => 'image',
-				'image'   => array( 'attachmentId' => $attachment, 'alt' => 'Canola field' ),
+				'image'   => array(
+					'attachmentId' => $attachment,
+					'alt'          => 'Canola field',
+				),
 				'caption' => 'Our office',
 				'align'   => 'right',
 			)

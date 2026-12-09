@@ -29,7 +29,11 @@ which the Freemius deployment strips from the wordpress.org build:
 - `includes/Pro__premium_only/` — PHP modules (namespace `Formline\Pro\`): conditional logic,
   multiple/conditional notifications, multi-step (`page_break`), file uploads (protected folder +
   authenticated download), visual fields (option cards, toggle, `rating`, `nps`, input icons) and the
-  full style editor (Pro presets, split and background layouts).
+  full style editor (Pro presets, split and background layouts). Second wave: calculated fields
+  (`calculation`, safe formula parser shared by PHP and JS), Stripe payments (`payment`), webhooks,
+  Mailchimp and Google Sheets integrations with retries, and conversational mode.
+- `assets/js/conversational__premium_only.js` + `.css` — conversational mode, loaded only for forms in
+  that mode. The classic form stays underneath for visitors without JavaScript.
 - `assets/js/form-pro__premium_only.js`, `assets/css/form-pro__premium_only.css` — front end, loaded
   only on pages whose forms use a Pro feature.
 - `admin/pro__premium_only/src/` → `build/pro__premium_only/` — builder UI, plugged into the admin
@@ -47,6 +51,31 @@ switch it off to see the free experience:
 npm run cli -- wp config set FORMLINE_DEV_PRO false --raw   # free
 npm run cli -- wp config set FORMLINE_DEV_PRO true --raw    # Pro
 ```
+
+### Conversational mode
+
+Settings › Conversational switches a form to one question per screen, with an optional welcome
+screen and one or more endings (title, text, optional redirect; `{field:name}` works). Each question
+can have media (image or YouTube/Vimeo; layouts above, left, right, behind; splits stack on phones)
+and jump rules (“if … go to” a later question or an ending, checked top to bottom, forward only).
+Keyboard: Enter continues, Shift+Enter makes a new line in long text, A–Z picks options, digits pick
+ratings/NPS, ↑/↓ move between questions. The server replays the jumps with the answers it gets, so
+questions off the visitor's path are neither validated nor stored, and the ending is chosen there.
+
+### Integrations and payments
+
+Global keys live in Formline › Settings › Integrations & payments (stored server-side, never sent
+back to the browser). Each form adds its own integrations in Settings › Integrations: webhook
+(JSON, optional `X-Formline-Signature: sha256=<hmac>`), Mailchimp (audience + tags) and Google Sheets
+(service account JSON; share the sheet with the account's email). Deliveries run after the response,
+retry on 429/5xx/network errors (1 min, 10 min, 1 h) and show up on each entry.
+
+Stripe (Checkout): use **test keys** (`pk_test_…`/`sk_test_…`) while developing, never live keys.
+Add a webhook endpoint in the Stripe dashboard pointing to the URL shown in the settings
+(`/wp-json/formline/v1/stripe/webhook`), with the events `checkout.session.completed`,
+`checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and
+`checkout.session.expired`, and paste its signing secret (`whsec_…`). The amount is always computed
+on the server; notifications and integrations wait until the payment is confirmed.
 
 ## Requirements
 
@@ -77,6 +106,7 @@ npm run test:php     # PHPUnit integration tests inside wp-env
 npm run test:js      # Vitest: schema helpers and builder reducer
 npm run test:e2e     # Playwright smoke test against the dev site (needs env:start + build)
 npm run test:e2e:pro # Pro smoke test (conditions, steps, rating, uploads, notifications, style)
+npm run test:e2e:conversational # conversational mode: keyboard, recall, jumps, endings, builder
 composer lint        # PHPCS: WordPress-Extra + PHP 7.4 compatibility
 npm run lint:js      # ESLint (WordPress config)
 
@@ -109,6 +139,10 @@ npm run build && npx wp-scripts plugin-zip
 | GET | `/templates`, `/presets` | `formline_manage_forms` |
 | GET, PUT, DELETE | `/forms/{id}` | `formline_manage_forms` |
 | POST | `/forms/{id}/duplicate` | `formline_manage_forms` |
+| GET, PUT | `/pro-settings` (Pro) | `formline_manage_forms` |
+| GET | `/entries/{id}/deliveries`, POST `/entries/{id}/deliveries/{integration}/retry` (Pro) | `formline_manage_forms` |
+| POST | `/integrations/test`, GET `/integrations/mailchimp/lists` (Pro) | `formline_manage_forms` |
+| POST | `/stripe/webhook` (Pro) | public, Stripe signature verified |
 
 Submit responses: `200 {type: "message", html}` or `{type: "redirect", url}`, `422 {errors: {field_id: message}}`,
 `404` for missing/inactive forms. Spam gets the same `200` as a real submission.
@@ -120,5 +154,6 @@ Submit responses: `200 {type: "message", html}` or `{type: "redirect", url}`, `4
 `formline_sanitize_schema`, `formline_submission_fields`, `formline_client_ip`, `formline_use_db_transactions`,
 `formline_notification_args`, `formline_send_notifications_async`, `formline_max_notifications`, `formline_export_row`,
 `formline_export_exit`, `formline_style_presets`, `formline_form_templates`, `formline_before_delete_entries` and
-`formline_form_page_base_changed`.
+`formline_form_page_base_changed`; since the second Pro wave also `formline_status_notices`,
+`formline_entry_response` and, from Pro, `formline_pro_deliver_now`, `formline_payment_completed`.
 Front-end DOM events on the `<form>`: `formline:submit` (cancelable), `formline:success`, `formline:error`.

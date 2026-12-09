@@ -106,11 +106,11 @@ abstract class TestCase extends \WP_UnitTestCase {
 	 */
 	protected function valid_params( $form_id, array $values ) {
 		return array(
-			'formline'                              => $values,
-			Antispam::TIME_KEY                => Antispam::time_token( $form_id, time() - 10 ),
+			'formline'                          => $values,
+			Antispam::TIME_KEY                  => Antispam::time_token( $form_id, time() - 10 ),
 			Antispam::honeypot_name( $form_id ) => '',
-			'_formline_source'                      => home_url( '/contact/' ),
-			'_formline_nojs'                        => '0',
+			'_formline_source'                  => home_url( '/contact/' ),
+			'_formline_nojs'                    => '0',
 		);
 	}
 

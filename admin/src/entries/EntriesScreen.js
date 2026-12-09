@@ -260,6 +260,8 @@ function EntryDetail( { entry, fields, onStar, onStatus, onDelete } ) {
 				) }
 			</div>
 
+			{ applyFilters( 'formline.entries.detail', null, entry, fields ) }
+
 			<div className="formline-entry-detail__notes">
 				<span>Private notes for your team</span>
 				<span className="formline-pro">Pro</span>

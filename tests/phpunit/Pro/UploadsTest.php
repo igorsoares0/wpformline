@@ -53,7 +53,15 @@ class UploadsTest extends ProTestCase {
 
 	private function submit_with( $form_id, array $files ) {
 		$request = new WP_REST_Request( 'POST', '/formline/v1/submit/' . $form_id );
-		$request->set_body_params( $this->valid_params( $form_id, array( 'f_name' => 'Ana', 'f_email' => 'ana@example.com' ) ) );
+		$request->set_body_params(
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+				)
+			)
+		);
 		$request->set_file_params( $files );
 		return rest_do_request( $request );
 	}
@@ -108,7 +116,11 @@ class UploadsTest extends ProTestCase {
 		$this->assertSame( array( 'pdf', 'jpg' ), $form['schema']['fields'][4]['allowedTypes'] );
 
 		$schema             = $this->contact_schema();
-		$schema['fields'][] = array( 'id' => 'f_x', 'type' => 'file', 'allowedTypes' => array( 'php', 'svg', 'exe' ) );
+		$schema['fields'][] = array(
+			'id'           => 'f_x',
+			'type'         => 'file',
+			'allowedTypes' => array( 'php', 'svg', 'exe' ),
+		);
 		$this->assertWPError( ( new \Formline\Schema\Sanitizer() )->sanitize( $schema ), 'Only blocked types: nothing left to allow' );
 	}
 }

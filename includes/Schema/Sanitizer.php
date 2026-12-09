@@ -451,7 +451,7 @@ final class Sanitizer {
 	 * @param string $url URL.
 	 * @return string
 	 */
-	private static function sanitize_url_with_tags( $url ) {
+	public static function sanitize_url_with_tags( $url ) {
 		$tags = array();
 		$url  = (string) preg_replace_callback(
 			'/\{[a-z_]+(?::[a-z0-9_]+)?\}/',

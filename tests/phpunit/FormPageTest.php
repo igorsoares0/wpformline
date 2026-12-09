@@ -24,8 +24,8 @@ class FormPageTest extends TestCase {
 
 		$this->assertNull( FormPage::url( get_post( $this->create_form( null, 'draft' ) ) ) );
 
-		$schema                             = $this->contact_schema();
-		$schema['settings']['formPage']     = array( 'enabled' => false );
+		$schema                         = $this->contact_schema();
+		$schema['settings']['formPage'] = array( 'enabled' => false );
 		$this->assertNull( FormPage::url( get_post( $this->create_form( $schema ) ) ) );
 	}
 

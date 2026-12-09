@@ -40,11 +40,22 @@ class NotificationsAndStepsTest extends ProTestCase {
 	public function test_conditional_notifications() {
 		$schema                  = $this->contact_schema();
 		$schema['notifications'] = array(
-			array( 'name' => 'Everyone', 'to' => 'all@example.com' ),
+			array(
+				'name' => 'Everyone',
+				'to'   => 'all@example.com',
+			),
 			array(
 				'name'       => 'Sales',
 				'to'         => 'sales@example.com',
-				'conditions' => array( 'rules' => array( array( 'field' => 'f_topic', 'op' => 'is', 'value' => 'sales' ) ) ),
+				'conditions' => array(
+					'rules' => array(
+						array(
+							'field' => 'f_topic',
+							'op'    => 'is',
+							'value' => 'sales',
+						),
+					),
+				),
 			),
 		);
 		$form_id                 = $this->create_form( $schema );
@@ -52,7 +63,11 @@ class NotificationsAndStepsTest extends ProTestCase {
 		$this->assertCount( 2, $saved );
 		$this->assertSame( 'Sales', $saved[1]['name'] );
 
-		$values = array( 'f_name' => 'Ana', 'f_email' => 'ana@example.com', 'f_topic' => 'support' );
+		$values = array(
+			'f_name'  => 'Ana',
+			'f_email' => 'ana@example.com',
+			'f_topic' => 'support',
+		);
 		$this->submit( $form_id, $this->valid_params( $form_id, $values ) );
 		$this->assertSame( array( array( 'all@example.com' ) ), wp_list_pluck( $this->mails, 'to' ) );
 
@@ -85,7 +100,16 @@ class NotificationsAndStepsTest extends ProTestCase {
 		$this->assertStringContainsString( 'data-formline-progress="steps"', $html );
 
 		// The server validates every step at once.
-		$response = $this->submit( $form_id, $this->valid_params( $form_id, array( 'f_name' => 'Ana', 'f_email' => 'ana@example.com' ) ) );
+		$response = $this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+				)
+			)
+		);
 		$this->assertSame( 200, $response->get_status() );
 	}
 }

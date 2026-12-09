@@ -54,13 +54,23 @@ class CaptchaAndBlocklistTest extends TestCase {
 
 	public function test_provider_is_inactive_without_keys() {
 		$this->assertSame( 'none', Captcha::active_provider( 'turnstile' ) );
-		Settings::update( array( 'turnstile_site_key' => 'site', 'turnstile_secret' => 'secret' ) );
+		Settings::update(
+			array(
+				'turnstile_site_key' => 'site',
+				'turnstile_secret'   => 'secret',
+			)
+		);
 		$this->assertSame( 'turnstile', Captcha::active_provider( 'turnstile' ) );
 		$this->assertSame( 'none', Captcha::active_provider( 'recaptcha' ) );
 	}
 
 	public function test_failed_turnstile_returns_form_error() {
-		Settings::update( array( 'turnstile_site_key' => 'site', 'turnstile_secret' => 'secret' ) );
+		Settings::update(
+			array(
+				'turnstile_site_key' => 'site',
+				'turnstile_secret'   => 'secret',
+			)
+		);
 		$form_id = $this->form_with_challenge( 'turnstile' );
 		$this->fake_provider( false );
 
@@ -74,7 +84,12 @@ class CaptchaAndBlocklistTest extends TestCase {
 	}
 
 	public function test_passed_turnstile_saves_and_widget_renders() {
-		Settings::update( array( 'turnstile_site_key' => 'site-key', 'turnstile_secret' => 'secret' ) );
+		Settings::update(
+			array(
+				'turnstile_site_key' => 'site-key',
+				'turnstile_secret'   => 'secret',
+			)
+		);
 		$form_id = $this->form_with_challenge( 'turnstile' );
 		$this->fake_provider( true );
 
@@ -87,7 +102,13 @@ class CaptchaAndBlocklistTest extends TestCase {
 	}
 
 	public function test_recaptcha_score_threshold() {
-		Settings::update( array( 'recaptcha_site_key' => 'k', 'recaptcha_secret' => 's', 'recaptcha_threshold' => 0.5 ) );
+		Settings::update(
+			array(
+				'recaptcha_site_key'  => 'k',
+				'recaptcha_secret'    => 's',
+				'recaptcha_threshold' => 0.5,
+			)
+		);
 		$form_id = $this->form_with_challenge( 'recaptcha' );
 		$this->fake_provider( true, 0.2 );
 

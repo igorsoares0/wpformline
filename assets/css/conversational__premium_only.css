@@ -1,0 +1,290 @@
+/* Formline Pro, conversational mode. Applied only once the script has taken over (.formline-conv). */
+
+:where(.formline-conv) {
+	--formline-conv-height: min(640px, 82vh);
+	position: relative;
+	overflow: hidden;
+}
+
+/* The form page goes edge to edge. */
+.formline-form-page :where(.formline-conv) { --formline-conv-height: 100vh; }
+
+.formline-form-page:has(.formline-conv) .formline-form-page__main { max-width: none; margin: 0; padding: 0; }
+
+.formline-form-page .formline-form-wrap.formline-conv {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+:where(.formline-conv) :where(.formline-form) {
+	position: relative;
+	min-height: var(--formline-conv-height);
+}
+
+:where(.formline-conv) :where(.formline-fields) { display: contents; }
+
+:where(.formline-conv) :where(.formline-conv__core-actions),
+:where(.formline-conv) :where(.formline-notice:empty) { display: none; }
+
+:where(.formline-conv) :where(.formline-notice) {
+	position: absolute;
+	z-index: 3;
+	top: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* Progress bar ------------------------------------------------------------------------------ */
+:where(.formline-conv__bar) {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 4px;
+	background: color-mix(in srgb, var(--formline-primary) 15%, transparent);
+}
+
+:where(.formline-conv__bar > span) {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: var(--formline-primary);
+	transition: width 0.3s ease;
+}
+
+/* Screens ------------------------------------------------------------------------------------- */
+:where(.formline-conv__stage) {
+	position: relative;
+	min-height: var(--formline-conv-height);
+}
+
+:where(.formline-conv__screen) {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	align-items: center;
+	padding: clamp(32px, 6vw, 72px) clamp(20px, 6vw, 96px);
+	overflow-y: auto;
+	opacity: 0;
+	transform: translateY(32px);
+	transition: opacity 0.35s ease, transform 0.35s ease;
+	pointer-events: none;
+}
+
+:where(.formline-conv__screen.is-before) { transform: translateY(-32px); }
+
+:where(.formline-conv__screen.is-active) {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:where(.formline-conv__screen) { transition: none; transform: none; }
+}
+
+:where(.formline-conv__body) {
+	display: grid;
+	gap: 1.25em;
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+}
+
+/* Question title: the field's label/legend, big. */
+:where(.formline-conv) :where(.formline-conv__body .formline-field) { gap: 0.75em; }
+
+:where(.formline-conv) :where(.formline-conv__body .formline-label),
+:where(.formline-conv__title) {
+	margin: 0;
+	font-size: clamp(1.4em, 3vw, 2em);
+	font-weight: 600;
+	line-height: 1.2;
+	outline: none;
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-description),
+:where(.formline-conv__text) {
+	margin: 0;
+	font-size: 1.15em;
+	color: var(--formline-muted);
+}
+
+:where(.formline-conv__number) {
+	margin-right: 0.5em;
+	font-size: 0.6em;
+	font-weight: 500;
+	color: var(--formline-primary);
+	vertical-align: middle;
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-input) {
+	font-size: 1.25em;
+	padding-inline: 0;
+	background: transparent;
+	border-width: 0 0 2px;
+	border-color: color-mix(in srgb, currentColor 30%, transparent);
+	border-radius: 0;
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-input:focus) { border-color: var(--formline-primary); }
+
+/* Lettered choices. */
+:where(.formline-conv) :where(.formline-conv__body .formline-choices:not(.formline-choices--cards)) {
+	display: grid;
+	gap: 0.5em;
+	max-width: 420px;
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-choices:not(.formline-choices--cards) .formline-choice) {
+	gap: 0.75em;
+	padding: 0.6em 0.8em;
+	border: 1.5px solid var(--formline-border);
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-choice:has(input:checked)) {
+	border-color: var(--formline-primary);
+	background: color-mix(in srgb, var(--formline-primary) 10%, transparent);
+}
+
+:where(.formline-conv) :where(.formline-conv__body .formline-choices:not(.formline-choices--cards) .formline-choice-input) {
+	position: absolute;
+	opacity: 0;
+}
+
+:where(.formline-conv__key) {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 1.6em;
+	height: 1.6em;
+	font-size: 0.8em;
+	font-weight: 600;
+	border: 1.5px solid currentColor;
+	border-radius: 4px;
+}
+
+:where(.formline-conv) :where(.formline-choice:has(input:focus-visible)) {
+	outline: 2px solid var(--formline-primary);
+	outline-offset: 2px;
+}
+
+/* OK row. */
+:where(.formline-conv__actions) {
+	display: flex;
+	gap: 1em;
+	align-items: center;
+}
+
+:where(.formline-conv__ok) { padding: 0.7em 1.4em; white-space: nowrap; }
+
+/* Titles take focus only so screen readers start there; they are not controls. */
+.formline-conv .formline-conv__screen [tabindex="-1"]:focus { outline: none; }
+
+:where(.formline-conv__hint) { font-size: 0.9em; color: var(--formline-muted); white-space: nowrap; }
+
+/* Up/down -------------------------------------------------------------------------------------- */
+:where(.formline-conv__nav) {
+	position: absolute;
+	z-index: 2;
+	right: 20px;
+	bottom: 20px;
+	display: flex;
+	gap: 2px;
+}
+
+:where(.formline-conv__nav-btn) {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 36px;
+	color: var(--formline-primary-contrast);
+	background: var(--formline-primary);
+	border: 0;
+	cursor: pointer;
+}
+
+:where(.formline-conv__nav-btn--up) { border-radius: var(--formline-radius) 0 0 var(--formline-radius); }
+
+:where(.formline-conv__nav-btn--down) { border-radius: 0 var(--formline-radius) var(--formline-radius) 0; }
+
+:where(.formline-conv__nav-btn:disabled) { opacity: 0.4; cursor: default; }
+
+/* Media layouts --------------------------------------------------------------------------------- */
+:where(.formline-conv__media) img,
+:where(.formline-conv__media) iframe {
+	display: block;
+	width: 100%;
+	max-height: 40vh;
+	object-fit: cover;
+	border: 0;
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-conv__media) iframe { aspect-ratio: 16 / 9; height: auto; }
+
+:where(.formline-conv__screen--above) { align-content: center; gap: 1.5em; }
+
+:where(.formline-conv__screen--above) :where(.formline-conv__media) { width: 100%; max-width: 640px; margin: 0 auto; }
+
+:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) {
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(24px, 4vw, 64px);
+	padding-left: 0;
+	padding-right: 0;
+}
+
+:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media) { align-self: stretch; }
+
+:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media img) {
+	height: 100%;
+	max-height: none;
+	border-radius: 0;
+}
+
+:where(.formline-conv__screen--split-right) :where(.formline-conv__media) { order: 2; }
+
+:where(.formline-conv__screen--background) :where(.formline-conv__media) { position: absolute; inset: 0; }
+
+:where(.formline-conv__screen--background) :where(.formline-conv__media img) {
+	height: 100%;
+	max-height: none;
+	border-radius: 0;
+	filter: brightness(0.45);
+}
+
+:where(.formline-conv__screen--background) :where(.formline-conv__body) { position: relative; color: #fff; }
+
+@media (max-width: 760px) {
+	:where(.formline-conv__screen) { padding: 40px 4px 72px; }
+
+	:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) {
+		grid-template-columns: 1fr;
+		padding: 24px 20px;
+	}
+
+	:where(.formline-conv__screen--split-right) :where(.formline-conv__media) { order: 0; }
+
+	:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media img) { max-height: 30vh; border-radius: var(--formline-radius); }
+}
+
+/* Ending ----------------------------------------------------------------------------------------- */
+:where(.formline-conv) :where(.formline-confirmation) {
+	display: grid;
+	place-items: center;
+	min-height: var(--formline-conv-height);
+	padding: 48px 24px;
+	text-align: center;
+	background: none;
+	border: 0;
+}
+
+:where(.formline-ending__title) { margin: 0 0 0.4em; font-size: clamp(1.6em, 4vw, 2.4em); }
+
+:where(.formline-ending__text) { margin: 0; font-size: 1.15em; color: var(--formline-muted); }

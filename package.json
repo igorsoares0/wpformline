@@ -17,7 +17,8 @@
 		"build:block": "wp-scripts build --webpack-src-dir=blocks/form/src --output-path=build/block",
 		"test:e2e": "node tests/e2e/smoke.mjs",
 		"build:pro": "node -e \"process.exit(require('fs').existsSync('admin/pro__premium_only/src/index.js')?0:1)\" && wp-scripts build admin/pro__premium_only/src/index.js --output-path=build/pro__premium_only || true",
-		"test:e2e:pro": "node tests/e2e/pro.mjs"
+		"test:e2e:pro": "node tests/e2e/pro.mjs",
+		"test:e2e:conversational": "node tests/e2e/conversational.mjs"
 	},
 	"devDependencies": {
 		"@dnd-kit/core": "^6.3.1",

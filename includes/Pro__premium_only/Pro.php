@@ -55,6 +55,12 @@ final class Pro {
 			Uploads::class,
 			VisualFields::class,
 			Styling::class,
+			Calculations::class,
+			ProSettings::class,
+			EntryMeta::class,
+			Integrations::class,
+			Payments::class,
+			Conversational::class,
 		);
 	}
 }

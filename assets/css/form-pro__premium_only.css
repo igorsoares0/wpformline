@@ -283,3 +283,25 @@
 	:where(.formline-split__media) { min-height: 180px; }
 	:where(.formline-form-wrap) :where(.formline-nps__options) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* Calculations ----------------------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-calc) {
+	display: block;
+	font-size: 1.5em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Payment ---------------------------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-payment) {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+	padding: 1em;
+	background: color-mix(in srgb, var(--formline-primary) 6%, transparent);
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-form-wrap) :where(.formline-payment__amount) { font-size: 1.5em; font-weight: 700; }
+
+:where(.formline-form-wrap) :where(.formline-payment__note) { font-size: 0.85em; color: var(--formline-muted); }

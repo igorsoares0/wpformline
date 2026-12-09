@@ -81,7 +81,14 @@ class NotificationTest extends TestCase {
 	}
 
 	public function test_subject_cannot_inject_headers() {
-		$form_id = $this->create_form( $this->schema_with( array( 'to' => 'a@example.com', 'subject' => '{field:full_name}' ) ) );
+		$form_id = $this->create_form(
+			$this->schema_with(
+				array(
+					'to'      => 'a@example.com',
+					'subject' => '{field:full_name}',
+				)
+			)
+		);
 		$values  = $this->values();
 
 		$values['f_name'] = "Eve\r\nBcc: victim@example.com";
@@ -91,7 +98,14 @@ class NotificationTest extends TestCase {
 	}
 
 	public function test_disabled_and_invalid_recipients() {
-		$disabled = $this->create_form( $this->schema_with( array( 'enabled' => false, 'to' => 'a@example.com' ) ) );
+		$disabled = $this->create_form(
+			$this->schema_with(
+				array(
+					'enabled' => false,
+					'to'      => 'a@example.com',
+				)
+			)
+		);
 		$this->submit( $disabled, $this->valid_params( $disabled, $this->values() ) );
 		$this->assertCount( 0, $this->mails );
 
@@ -119,7 +133,7 @@ class NotificationTest extends TestCase {
 			array( 'to' => 'a@example.com' ),
 			array( 'to' => 'b@example.com' ),
 		);
-		$form = ( new \Formline\Forms\FormRepository() )->get( $this->create_form( $schema ) );
+		$form                    = ( new \Formline\Forms\FormRepository() )->get( $this->create_form( $schema ) );
 
 		$this->assertCount( 1, $form['schema']['notifications'] );
 	}

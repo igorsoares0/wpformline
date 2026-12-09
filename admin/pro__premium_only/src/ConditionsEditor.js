@@ -50,12 +50,14 @@ export function ruleSources( fields, beforeId = null ) {
  * @param {Array}    props.sources  Fields rules can use.
  * @param {Function} props.onChange ( conditions|undefined ) => void.
  * @param {string}   props.subject  "this field" / "this notification" (for the action wording).
+ * @param {boolean}  props.noAction Hide the show/hide choice (jump rules only need "when").
  */
 export default function ConditionsEditor( {
 	value,
 	sources,
 	onChange,
 	subject = 'this field',
+	noAction = false,
 } ) {
 	const conditions = value && value.rules ? value : null;
 
@@ -96,18 +98,25 @@ export default function ConditionsEditor( {
 
 	return (
 		<div className="formline-conditions">
-			<div className="formline-conditions__head">
-				<SelectControl
-					{ ...control }
-					label="Action"
-					hideLabelFromVision
-					value={ conditions.action }
-					options={ [
-						{ label: `Show ${ subject } when`, value: 'show' },
-						{ label: `Hide ${ subject } when`, value: 'hide' },
-					] }
-					onChange={ ( action ) => set( { action } ) }
-				/>
+			<div
+				className={
+					'formline-conditions__head' +
+					( noAction ? ' is-single' : '' )
+				}
+			>
+				{ ! noAction && (
+					<SelectControl
+						{ ...control }
+						label="Action"
+						hideLabelFromVision
+						value={ conditions.action }
+						options={ [
+							{ label: `Show ${ subject } when`, value: 'show' },
+							{ label: `Hide ${ subject } when`, value: 'hide' },
+						] }
+						onChange={ ( action ) => set( { action } ) }
+					/>
+				) }
 				<SelectControl
 					{ ...control }
 					label="Match"

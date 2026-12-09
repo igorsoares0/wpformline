@@ -1,0 +1,24 @@
+{
+	"version": 1,
+	"settings": { "mode": "conversational", "submitLabel": "Finish" },
+	"welcome": { "enabled": true, "title": "Let’s get your project started", "text": "Six quick questions.", "button": "Start" },
+	"endings": [
+		{ "id": "ending_default", "title": "Thanks, {field:full_name}!", "text": "We’ll be in touch." },
+		{ "id": "ending_founders", "title": "Our founders will call you", "text": "" }
+	],
+	"fields": [
+		{ "id": "f_name", "type": "text", "name": "full_name", "label": "What’s your name?", "required": true },
+		{ "id": "f_email", "type": "email", "name": "email", "label": "Work email, {field:full_name}?", "required": true },
+		{
+			"id": "f_budget", "type": "radio", "name": "budget", "label": "Roughly what budget are you working with?", "required": true,
+			"description": "A range is fine.",
+			"options": [ "Under $10k", "$10k – $25k", "$25k – $50k", "$50k+" ],
+			"logic": [
+				{ "if": { "match": "all", "rules": [ { "field": "f_budget", "op": "is", "value": "$50k+" } ] }, "goTo": "ending_founders" },
+				{ "if": { "match": "all", "rules": [ { "field": "f_budget", "op": "is", "value": "Under $10k" } ] }, "goTo": "f_about" }
+			]
+		},
+		{ "id": "f_start", "type": "select", "name": "start", "label": "When would you like to start?", "required": true, "options": [ "This month", "Next quarter" ] },
+		{ "id": "f_about", "type": "textarea", "name": "about", "label": "Tell us about the project", "required": false }
+	]
+}

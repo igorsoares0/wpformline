@@ -20,7 +20,7 @@ class AntispamTest extends TestCase {
 	}
 
 	public function test_filled_honeypot_is_spam() {
-		$params                                = $this->valid_params( 7, array() );
+		$params                                 = $this->valid_params( 7, array() );
 		$params[ Antispam::honeypot_name( 7 ) ] = 'http://spam.example';
 		$this->assertSame( 'honeypot', Antispam::check( 7, $params, Antispam::hash_ip( '198.51.100.1' ) ) );
 	}

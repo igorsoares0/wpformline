@@ -1,0 +1,216 @@
+<?php
+/**
+ * Stripe Checkout payments.
+ *
+ * @package Formline
+ */
+
+namespace Formline\Tests\Pro;
+
+use Formline\Pro\EntryMeta;
+use Formline\Pro\Payments;
+use Formline\Pro\ProSettings;
+use WP_REST_Request;
+
+/**
+ * @covers \Formline\Pro\Payments
+ * @covers \Formline\Pro\Fields\Payment
+ */
+class PaymentsTest extends ProTestCase {
+
+	/**
+	 * HTTP requests to Stripe / webhooks.
+	 *
+	 * @var array<int, array{0: string, 1: array<string, mixed>}>
+	 */
+	private $requests = array();
+
+	/**
+	 * Mails.
+	 *
+	 * @var array<int, array<string, mixed>>
+	 */
+	private $mails = array();
+
+	public function set_up() {
+		parent::set_up();
+		EntryMeta::install();
+		ProSettings::update(
+			array(
+				'stripe_secret_key'     => 'sk_test_abc',
+				'stripe_webhook_secret' => 'whsec_test',
+			)
+		);
+		$this->requests = array();
+		$this->mails    = array();
+		add_filter(
+			'pre_http_request',
+			function ( $pre, $args, $url ) {
+				$this->requests[] = array( $url, $args );
+				$body             = false !== strpos( $url, 'checkout/sessions' )
+					? '{"id":"cs_test_1","url":"https://checkout.stripe.com/c/pay/cs_test_1"}'
+					: '{}';
+				return array(
+					'headers'  => array(),
+					'body'     => $body,
+					'response' => array(
+						'code'    => 200,
+						'message' => 'OK',
+					),
+					'cookies'  => array(),
+				);
+			},
+			10,
+			3
+		);
+		add_filter(
+			'pre_wp_mail',
+			function ( $short, $atts ) {
+				$this->mails[] = $atts;
+				return true;
+			},
+			10,
+			2
+		);
+	}
+
+	private function form() {
+		$schema                  = $this->contact_schema();
+		$schema['fields'][]      = array(
+			'id'    => 'f_qty',
+			'type'  => 'number',
+			'name'  => 'qty',
+			'label' => 'Seats',
+		);
+		$schema['fields'][]      = array(
+			'id'       => 'f_tot',
+			'type'     => 'calculation',
+			'name'     => 'total',
+			'label'    => 'Total',
+			'formula'  => '{qty} * 49.9',
+			'format'   => 'currency',
+			'currency' => 'BRL',
+		);
+		$schema['fields'][]      = array(
+			'id'          => 'f_pay',
+			'type'        => 'payment',
+			'label'       => 'Payment',
+			'amountType'  => 'field',
+			'amountField' => 'total',
+			'currency'    => 'BRL',
+			'description' => 'Workshop for {field:full_name}',
+		);
+		$schema['notifications'] = array( array( 'to' => 'team@example.com' ) );
+		$schema['integrations']  = array(
+			array(
+				'type'   => 'webhook',
+				'config' => array( 'url' => 'https://hooks.example.com/x' ),
+			),
+		);
+		return $this->create_form( $schema );
+	}
+
+	private function signed_event( array $event, $secret = 'whsec_test', $time = null ) {
+		$payload = (string) wp_json_encode( $event );
+		$time    = null === $time ? time() : $time;
+		$request = new WP_REST_Request( 'POST', '/formline/v1/stripe/webhook' );
+		$request->set_body( $payload );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_header( 'Stripe-Signature', 't=' . $time . ',v1=' . hash_hmac( 'sha256', $time . '.' . $payload, $secret ) );
+		return rest_do_request( $request );
+	}
+
+	public function test_checkout_flow_holds_notifications_and_integrations_until_paid() {
+		$form_id  = $this->form();
+		$response = $this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '2',
+					'f_pay'   => '0.01',
+				)
+			)
+		);
+
+		// Redirect to Stripe, with the amount computed on the server (2 × 49.90 = 99.80 BRL).
+		$this->assertSame( 'redirect', $response->get_data()['type'] );
+		$this->assertSame( 'https://checkout.stripe.com/c/pay/cs_test_1', $response->get_data()['url'] );
+		$session = $this->requests[0][1]['body'];
+		$this->assertSame( 9980, $session['line_items'][0]['price_data']['unit_amount'] );
+		$this->assertSame( 'brl', $session['line_items'][0]['price_data']['currency'] );
+		$this->assertSame( 'Workshop for Ana', $session['line_items'][0]['price_data']['product_data']['name'] );
+		$this->assertSame( 'ana@example.com', $session['customer_email'] );
+		$this->assertSame( 'Bearer sk_test_abc', $this->requests[0][1]['headers']['Authorization'] );
+
+		global $wpdb;
+		$entry_id = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$wpdb->prefix}formline_entries" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->assertSame( 'pending', EntryMeta::get( $entry_id, 'payment' )['status'] );
+		$this->assertCount( 0, $this->mails, 'Notification held back' );
+		$this->assertCount( 1, $this->requests, 'Webhook integration held back' );
+
+		// Stripe confirms the payment.
+		$event = array(
+			'type' => 'checkout.session.completed',
+			'data' => array(
+				'object' => array(
+					'id'             => 'cs_test_1',
+					'payment_status' => 'paid',
+					'payment_intent' => 'pi_123',
+					'metadata'       => array( 'formline_entry_id' => (string) $entry_id ),
+				),
+			),
+		);
+		$this->assertSame( 200, $this->signed_event( $event )->get_status() );
+		$payment = EntryMeta::get( $entry_id, 'payment' );
+		$this->assertSame( 'paid', $payment['status'] );
+		$this->assertSame( 'pi_123', $payment['payment_intent'] );
+		$this->assertCount( 1, $this->mails, 'Notification sent after payment' );
+		$this->assertCount( 2, $this->requests, 'Integration ran after payment' );
+
+		// Stripe retries the same event: nothing is sent twice.
+		$this->signed_event( $event );
+		$this->assertCount( 1, $this->mails );
+	}
+
+	public function test_webhook_rejects_bad_or_stale_signatures() {
+		$event = array(
+			'type' => 'checkout.session.completed',
+			'data' => array( 'object' => array() ),
+		);
+		$this->assertSame( 400, $this->signed_event( $event, 'whsec_wrong' )->get_status() );
+		$this->assertSame( 400, $this->signed_event( $event, 'whsec_test', time() - 3600 )->get_status() );
+		$this->assertTrue( Payments::verify_signature( 'x', 't=100,v1=' . hash_hmac( 'sha256', '100.x', 's' ), 's', 120 ) );
+	}
+
+	public function test_zero_amount_skips_checkout_and_delivers_normally() {
+		$form_id  = $this->form();
+		$response = $this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '0',
+				)
+			)
+		);
+		$this->assertSame( 'message', $response->get_data()['type'] );
+		$this->assertCount( 1, $this->mails );
+	}
+
+	public function test_minor_units_and_cancel_notice() {
+		$this->assertSame( 1999, Payments::minor_units( 19.99, 'USD' ) );
+		$this->assertSame( 500, Payments::minor_units( 500, 'JPY' ) );
+
+		$form_id                 = $this->form();
+		$_GET['formline_status'] = 'cancelled';
+		$_GET['formline_form']   = (string) $form_id;
+		$html                    = do_shortcode( '[formline id="' . $form_id . '"]' );
+		unset( $_GET['formline_status'], $_GET['formline_form'] );
+		$this->assertStringContainsString( 'The payment was cancelled', $html );
+	}
+}

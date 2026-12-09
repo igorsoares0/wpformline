@@ -222,6 +222,17 @@ export function reducer( state, action ) {
 					: 'style:' + JSON.stringify( Object.keys( action.style ) )
 			);
 
+		// Top-level schema keys owned by extensions (e.g. integrations).
+		case 'UPDATE_SCHEMA':
+			return commit(
+				state,
+				( form ) => ( {
+					...form,
+					schema: { ...form.schema, ...action.patch },
+				} ),
+				'schema:' + Object.keys( action.patch ).join( ',' )
+			);
+
 		case 'SET_NOTIFICATIONS':
 			return commit( state, ( form ) => ( {
 				...form,

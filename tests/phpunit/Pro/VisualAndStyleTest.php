@@ -21,26 +21,34 @@ use Formline\Submission\Validator;
 class VisualAndStyleTest extends ProTestCase {
 
 	public function test_cards_toggle_and_input_icon_render() {
-		$schema                         = $this->contact_schema();
-		$schema['fields'][0]['icon']    = 'user';
-		$schema['fields'][]             = array(
+		$schema                      = $this->contact_schema();
+		$schema['fields'][0]['icon'] = 'user';
+		$schema['fields'][]          = array(
 			'id'      => 'f_srv',
 			'type'    => 'radio',
 			'label'   => 'Service',
 			'display' => 'cards',
 			'options' => array(
-				array( 'label' => 'Design', 'value' => 'design', 'icon' => 'brush' ),
-				array( 'label' => 'Code', 'value' => 'code', 'icon' => 'nope' ),
+				array(
+					'label' => 'Design',
+					'value' => 'design',
+					'icon'  => 'brush',
+				),
+				array(
+					'label' => 'Code',
+					'value' => 'code',
+					'icon'  => 'nope',
+				),
 			),
 		);
-		$schema['fields'][]             = array(
+		$schema['fields'][]          = array(
 			'id'      => 'f_nl',
 			'type'    => 'checkbox',
 			'label'   => 'Newsletter',
 			'display' => 'toggle',
 			'options' => array( 'Yes' ),
 		);
-		$html = do_shortcode( '[formline id="' . $this->create_form( $schema ) . '"]' );
+		$html                        = do_shortcode( '[formline id="' . $this->create_form( $schema ) . '"]' );
 
 		$this->assertStringContainsString( 'formline-choices--cards', $html );
 		$this->assertStringContainsString( 'formline-choice__icon', $html );
@@ -51,21 +59,50 @@ class VisualAndStyleTest extends ProTestCase {
 
 	public function test_rating_and_nps_validation() {
 		$fields = array(
-			array( 'id' => 'f_r', 'type' => 'rating', 'label' => 'Rate', 'max' => 5, 'ratingStyle' => 'stars', 'required' => true ),
-			array( 'id' => 'f_n', 'type' => 'nps', 'label' => 'NPS', 'required' => true ),
+			array(
+				'id'          => 'f_r',
+				'type'        => 'rating',
+				'label'       => 'Rate',
+				'max'         => 5,
+				'ratingStyle' => 'stars',
+				'required'    => true,
+			),
+			array(
+				'id'       => 'f_n',
+				'type'     => 'nps',
+				'label'    => 'NPS',
+				'required' => true,
+			),
 		);
-		$ok = Validator::validate( $fields, array( 'f_r' => '4', 'f_n' => '0' ) );
+		$ok     = Validator::validate(
+			$fields,
+			array(
+				'f_r' => '4',
+				'f_n' => '0',
+			)
+		);
 		$this->assertSame( array(), $ok['errors'] );
 		$this->assertSame( '0', $ok['values']['f_n'], 'Zero is a valid NPS answer' );
 
-		$bad = Validator::validate( $fields, array( 'f_r' => '6', 'f_n' => '11' ) );
+		$bad = Validator::validate(
+			$fields,
+			array(
+				'f_r' => '6',
+				'f_n' => '11',
+			)
+		);
 		$this->assertArrayHasKey( 'f_r', $bad['errors'] );
 		$this->assertArrayHasKey( 'f_n', $bad['errors'] );
 	}
 
 	public function test_stars_are_highest_first_for_the_css_highlight() {
 		$schema             = $this->contact_schema();
-		$schema['fields'][] = array( 'id' => 'f_r', 'type' => 'rating', 'label' => 'Rate', 'max' => 5 );
+		$schema['fields'][] = array(
+			'id'    => 'f_r',
+			'type'  => 'rating',
+			'label' => 'Rate',
+			'max'   => 5,
+		);
 		$html               = do_shortcode( '[formline id="' . $this->create_form( $schema ) . '"]' );
 
 		preg_match_all( '/class="formline-rating__input" name="[^"]+" value="(\d)"/', $html, $m );
@@ -105,13 +142,28 @@ class VisualAndStyleTest extends ProTestCase {
 					'preset'     => 'minimal',
 					'radius'     => 3,
 					'fieldStyle' => 'underline',
-					'colors'     => array( 'primary' => '#123456', 'border' => '#000000' ),
+					'colors'     => array(
+						'primary' => '#123456',
+						'border'  => '#000000',
+					),
 				),
 			)
 		)['style'];
-		$this->assertSame( array( 'preset' => 'minimal', 'colors' => array( 'primary' => '#123456' ), 'radius' => 3 ), $style );
+		$this->assertSame(
+			array(
+				'preset' => 'minimal',
+				'colors' => array( 'primary' => '#123456' ),
+				'radius' => 3,
+			),
+			$style
+		);
 
-		$result = ( new Sanitizer() )->sanitize( array( 'fields' => array(), 'style' => array( 'preset' => 'dark' ) ) );
+		$result = ( new Sanitizer() )->sanitize(
+			array(
+				'fields' => array(),
+				'style'  => array( 'preset' => 'dark' ),
+			)
+		);
 		$this->assertWPError( $result );
 		$this->assertSame( 'style.preset', $result->get_error_data()['errors'][0]['path'] );
 	}

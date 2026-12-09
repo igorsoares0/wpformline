@@ -78,3 +78,63 @@
 		list-style: none;
 	}
 }
+
+.formline-admin .formline-calc-formula {
+	display: block;
+	margin-top: 4px;
+	padding: 0;
+	font: var(--formline-text-mono);
+	font-size: 11px;
+	color: var(--formline-ink-3);
+	background: none;
+}
+
+.formline-admin {
+	.formline-merge-row {
+		margin-bottom: var(--formline-space-2);
+	}
+
+	.formline-deliveries {
+		margin-top: var(--formline-space-4);
+
+		ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		li {
+			margin-bottom: 6px;
+			font: var(--formline-text-secondary);
+		}
+	}
+
+	.formline-delivery {
+		display: inline-block;
+		padding: 1px 6px;
+		font: 500 11px/1.5 var(--formline-font);
+		border-radius: var(--formline-radius-xs);
+
+		&--sent { color: var(--formline-success); background: #e8f2ec; }
+		&--failed { color: #8a2424; background: #fcf0f1; }
+		&--skipped { color: var(--formline-ink-3); background: var(--formline-fill); }
+	}
+}
+
+.formline-admin {
+	.formline-conditions__head.is-single {
+		grid-template-columns: 1fr;
+	}
+
+	.formline-jump {
+		display: grid;
+		gap: var(--formline-space-2);
+		margin-bottom: var(--formline-space-3);
+		padding-bottom: var(--formline-space-3);
+		border-bottom: 1px solid var(--formline-line-soft);
+	}
+
+	.formline-choice-cards--two {
+		grid-template-columns: 1fr 1fr;
+	}
+}

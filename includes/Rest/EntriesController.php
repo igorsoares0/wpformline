@@ -338,7 +338,7 @@ final class EntriesController {
 	 * @return array<string, mixed>
 	 */
 	public static function prepare( array $entry ) {
-		return array(
+		$data = array(
 			'id'                 => (int) $entry['id'],
 			'formId'             => (int) $entry['form_id'],
 			'status'             => $entry['status'],
@@ -350,6 +350,14 @@ final class EntriesController {
 			'createdAt'          => mysql_to_rfc3339( $entry['created_at'] ),
 			'values'             => (object) $entry['values'],
 		);
+
+		/**
+		 * Filters an entry as returned by the REST API (extensions add their data, e.g. payment status).
+		 *
+		 * @param array<string, mixed> $data  API data.
+		 * @param array<string, mixed> $entry Entry row with values.
+		 */
+		return (array) apply_filters( 'formline_entry_response', $data, $entry );
 	}
 
 	/**
