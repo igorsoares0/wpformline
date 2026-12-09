@@ -8,6 +8,7 @@
 namespace Formline\Schema;
 
 use Formline\Fields\AbstractField;
+use Formline\Plan;
 use Formline\Plugin;
 use Formline\Style\Style;
 use WP_Error;
@@ -103,7 +104,7 @@ final class Sanitizer {
 			'fields'        => $this->sanitize_fields( isset( $raw['fields'] ) ? $raw['fields'] : array() ),
 			'notifications' => $this->sanitize_notifications( isset( $raw['notifications'] ) ? $raw['notifications'] : array() ),
 			'confirmation'  => $this->sanitize_confirmation( isset( $raw['confirmation'] ) ? $raw['confirmation'] : array() ),
-			'style'         => Style::sanitize( isset( $raw['style'] ) ? $raw['style'] : array() ),
+			'style'         => $this->sanitize_style( isset( $raw['style'] ) ? $raw['style'] : array() ),
 		);
 
 		/**
@@ -203,6 +204,15 @@ final class Sanitizer {
 			}
 
 			$field = array_merge( $field, $impl->sanitize_definition( $item ) );
+
+			/**
+			 * Filters one sanitized field. Extensions keep and sanitize their own keys here (e.g. conditions).
+			 *
+			 * @param array<string, mixed> $field Sanitized field.
+			 * @param array<string, mixed> $item  Raw field. Untrusted.
+			 * @param AbstractField        $impl  Field type.
+			 */
+			$field = (array) apply_filters( 'formline_sanitize_field', $field, $item, $impl );
 			foreach ( $impl->definition_errors( $field ) as $message ) {
 				$this->add_error( $path, $message );
 			}
@@ -327,6 +337,29 @@ final class Sanitizer {
 			'message'     => isset( $raw['message'] ) && '' !== trim( (string) $raw['message'] ) ? wp_kses_post( (string) $raw['message'] ) : $defaults['message'],
 			'redirectUrl' => $url,
 		);
+	}
+
+	/**
+	 * Sanitizes the style. Without a paid plan only the free options are kept, and Pro presets
+	 * (which can be previewed freely in the builder) can't be published.
+	 *
+	 * @param mixed $raw Raw style.
+	 * @return array<string, mixed>
+	 */
+	private function sanitize_style( $raw ) {
+		$style = Style::sanitize( $raw );
+		if ( Plan::is_pro() ) {
+			return $style;
+		}
+		$presets = Style::presets();
+		if ( ! empty( $presets[ $style['preset'] ]['pro'] ) ) {
+			$this->add_error(
+				'style.preset',
+				/* translators: %s: preset name. */
+				sprintf( __( '“%s” is a Pro preset. Choose a free preset to update the form, or upgrade to publish with it.', 'formline' ), $presets[ $style['preset'] ]['title'] )
+			);
+		}
+		return Style::free_subset( $style );
 	}
 
 	/**

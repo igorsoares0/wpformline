@@ -6,6 +6,9 @@
 		"development": {
 			"mappings": {
 				"wp-content/mu-plugins/formline-dev-mail-log.php": "./dev/mu-plugins/formline-dev-mail-log.php"
+			},
+			"config": {
+				"FORMLINE_DEV_PRO": true
 			}
 		}
 	},

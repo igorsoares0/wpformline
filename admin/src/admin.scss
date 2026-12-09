@@ -2190,3 +2190,40 @@ body.formline-is-builder {
 		grid-template-columns: 1fr;
 	}
 }
+
+// Pro upsells (free plugin).
+.formline-pro--button {
+	padding: 2px 4px;
+	background: none;
+	border: 0;
+	border-radius: var(--formline-radius-xs);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--formline-accent-soft);
+	}
+}
+
+.formline-upsell .formline-pro--button {
+	flex: none;
+}
+
+.formline-picker__item .formline-pro {
+	margin-left: auto;
+}
+
+.formline-picker__locked {
+	display: grid;
+	gap: var(--formline-space-3);
+	justify-items: start;
+	padding: var(--formline-space-4);
+	font: var(--formline-text-secondary);
+	color: var(--formline-ink-2);
+	background: var(--formline-surface);
+	border-radius: var(--formline-radius-md);
+	box-shadow: var(--formline-ring);
+
+	p {
+		margin: 0;
+	}
+}

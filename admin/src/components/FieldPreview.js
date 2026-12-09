@@ -4,6 +4,7 @@
  */
 import { safePreviewHtml } from '../utils';
 import { WIDTHS } from '../schema';
+import { applyFilters } from '../extensions';
 
 const widthClass = ( width ) =>
 	'formline-w-' +
@@ -92,6 +93,13 @@ function Control( { field } ) {
  * @param {boolean} props.mobile Force full width (mobile preview).
  */
 export default function FieldPreview( { field, mobile = false } ) {
+	// Extensions (Pro) preview their own field types and variations.
+	const custom = applyFilters( 'formline.fieldPreview', null, field, {
+		mobile,
+	} );
+	if ( custom ) {
+		return custom;
+	}
 	const classes = [
 		'formline-field',
 		`formline-field--${ field.type }`,

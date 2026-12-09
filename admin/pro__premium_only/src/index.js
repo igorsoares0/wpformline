@@ -1,0 +1,82 @@
+/**
+ * Formline Pro, admin: plugs Pro UI into the builder's extension points.
+ * Loaded before the core admin app (it is a dependency of `formline-admin`).
+ */
+import { addFilter } from '@wordpress/hooks';
+
+import Section from '../../src/components/Section';
+import ConditionsEditor, { ruleSources, summarize } from './ConditionsEditor';
+import NotificationsPro from './NotificationsPro';
+import StyleEditor from './StyleEditor';
+import { fieldControls, fieldPreview } from './fields';
+import './pro.scss';
+
+const NS = 'formline/pro';
+
+addFilter(
+	'formline.fieldPreview',
+	NS,
+	( element, field, { mobile } ) => element || fieldPreview( field, mobile )
+);
+
+addFilter(
+	'formline.fieldPanel.basic',
+	NS,
+	( element, field, { update } ) => element || fieldControls( field, update )
+);
+
+addFilter(
+	'formline.fieldPanel.conditions',
+	NS,
+	( element, field, { update, schema } ) => (
+		<Section
+			title="Conditional logic"
+			summary={ summarize( field.conditions ) }
+			initialOpen={ !! field.conditions }
+		>
+			<ConditionsEditor
+				value={ field.conditions }
+				sources={ ruleSources( schema ? schema.fields : [], field.id ) }
+				onChange={ ( conditions ) => update( { conditions } ) }
+			/>
+		</Section>
+	)
+);
+
+addFilter( 'formline.settings.notifications', NS, () => NotificationsPro );
+
+addFilter( 'formline.style.sections', NS, ( element, props ) => (
+	<StyleEditor { ...props } />
+) );
+
+addFilter( 'formline.entries.answer', NS, ( element, field, value, entry ) => {
+	if (
+		element ||
+		field.type !== 'file' ||
+		! Array.isArray( value ) ||
+		! value.length
+	) {
+		return element;
+	}
+	const { restUrl, restNonce } = window.formlineAdmin || {};
+	return (
+		<ul className="formline-file-list">
+			{ value.map( ( file, index ) => (
+				<li key={ index }>
+					<a
+						href={ `${ restUrl }formline/v1/files/${ entry.id }/${ field.id }?index=${ index }&_wpnonce=${ restNonce }` }
+					>
+						{ file.name }
+					</a>{ ' ' }
+					<span className="formline-muted">
+						{ Math.max(
+							1,
+							Math.round( ( file.size || 0 ) / 1024 )
+						) }{ ' ' }
+						KB
+					</span>
+				</li>
+			) ) }
+		</ul>
+	);
+} );

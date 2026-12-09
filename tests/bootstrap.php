@@ -38,3 +38,4 @@ require $formline_tests_dir . '/includes/bootstrap.php';
 \Formline\Install\Installer::install();
 
 require_once __DIR__ . '/phpunit/TestCase.php';
+require_once __DIR__ . '/phpunit/Pro/ProTestCase.php';

@@ -5,12 +5,15 @@ import { useState } from '@wordpress/element';
 import { useInstanceId } from '@wordpress/compose';
 import { Icon, chevronDown, chevronRight } from '@wordpress/icons';
 
+import { SeePlans } from './Pro';
+
 /**
  * @param {Object}  props
  * @param {string}  props.title       Heading.
  * @param {string}  props.summary     Short summary shown while closed.
  * @param {boolean} props.initialOpen Open on first render.
- * @param {boolean} props.pro         Show the PRO label.
+ * @param {boolean} props.pro         Show the PRO label and a "See plans" action.
+ * @param {string}  props.proText     What the Pro feature does (for the upgrade dialog).
  * @param {Object}  props.children    Content.
  */
 export default function Section( {
@@ -18,6 +21,7 @@ export default function Section( {
 	summary = '',
 	initialOpen = false,
 	pro = false,
+	proText = '',
 	children,
 } ) {
 	const [ open, setOpen ] = useState( initialOpen );
@@ -44,6 +48,7 @@ export default function Section( {
 			{ open && (
 				<div className="formline-section__body" id={ id }>
 					{ children }
+					{ pro && <SeePlans feature={ title } text={ proText } /> }
 				</div>
 			) }
 		</div>

@@ -61,6 +61,15 @@ final class Handler {
 		$page_url = self::source_url( $params );
 		$input    = isset( $params['formline'] ) && is_array( $params['formline'] ) ? $params['formline'] : array();
 
+		/**
+		 * Filters the raw answers keyed by field id (e.g. to add uploaded files).
+		 *
+		 * @param array<string, mixed> $input  Raw answers.
+		 * @param array<string, mixed> $params Request params (`_files` holds $_FILES-style uploads).
+		 * @param Schema               $form   Form schema.
+		 */
+		$input = (array) apply_filters( 'formline_submission_input', $input, $params, $schema );
+
 		// 2. Built-in antispam layers. Spam always looks like a success to the sender.
 		$spam_reason = Antispam::check( $schema->form_id(), $params, $ip_hash, (int) $schema->setting_or_global( 'rateLimit', 'rate_limit' ) );
 

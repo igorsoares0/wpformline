@@ -1,0 +1,80 @@
+// Formline Pro admin styles (scoped under .formline-admin like the core app).
+.formline-admin {
+	.formline-conditions {
+		display: grid;
+		gap: var(--formline-space-2);
+
+		&__head {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: var(--formline-space-2);
+		}
+	}
+
+	.formline-rule {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr auto;
+		gap: var(--formline-space-2);
+		align-items: center;
+		padding: var(--formline-space-2);
+		background: var(--formline-surface-2);
+		border-radius: var(--formline-radius-sm);
+	}
+
+	.formline-notification-name input {
+		font: var(--formline-text-heading);
+	}
+
+	.formline-notification-actions {
+		display: flex;
+		gap: var(--formline-space-2);
+	}
+
+	.formline-color-input {
+		display: grid;
+		grid-template-columns: 40px 1fr;
+		gap: var(--formline-space-2);
+		align-items: end;
+
+		input[type="color"] {
+			width: 40px;
+			height: 40px;
+			padding: 2px;
+			border: 1px solid var(--formline-line-input);
+			border-radius: var(--formline-radius-sm);
+		}
+	}
+
+	.formline-option-icons {
+		display: grid;
+		gap: var(--formline-space-2);
+	}
+
+	.formline-break-preview {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 36px;
+		font: var(--formline-text-label);
+		color: var(--formline-ink-3);
+		border-top: 1.5px dashed var(--formline-line-input);
+		border-bottom: 1.5px dashed var(--formline-line-input);
+	}
+
+	.formline-file-preview {
+		padding: 1.25em !important;
+		color: var(--formline-ink-3);
+		text-align: center;
+		border-style: dashed !important;
+	}
+
+	.formline-rating__options--preview {
+		flex-direction: row !important;
+	}
+
+	.formline-file-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}

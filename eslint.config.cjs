@@ -6,7 +6,7 @@ const wordpress = require( '@wordpress/scripts/config/eslint.config.cjs' );
 module.exports = [
 	...wordpress,
 	{
-		files: [ 'admin/src/**/*.js' ],
+		files: [ 'admin/src/**/*.js', 'admin/pro__premium_only/src/**/*.js' ],
 		languageOptions: {
 			globals: { window: 'readonly', document: 'readonly' },
 		},

@@ -43,9 +43,15 @@ page.on( 'pageerror', ( e ) => jsErrors.push( e.message ) );
 
 try {
 	// ---- Log in -------------------------------------------------------------------------
+	// The login screen moves focus right after loading; fill once it has settled, then check.
 	await page.goto( `${ BASE }/wp-login.php` );
-	await page.fill( '#user_login', process.env.WP_USER || 'admin' );
-	await page.fill( '#user_pass', process.env.WP_PASSWORD || 'password' );
+	await page.waitForLoadState( 'load' );
+	await page.waitForTimeout( 300 );
+	await page.locator( '#user_login' ).fill( process.env.WP_USER || 'admin' );
+	await page.locator( '#user_pass' ).fill( process.env.WP_PASSWORD || 'password' );
+	if ( ( await page.locator( '#user_login' ).inputValue() ) !== ( process.env.WP_USER || 'admin' ) ) {
+		await page.locator( '#user_login' ).fill( process.env.WP_USER || 'admin' );
+	}
 	await page.click( '#wp-submit' );
 	await page.waitForURL( /wp-admin/ );
 

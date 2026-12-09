@@ -102,7 +102,14 @@ final class FormRenderer {
 		);
 		$html .= '</form></div>';
 
-		return $html;
+		/**
+		 * Filters the whole form HTML (e.g. to wrap it in a layout).
+		 *
+		 * @param string               $html   Form HTML.
+		 * @param Schema               $form   Form schema.
+		 * @param array<string, mixed> $style  Resolved style.
+		 */
+		return (string) apply_filters( 'formline_form_html', $html, $schema, $style );
 	}
 
 	/**
@@ -130,7 +137,16 @@ final class FormRenderer {
 		 * @param array<string, mixed> $field Field definition.
 		 * @param Schema               $form  Form schema.
 		 */
-		return (string) apply_filters( "formline_render_field_{$field['type']}", $html, $field, $ctx['schema'] );
+		$html = (string) apply_filters( "formline_render_field_{$field['type']}", $html, $field, $ctx['schema'] );
+
+		/**
+		 * Filters the HTML of any field (after the type-specific filter).
+		 *
+		 * @param string               $html  Field HTML.
+		 * @param array<string, mixed> $field Field definition.
+		 * @param Schema               $form  Form schema.
+		 */
+		return (string) apply_filters( 'formline_render_field', $html, $field, $ctx['schema'] );
 	}
 
 	/**

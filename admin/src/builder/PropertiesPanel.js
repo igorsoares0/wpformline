@@ -17,6 +17,7 @@ import { WIDTHS, WIDTH_LABELS, isChoice } from '../schema';
 import Glyph from '../components/Glyph';
 import Section from '../components/Section';
 import OptionsEditor from './OptionsEditor';
+import { applyFilters } from '../extensions';
 import MediaPicker from '../components/MediaPicker';
 
 const PLACEHOLDER_TYPES = [
@@ -261,6 +262,7 @@ function DefaultValueSection( { field, update } ) {
  * @param {Function} props.update      ( patch ) => void.
  * @param {Function} props.onDuplicate () => void.
  * @param {Function} props.onDelete    () => void.
+ * @param {Object}   props.schema      Draft schema (rules look at other fields).
  */
 export default function PropertiesPanel( {
 	field,
@@ -269,6 +271,7 @@ export default function PropertiesPanel( {
 	update,
 	onDuplicate,
 	onDelete,
+	schema,
 } ) {
 	const hasValue = meta ? meta.hasValue : !! field.name;
 	const isHidden = field.type === 'hidden';
@@ -490,6 +493,11 @@ export default function PropertiesPanel( {
 					/>
 				) }
 
+				{ applyFilters( 'formline.fieldPanel.basic', null, field, {
+					update,
+					schema,
+				} ) }
+
 				{ hasValue && ! isHidden && (
 					<ToggleControl
 						__nextHasNoMarginBottom
@@ -531,14 +539,23 @@ export default function PropertiesPanel( {
 			{ hasValue && (
 				<ValidationSection field={ field } update={ update } />
 			) }
-			{ hasValue && ! isHidden && (
-				<Section title="Conditional logic" pro>
-					<p className="formline-help">
-						Show or hide this field based on earlier answers.
-						Included in every paid plan, from Starter.
-					</p>
-				</Section>
-			) }
+			{ hasValue &&
+				! isHidden &&
+				applyFilters(
+					'formline.fieldPanel.conditions',
+					<Section
+						title="Conditional logic"
+						pro
+						proText="Show or hide this field based on earlier answers, for example ask for a company name only when someone picks “Business”."
+					>
+						<p className="formline-help">
+							Show or hide this field based on earlier answers.
+							Included in every paid plan, from Starter.
+						</p>
+					</Section>,
+					field,
+					{ update, schema }
+				) }
 			<Section title="Advanced">
 				{ hasValue && (
 					<TextControl

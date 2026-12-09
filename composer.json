@@ -15,6 +15,7 @@
 	},
 	"autoload": {
 		"psr-4": {
+			"Formline\\Pro\\": "includes/Pro__premium_only/",
 			"Formline\\": "includes/"
 		}
 	},

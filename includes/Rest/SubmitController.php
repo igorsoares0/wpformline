@@ -58,6 +58,7 @@ final class SubmitController {
 		if ( ! $params ) {
 			$params = (array) $request->get_json_params();
 		}
+		$params['_files'] = $request->get_file_params();
 		// The rendered form carries `_formline_nojs=1`; the front JS flips it to 0 before sending.
 		$nojs = isset( $params['_formline_nojs'] ) && '1' === (string) $params['_formline_nojs'];
 

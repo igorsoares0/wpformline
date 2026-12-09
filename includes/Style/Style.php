@@ -21,7 +21,7 @@ final class Style {
 	const SPACINGS     = array( 'compact', 'comfortable', 'airy' );
 	const FIELD_STYLES = array( 'filled', 'outline', 'underline' );
 	const SHADOWS      = array( 'none', 'sm', 'md', 'lg' );
-	const CONTAINERS   = array( 'none', 'card' );
+	const CONTAINERS   = array( 'none', 'card', 'split', 'background' );
 
 	/**
 	 * Cached presets.
@@ -44,8 +44,8 @@ final class Style {
 					$presets[ $data['id'] ] = $data;
 				}
 			}
-			// Free presets in a fixed order; extensions can append more.
-			$order   = array( 'soft-card', 'minimal', 'outline' );
+			// Free presets first, then Pro ones (previewable in the free plugin, publishable with a plan).
+			$order   = array( 'soft-card', 'minimal', 'outline', 'bold', 'glass', 'dark' );
 			$ordered = array();
 			foreach ( $order as $id ) {
 				if ( isset( $presets[ $id ] ) ) {
@@ -167,6 +167,23 @@ final class Style {
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * The options of the free plugin: preset, primary color, corner radius and the theme font.
+	 *
+	 * @param array<string, mixed> $style Sanitized style.
+	 * @return array<string, mixed>
+	 */
+	public static function free_subset( array $style ) {
+		$free = array( 'preset' => $style['preset'] );
+		if ( isset( $style['colors']['primary'] ) ) {
+			$free['colors'] = array( 'primary' => $style['colors']['primary'] );
+		}
+		if ( isset( $style['radius'] ) ) {
+			$free['radius'] = $style['radius'];
+		}
+		return $free;
 	}
 
 	/**

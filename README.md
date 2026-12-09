@@ -6,7 +6,7 @@ Slug and text domain `formline`; PHP namespace `Formline\`; prefix `formline_`; 
 - Spec: [`docs/sdd/Form Builder Plugin — SDD.md`](docs/sdd/Form%20Builder%20Plugin%20—%20SDD.md)
 - Admin UI design handoff: [`docs/form-builder-design/`](docs/form-builder-design/README.md)
 
-**Status:** phase 3 (free release) done.
+**Status:** phase 4 (Pro, first wave) done; the free release (phases 1–3) is ready for wordpress.org.
 - Phase 1: CPT, entry tables, schema v1, field registry, PHP renderer, public submit endpoint
   with antispam, admin forms REST API and WP-CLI.
 - Phase 2: wp-admin "Formline" screen and a full-screen React builder (`admin/src/`): live preview,
@@ -20,6 +20,33 @@ Slug and text domain `formline`; PHP namespace `Formline\`; prefix `formline_`; 
 
 **Before submitting to wordpress.org:** add your wordpress.org username to `Contributors` in
 `readme.txt`, prepare the directory assets (icon, banner, screenshots) and run a real page-cache test.
+
+## Formline Pro
+
+One codebase, two builds (Freemius). Everything Pro lives in paths containing `__premium_only`,
+which the Freemius deployment strips from the wordpress.org build:
+
+- `includes/Pro__premium_only/` — PHP modules (namespace `Formline\Pro\`): conditional logic,
+  multiple/conditional notifications, multi-step (`page_break`), file uploads (protected folder +
+  authenticated download), visual fields (option cards, toggle, `rating`, `nps`, input icons) and the
+  full style editor (Pro presets, split and background layouts).
+- `assets/js/form-pro__premium_only.js`, `assets/css/form-pro__premium_only.css` — front end, loaded
+  only on pages whose forms use a Pro feature.
+- `admin/pro__premium_only/src/` → `build/pro__premium_only/` — builder UI, plugged into the admin
+  app's extension points (`@wordpress/hooks`, see `admin/src/extensions.js`).
+
+Pro only uses the plugin's public hooks. Without a license (or without the Pro code) the plugin is
+exactly the free one: Pro options show a "PRO" label and an upgrade dialog, and the server drops
+Pro-only settings.
+
+Freemius: set `FORMLINE_FS_ID` and `FORMLINE_FS_PUBLIC_KEY` (see `includes/freemius.php`); until then
+the SDK isn't started. In wp-env's development site `FORMLINE_DEV_PRO` unlocks Pro without a license;
+switch it off to see the free experience:
+
+```sh
+npm run cli -- wp config set FORMLINE_DEV_PRO false --raw   # free
+npm run cli -- wp config set FORMLINE_DEV_PRO true --raw    # Pro
+```
 
 ## Requirements
 
@@ -49,11 +76,12 @@ npm run cli -- wp formline form export <ID>
 npm run test:php     # PHPUnit integration tests inside wp-env
 npm run test:js      # Vitest: schema helpers and builder reducer
 npm run test:e2e     # Playwright smoke test against the dev site (needs env:start + build)
+npm run test:e2e:pro # Pro smoke test (conditions, steps, rating, uploads, notifications, style)
 composer lint        # PHPCS: WordPress-Extra + PHP 7.4 compatibility
 npm run lint:js      # ESLint (WordPress config)
 
 # Plugin Check (installed in the dev site), skipping files that don't ship:
-npm run cli -- wp plugin check formline --exclude-directories=node_modules,vendor,tests,docs,dev \
+npm run cli -- wp plugin check formline --exclude-directories=node_modules,vendor,tests,docs,dev,freemius \
   --exclude-files=.wp-env.json,.gitignore,.distignore,composer.json,composer.lock,package.json,package-lock.json,phpcs.xml.dist,phpunit.xml.dist,eslint.config.cjs
 ```
 

@@ -34,6 +34,7 @@ import {
 import { builderUrl, config, shortcode } from '../config';
 import { relativeDate } from '../utils';
 import ErrorBox from '../components/ErrorBox';
+import { applyFilters } from '../extensions';
 import PluginNav from '../components/PluginNav';
 import Toasts from '../components/Toasts';
 
@@ -61,7 +62,10 @@ export function formatValue( field, value ) {
 	if ( value === undefined || value === null ) {
 		return '';
 	}
-	const list = Array.isArray( value ) ? value : [ value ];
+	const list = ( Array.isArray( value ) ? value : [ value ] ).map( ( item ) =>
+		// Structured values (e.g. uploaded files) show their name.
+		item && typeof item === 'object' ? item.name || '' : item
+	);
 	if ( field && Array.isArray( field.options ) ) {
 		return list
 			.map( ( item ) => {
@@ -204,6 +208,14 @@ function EntryDetail( { entry, fields, onStar, onStatus, onDelete } ) {
 			<dl className="formline-entry-detail__answers">
 				{ valueFields.map( ( field ) => {
 					const text = formatValue( field, entry.values[ field.id ] );
+					// Extensions can render richer answers (e.g. download links for files).
+					const custom = applyFilters(
+						'formline.entries.answer',
+						null,
+						field,
+						entry.values[ field.id ],
+						entry
+					);
 					return (
 						<div
 							key={ field.id }
@@ -211,7 +223,7 @@ function EntryDetail( { entry, fields, onStar, onStatus, onDelete } ) {
 						>
 							<dt>{ field.label || field.name }</dt>
 							<dd>
-								{ text || (
+								{ custom || text || (
 									<span className="formline-muted">—</span>
 								) }
 							</dd>

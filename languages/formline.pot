@@ -1,0 +1,709 @@
+# Copyright (C) 2026 formline
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Formline 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formline\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T04:28:56+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: formline\n"
+
+#. Plugin Name of the plugin
+#: formline.php
+#: includes/Admin/AdminPage.php:52
+#: includes/Admin/AdminPage.php:53
+#: includes/Privacy/Privacy.php:206
+msgid "Formline"
+msgstr ""
+
+#. Description of the plugin
+#: formline.php
+msgid "Lightweight, cache-friendly forms with a drag-and-drop builder."
+msgstr ""
+
+#. Author of the plugin
+#: formline.php
+msgid "formline"
+msgstr ""
+
+#. translators: 1: minimum PHP version, 2: minimum WordPress version.
+#: formline.php:45
+#, php-format
+msgid "Formline requires PHP %1$s+ and WordPress %2$s+. The plugin is inactive."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:60
+msgid "All forms"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:61
+msgid "Entries"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:62
+msgid "Form settings"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:62
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:115
+msgid "The Forms admin app is not built. Run `npm run build`."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:151
+#: includes/Pro__premium_only/Fields/File.php:35
+msgid "File upload"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:151
+#: includes/Pro__premium_only/Fields/File.php:56
+msgid "Let people attach files, with type and size limits."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:152
+#: includes/Pro__premium_only/Fields/PageBreak.php:31
+msgid "Page break"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:152
+#: includes/Pro__premium_only/Fields/PageBreak.php:52
+msgid "Split a long form into steps with a progress bar."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:153
+#: includes/Pro__premium_only/Fields/Rating.php:34
+msgid "Rating"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:153
+#: includes/Pro__premium_only/Fields/Rating.php:55
+msgid "Stars or emoji, from 1 to 5."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:154
+#: includes/Pro__premium_only/Fields/Nps.php:28
+msgid "NPS"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:154
+#: includes/Pro__premium_only/Fields/Nps.php:42
+msgid "How likely are you to recommend us, from 0 to 10."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:155
+msgid "Calculation"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:155
+msgid "Totals and quotes computed from other answers."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:156
+msgid "Payment"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:156
+msgid "Take a payment with Stripe when the form is sent."
+msgstr ""
+
+#: includes/Entries/CsvExporter.php:36
+msgid "Entry ID"
+msgstr ""
+
+#: includes/Entries/CsvExporter.php:36
+msgid "Received"
+msgstr ""
+
+#: includes/Entries/CsvExporter.php:36
+msgid "Status"
+msgstr ""
+
+#: includes/Entries/CsvExporter.php:43
+#: includes/Privacy/Privacy.php:98
+msgid "Page"
+msgstr ""
+
+#: includes/Entries/Repository.php:82
+msgid "The entry could not be saved."
+msgstr ""
+
+#: includes/Fields/AbstractChoiceField.php:57
+msgid "At least one option is required."
+msgstr ""
+
+#: includes/Fields/AbstractChoiceField.php:60
+msgid "Option values must be unique."
+msgstr ""
+
+#: includes/Fields/AbstractChoiceField.php:75
+msgid "Please select a valid option."
+msgstr ""
+
+#: includes/Fields/Checkbox.php:28
+msgid "Checkboxes"
+msgstr ""
+
+#: includes/Fields/Checkbox.php:49
+msgid "Any number of answers. A single option works as a consent box."
+msgstr ""
+
+#: includes/Fields/Date.php:28
+msgid "Date"
+msgstr ""
+
+#: includes/Fields/Date.php:49
+msgid "A date picker. You can set the earliest and latest day."
+msgstr ""
+
+#: includes/Fields/Date.php:71
+msgid "min cannot be later than max."
+msgstr ""
+
+#: includes/Fields/Date.php:84
+msgid "Please enter a valid date."
+msgstr ""
+
+#. translators: %s: earliest allowed date.
+#: includes/Fields/Date.php:89
+#, php-format
+msgid "Please enter a date on or after %s."
+msgstr ""
+
+#. translators: %s: latest allowed date.
+#: includes/Fields/Date.php:93
+#, php-format
+msgid "Please enter a date on or before %s."
+msgstr ""
+
+#: includes/Fields/Divider.php:28
+msgid "Divider"
+msgstr ""
+
+#: includes/Fields/Divider.php:49
+msgid "A thin line to separate groups of fields."
+msgstr ""
+
+#: includes/Fields/Email.php:28
+msgid "Email"
+msgstr ""
+
+#: includes/Fields/Email.php:49
+msgid "Checks the address is valid, on the visitor's side and on your server."
+msgstr ""
+
+#: includes/Fields/Email.php:80
+#: includes/Render/Assets.php:60
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/Fields/Heading.php:28
+msgid "Heading"
+msgstr ""
+
+#: includes/Fields/Heading.php:49
+msgid "A title and a short introduction, with an optional logo."
+msgstr ""
+
+#: includes/Fields/Heading.php:81
+msgid "A heading needs a title, a subtitle or an image."
+msgstr ""
+
+#: includes/Fields/Hidden.php:31
+msgid "Hidden"
+msgstr ""
+
+#: includes/Fields/Hidden.php:52
+msgid "Sends a value the visitor doesn't see, like the page URL."
+msgstr ""
+
+#: includes/Fields/Html.php:28
+msgid "HTML"
+msgstr ""
+
+#: includes/Fields/Html.php:49
+msgid "Your own text or markup between fields."
+msgstr ""
+
+#: includes/Fields/Image.php:28
+msgid "Image"
+msgstr ""
+
+#: includes/Fields/Image.php:49
+msgid "A picture from your media library, with an optional caption."
+msgstr ""
+
+#: includes/Fields/Number.php:28
+msgid "Number"
+msgstr ""
+
+#: includes/Fields/Number.php:49
+msgid "Numbers only, with an optional minimum, maximum and step."
+msgstr ""
+
+#: includes/Fields/Number.php:73
+msgid "min cannot be greater than max."
+msgstr ""
+
+#: includes/Fields/Number.php:96
+#: includes/Render/Assets.php:61
+msgid "Please enter a number."
+msgstr ""
+
+#. translators: %s: minimum value.
+#: includes/Fields/Number.php:102
+#, php-format
+msgid "Please enter a value greater than or equal to %s."
+msgstr ""
+
+#. translators: %s: maximum value.
+#: includes/Fields/Number.php:106
+#, php-format
+msgid "Please enter a value less than or equal to %s."
+msgstr ""
+
+#. translators: %s: step value.
+#: includes/Fields/Number.php:113
+#, php-format
+msgid "Please enter a value in increments of %s."
+msgstr ""
+
+#: includes/Fields/Phone.php:28
+msgid "Phone"
+msgstr ""
+
+#: includes/Fields/Phone.php:49
+msgid "Phone numbers with digits, spaces and + ( ) -."
+msgstr ""
+
+#: includes/Fields/Phone.php:71
+msgid "Please enter a valid phone number."
+msgstr ""
+
+#: includes/Fields/Radio.php:28
+msgid "Multiple choice"
+msgstr ""
+
+#: includes/Fields/Radio.php:49
+msgid "One answer, with every option visible."
+msgstr ""
+
+#: includes/Fields/Select.php:28
+msgid "Dropdown"
+msgstr ""
+
+#: includes/Fields/Select.php:49
+msgid "One answer from a compact dropdown list."
+msgstr ""
+
+#: includes/Fields/Select.php:63
+msgid "Select…"
+msgstr ""
+
+#: includes/Fields/Text.php:28
+msgid "Text"
+msgstr ""
+
+#: includes/Fields/Text.php:49
+msgid "A single line of text, like a name or a company."
+msgstr ""
+
+#: includes/Fields/Text.php:73
+msgid "minLength cannot be greater than maxLength."
+msgstr ""
+
+#: includes/Fields/Text.php:76
+msgid "pattern is not a valid regular expression."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: includes/Fields/Text.php:102
+#, php-format
+msgid "Please enter at least %d characters."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/Fields/Text.php:106
+#, php-format
+msgid "Please enter at most %d characters."
+msgstr ""
+
+#: includes/Fields/Text.php:109
+msgid "Please match the requested format."
+msgstr ""
+
+#: includes/Fields/Textarea.php:28
+msgid "Paragraph"
+msgstr ""
+
+#: includes/Fields/Textarea.php:49
+msgid "Longer answers over several lines."
+msgstr ""
+
+#: includes/Forms/FormPage.php:198
+msgid "Preview of the saved version. Unsaved changes in the builder are not shown."
+msgstr ""
+
+#: includes/Forms/FormPage.php:199
+msgid "Preview. This form is inactive, so submissions are turned off."
+msgstr ""
+
+#: includes/Forms/FormRepository.php:137
+msgid "Status must be \"publish\" or \"draft\"."
+msgstr ""
+
+#: includes/Forms/FormRepository.php:160
+msgid "The form could not be deleted."
+msgstr ""
+
+#. translators: %s: original form title.
+#: includes/Forms/FormRepository.php:175
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: includes/Forms/FormRepository.php:277
+#: includes/Rest/EntriesController.php:370
+#: includes/Rest/FormsController.php:209
+msgid "Form not found."
+msgstr ""
+
+#: includes/Forms/PostType.php:32
+msgid "Forms"
+msgstr ""
+
+#: includes/Forms/PostType.php:33
+#: includes/Privacy/Privacy.php:90
+msgid "Form"
+msgstr ""
+
+#. translators: %s: form name.
+#: includes/Notifications/Mailer.php:38
+#, php-format
+msgid "New entry: %s"
+msgstr ""
+
+#: includes/Privacy/Privacy.php:50
+#: includes/Privacy/Privacy.php:64
+#: includes/Privacy/Privacy.php:112
+msgid "Form entries"
+msgstr ""
+
+#: includes/Privacy/Privacy.php:94
+msgid "Submitted"
+msgstr ""
+
+#: includes/Privacy/Privacy.php:201
+msgid "When you submit a form on this site, we store your answers, the page you sent them from and the date. Depending on the site settings we may also store a one-way hash of your IP address and your browser’s user agent, used only to prevent spam."
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/Privacy/Privacy.php:204
+#, php-format
+msgid "Form entries are deleted automatically after %d days."
+msgstr ""
+
+#: includes/Pro__premium_only/Assets.php:47
+#: includes/Pro__premium_only/Fields/PageBreak.php:87
+msgid "Next"
+msgstr ""
+
+#: includes/Pro__premium_only/Assets.php:48
+#: includes/Pro__premium_only/Fields/PageBreak.php:88
+msgid "Back"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: includes/Pro__premium_only/Assets.php:50
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/Pro__premium_only/Assets.php:51
+msgid "This file type isn’t allowed."
+msgstr ""
+
+#. translators: %s: size limit, e.g. "5 MB".
+#: includes/Pro__premium_only/Assets.php:53
+#, php-format
+msgid "Files can be up to %s."
+msgstr ""
+
+#. translators: %d: maximum number of files.
+#: includes/Pro__premium_only/Assets.php:55
+#, php-format
+msgid "You can attach up to %d files."
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/File.php:90
+msgid "Allow at least one file type."
+msgstr ""
+
+#. translators: %d: maximum number of files.
+#: includes/Pro__premium_only/Fields/File.php:125
+#, php-format
+msgid "You can attach %d file."
+msgid_plural "You can attach up to %d files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Pro__premium_only/Fields/File.php:129
+msgid "The upload didn’t finish. Please try again."
+msgstr ""
+
+#. translators: %d: size limit in MB.
+#: includes/Pro__premium_only/Fields/File.php:133
+#, php-format
+msgid "Files can be up to %d MB."
+msgstr ""
+
+#. translators: %s: allowed extensions.
+#: includes/Pro__premium_only/Fields/File.php:138
+#, php-format
+msgid "Allowed file types: %s."
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/File.php:143
+msgid "This file’s content doesn’t match its type."
+msgstr ""
+
+#. translators: 1: allowed types, 2: size limit in MB.
+#: includes/Pro__premium_only/Fields/File.php:195
+#, php-format
+msgid "%1$s · up to %2$d MB"
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/Nps.php:52
+msgid "Not likely"
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/Nps.php:53
+msgid "Very likely"
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/Nps.php:65
+msgid "Please choose a number from 0 to 10."
+msgstr ""
+
+#: includes/Pro__premium_only/Fields/Rating.php:81
+msgid "Please choose a rating."
+msgstr ""
+
+#. translators: 1: rating, 2: maximum.
+#: includes/Pro__premium_only/Fields/Rating.php:134
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/Pro__premium_only/Uploads.php:259
+msgid "File not found."
+msgstr ""
+
+#: includes/Render/Assets.php:59
+#: includes/Submission/Validator.php:43
+msgid "This field is required."
+msgstr ""
+
+#: includes/Render/Assets.php:62
+msgid "Please check this field."
+msgstr ""
+
+#: includes/Render/Assets.php:63
+msgid "Please fix the highlighted fields."
+msgstr ""
+
+#: includes/Render/Assets.php:64
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/Render/Assets.php:65
+msgid "Sending…"
+msgstr ""
+
+#: includes/Render/FormRenderer.php:44
+msgid "This form does not exist or is inactive. Only admins see this message."
+msgstr ""
+
+#: includes/Render/FormRenderer.php:88
+msgid "There was a problem with your submission. Please check the fields and try again."
+msgstr ""
+
+#: includes/Render/FormRenderer.php:167
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/Rest/EntriesController.php:361
+msgid "Entry not found."
+msgstr ""
+
+#: includes/Rest/SettingsController.php:138
+msgid "Add at least one valid email address in “Send to”."
+msgstr ""
+
+#. translators: %s: email subject.
+#: includes/Rest/SettingsController.php:141
+#, php-format
+msgid "[Test] %s"
+msgstr ""
+
+#: includes/Rest/SettingsController.php:145
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/Rest/SettingsController.php:149
+msgid "Test email from your forms"
+msgstr ""
+
+#: includes/Rest/SettingsController.php:150
+msgid "If you can read this, your site can send form notifications."
+msgstr ""
+
+#: includes/Rest/SettingsController.php:169
+msgid "WordPress couldn’t send the email. An SMTP plugin usually fixes this."
+msgstr ""
+
+#. translators: %s: field label.
+#: includes/Rest/SettingsController.php:247
+#, php-format
+msgid "Sample %s"
+msgstr ""
+
+#: includes/Rest/SubmitController.php:77
+msgid "This form is not available."
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:54
+msgid "Send"
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:80
+msgid "Thanks! Your submission has been received."
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:95
+msgid "The schema must be a JSON object."
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:163
+msgid "fields must be an array."
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:174
+msgid "Each field must be an object."
+msgstr ""
+
+#. translators: %s: field type.
+#: includes/Schema/Sanitizer.php:182
+#, php-format
+msgid "Unknown field type \"%s\"."
+msgstr ""
+
+#. translators: %s: field id.
+#: includes/Schema/Sanitizer.php:190
+#, php-format
+msgid "Duplicate field id \"%s\"."
+msgstr ""
+
+#. translators: %s: field name.
+#: includes/Schema/Sanitizer.php:198
+#, php-format
+msgid "Duplicate field name \"%s\"."
+msgstr ""
+
+#. translators: %s: field id.
+#: includes/Schema/Sanitizer.php:241
+#, php-format
+msgid "Invalid field id \"%s\". Use \"f_\" followed by lowercase letters or digits."
+msgstr ""
+
+#. translators: %s: field name.
+#: includes/Schema/Sanitizer.php:252
+#, php-format
+msgid "Invalid field name \"%s\". Use lowercase letters, digits and underscores, starting with a letter."
+msgstr ""
+
+#. translators: %s: width value.
+#: includes/Schema/Sanitizer.php:262
+#, php-format
+msgid "Invalid width \"%s\". Use 1/1, 1/2, 1/3 or 2/3."
+msgstr ""
+
+#: includes/Schema/Sanitizer.php:332
+msgid "A redirect confirmation needs a valid http(s) URL."
+msgstr ""
+
+#. translators: %s: preset name.
+#: includes/Schema/Sanitizer.php:359
+#, php-format
+msgid "“%s” is a Pro preset. Choose a free preset to update the form, or upgrade to publish with it."
+msgstr ""
+
+#. translators: %s: list of problems.
+#: includes/Schema/Sanitizer.php:408
+#, php-format
+msgid "Invalid form schema: %s"
+msgstr ""
+
+#: includes/Submission/Handler.php:84
+msgid "We couldn’t confirm you’re human. Please try again."
+msgstr ""
+
+#: includes/Templates/Templates.php:24
+msgid "Contact"
+msgstr ""
+
+#: includes/Templates/Templates.php:25
+msgid "Newsletter"
+msgstr ""
+
+#: includes/Templates/Templates.php:26
+msgid "Lead generation"
+msgstr ""
+
+#: includes/Templates/Templates.php:27
+msgid "Quote request"
+msgstr ""
+
+#: includes/Templates/Templates.php:28
+msgid "Survey"
+msgstr ""
+
+#: includes/Templates/Templates.php:29
+msgid "Registration"
+msgstr ""
+
+#: includes/Templates/Templates.php:30
+msgid "Booking"
+msgstr ""
+
+#: blocks/form/src/block.json
+msgctxt "block title"
+msgid "Form"
+msgstr ""
+
+#: blocks/form/src/block.json
+msgctxt "block description"
+msgid "Embed one of your forms."
+msgstr ""
+
+#: blocks/form/src/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: blocks/form/src/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: blocks/form/src/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr ""

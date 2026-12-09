@@ -62,12 +62,24 @@ if ( file_exists( FORMLINE_PLUGIN_DIR . 'vendor/autoload.php' ) ) {
 			if ( 0 !== strpos( $class_name, 'Formline\\' ) ) {
 				return;
 			}
-			$file = FORMLINE_PLUGIN_DIR . 'includes/' . str_replace( '\\', '/', substr( $class_name, 3 ) ) . '.php';
+			$relative = substr( $class_name, strlen( 'Formline\\' ) );
+			// Pro classes live in a folder the free build doesn't ship.
+			if ( 0 === strpos( $relative, 'Pro\\' ) ) {
+				$relative = 'Pro__premium_only\\' . substr( $relative, 4 );
+			}
+			$file = FORMLINE_PLUGIN_DIR . 'includes/' . str_replace( '\\', '/', $relative ) . '.php';
 			if ( is_readable( $file ) ) {
 				require_once $file;
 			}
 		}
 	);
+}
+
+require_once FORMLINE_PLUGIN_DIR . 'includes/freemius.php';
+
+// Pro features. The folder is removed from the free build by the Freemius deployment.
+if ( file_exists( FORMLINE_PLUGIN_DIR . 'includes/Pro__premium_only/Pro.php' ) ) {
+	\Formline\Pro\Pro::boot();
 }
 
 register_activation_hook( __FILE__, array( \Formline\Install\Installer::class, 'activate' ) );

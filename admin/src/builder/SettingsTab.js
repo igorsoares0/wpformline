@@ -16,6 +16,8 @@ import { sendTestEmail } from '../api';
 import { config, shortcode, typeMeta } from '../config';
 import { defaultNotification } from '../schema';
 import { copyText } from '../utils';
+import { applyFilters } from '../extensions';
+import { ProUpsell } from '../components/Pro';
 
 const control = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
 
@@ -307,13 +309,10 @@ function Notifications( { form, dispatch, notify } ) {
 					</>
 				) }
 			</div>
-			<div className="formline-upsell">
-				<span>
-					Add another notification, or send one only when an answer
-					matches
-				</span>
-				<span className="formline-pro">Pro</span>
-			</div>
+			<ProUpsell
+				feature="Multiple notifications"
+				text="Add another notification, or send one only when an answer matches (for example, sales leads to sales@)."
+			/>
 		</>
 	);
 }
@@ -488,10 +487,10 @@ function Behavior( { form, dispatch, globals } ) {
 					) }
 			</div>
 
-			<div className="formline-upsell">
-				<span>Save and continue later</span>
-				<span className="formline-pro">Pro</span>
-			</div>
+			<ProUpsell
+				feature="Save and continue later"
+				text="Let people save a long form and finish it later from a link."
+			/>
 		</>
 	);
 }
@@ -591,6 +590,11 @@ export default function SettingsTab( {
 	notify,
 	goToFields,
 } ) {
+	// Pro swaps in a component that manages several notifications with conditions.
+	const NotificationsSection = applyFilters(
+		'formline.settings.notifications',
+		Notifications
+	);
 	const [ section, setSection ] = useState( 'general' );
 
 	const addConsent = () => {
@@ -640,7 +644,7 @@ export default function SettingsTab( {
 					/>
 				) }
 				{ section === 'notifications' && (
-					<Notifications
+					<NotificationsSection
 						form={ form }
 						dispatch={ dispatch }
 						notify={ notify }

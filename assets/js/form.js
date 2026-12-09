@@ -94,10 +94,19 @@
 		return '';
 	}
 
-	function validateForm( form ) {
-		var wraps = form.querySelectorAll( '[data-formline-field]' );
+	// Fields hidden by conditional logic or on another step are not validated here.
+	function isActive( wrap ) {
+		return ! wrap.closest( '[hidden]' );
+	}
+
+	function validateForm( form, scope ) {
+		var wraps = ( scope || form ).querySelectorAll( '[data-formline-field]' );
 		var first = null;
 		for ( var i = 0; i < wraps.length; i++ ) {
+			if ( ! isActive( wraps[ i ] ) ) {
+				setError( wraps[ i ], '' );
+				continue;
+			}
 			var message = validateWrap( wraps[ i ] );
 			setError( wraps[ i ], message );
 			if ( message && ! first ) {
@@ -253,6 +262,16 @@
 				emit( form, 'formline:error', { formId: form.dataset.formlineId, status: 0, error: error } );
 			} );
 	}
+
+	// Small API for extensions (Formline Pro): conditional logic, steps, uploads.
+	window.formline = {
+		validateForm: validateForm,
+		validateWrap: validateWrap,
+		setError: setError,
+		setNotice: setNotice,
+		focusField: focusField,
+		emit: emit,
+	};
 
 	function onFieldChange( event ) {
 		var wrap = event.target.closest && event.target.closest( '[data-formline-field]' );

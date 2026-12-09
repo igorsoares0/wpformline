@@ -1,0 +1,13 @@
+{
+	"id": "glass",
+	"title": "Glass",
+	"pro": true,
+	"style": {
+		"colors": { "primary": "#3B4CCA", "text": "#1A1A2E", "fieldBg": "rgba(255,255,255,0.6)", "border": "rgba(255,255,255,0.8)" },
+		"radius": 16,
+		"spacing": "comfortable",
+		"fieldStyle": "filled",
+		"button": { "width": "full", "style": "solid" },
+		"container": { "type": "card", "shadow": "md", "padding": 40 }
+	}
+}

@@ -222,6 +222,12 @@ export function reducer( state, action ) {
 					: 'style:' + JSON.stringify( Object.keys( action.style ) )
 			);
 
+		case 'SET_NOTIFICATIONS':
+			return commit( state, ( form ) => ( {
+				...form,
+				schema: { ...form.schema, notifications: action.notifications },
+			} ) );
+
 		case 'UPDATE_NOTIFICATION':
 			return commit(
 				state,

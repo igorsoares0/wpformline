@@ -8,6 +8,7 @@
 namespace Formline\Admin;
 
 use Formline\Install\Installer;
+use Formline\Plan;
 use Formline\Plugin;
 use Formline\Render\Shortcode;
 
@@ -121,10 +122,50 @@ final class AdminPage {
 		// The canvas previews forms with the same stylesheet the site uses.
 		wp_enqueue_style( 'formline-form', FORMLINE_PLUGIN_URL . 'assets/css/form.css', array(), FORMLINE_VERSION );
 		wp_enqueue_style( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.css', array( 'wp-components', 'formline-form' ), $asset['version'] );
-		wp_enqueue_script( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.js', $asset['dependencies'], $asset['version'], true );
+		$deps = $asset['dependencies'];
+
+		// Pro's admin bundle registers its UI on the app's extension points, so it loads first.
+		$pro_asset = FORMLINE_PLUGIN_DIR . 'build/pro__premium_only/index.asset.php';
+		if ( Plan::is_pro() && file_exists( $pro_asset ) ) {
+			$pro = require $pro_asset;
+			wp_enqueue_style( 'formline-admin-pro', FORMLINE_PLUGIN_URL . 'build/pro__premium_only/index.css', array(), $pro['version'] );
+			wp_register_script( 'formline-admin-pro', FORMLINE_PLUGIN_URL . 'build/pro__premium_only/index.js', $pro['dependencies'], $pro['version'], true );
+			$deps[] = 'formline-admin-pro';
+			// The canvas previews Pro field displays with the same stylesheet as the site.
+			wp_enqueue_style( 'formline-form-pro', FORMLINE_PLUGIN_URL . 'assets/css/form-pro__premium_only.css', array( 'formline-form' ), FORMLINE_VERSION );
+		}
+
+		wp_enqueue_script( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.js', $deps, $asset['version'], true );
 		wp_set_script_translations( 'formline-admin', 'formline', FORMLINE_PLUGIN_DIR . 'languages' );
 
 		wp_add_inline_script( 'formline-admin', 'window.formlineAdmin=' . wp_json_encode( self::app_data( $screen ) ) . ';', 'before' );
+	}
+
+	/**
+	 * Pro field types shown locked in the free picker (names and descriptions only, no code).
+	 *
+	 * @return array<int, array<string, string>>
+	 */
+	private static function pro_teasers() {
+		$teasers = array(
+			array( 'file', __( 'File upload', 'formline' ), '↥', __( 'Let people attach files, with type and size limits.', 'formline' ) ),
+			array( 'page_break', __( 'Page break', 'formline' ), '⤓', __( 'Split a long form into steps with a progress bar.', 'formline' ) ),
+			array( 'rating', __( 'Rating', 'formline' ), '★', __( 'Stars or emoji, from 1 to 5.', 'formline' ) ),
+			array( 'nps', __( 'NPS', 'formline' ), '0–10', __( 'How likely are you to recommend us, from 0 to 10.', 'formline' ) ),
+			array( 'calculation', __( 'Calculation', 'formline' ), '∑', __( 'Totals and quotes computed from other answers.', 'formline' ) ),
+			array( 'payment', __( 'Payment', 'formline' ), '$', __( 'Take a payment with Stripe when the form is sent.', 'formline' ) ),
+		);
+		return array_map(
+			static function ( $t ) {
+				return array(
+					'type'        => $t[0],
+					'title'       => $t[1],
+					'glyph'       => $t[2],
+					'description' => $t[3],
+				);
+			},
+			$teasers
+		);
 	}
 
 	/**
@@ -150,6 +191,9 @@ final class AdminPage {
 			'shortcodeTag'    => Shortcode::TAG,
 			'fieldTypes'      => $types,
 			'siteName'        => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+			'isPro'           => Plan::is_pro(),
+			'upgradeUrl'      => Plan::upgrade_url(),
+			'proTeasers'      => Plan::is_pro() ? array() : self::pro_teasers(),
 		);
 	}
 }

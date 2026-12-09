@@ -107,6 +107,18 @@ final class NotificationRunner {
 			if ( empty( $notification['enabled'] ) ) {
 				continue;
 			}
+
+			/**
+			 * Filters whether a notification goes out for this entry (e.g. conditional notifications).
+			 *
+			 * @param bool                 $send         Default true.
+			 * @param array<string, mixed> $notification Notification from the schema.
+			 * @param array<string, mixed> $entry        `{ id, values }`.
+			 * @param Schema               $form         Form schema.
+			 */
+			if ( ! apply_filters( 'formline_send_notification', true, $notification, $entry, $schema ) ) {
+				continue;
+			}
 			$args = Mailer::build( $notification, $context );
 			if ( null === $args ) {
 				$ok = false;

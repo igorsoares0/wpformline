@@ -2,6 +2,7 @@
  * Field picker: search + grouped two-column list + preview. Types come from the server's
  * field registry (window.formlineAdmin.fieldTypes), never from a copy kept in the front end.
  */
+import { Button } from '@wordpress/components';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { Icon, search as searchIcon } from '@wordpress/icons';
 
@@ -30,7 +31,13 @@ export default function FieldPicker( { onClose, onInsert, anchorLabel } ) {
 
 	const results = useMemo( () => {
 		const q = query.trim().toLowerCase();
-		return config.fieldTypes.filter(
+		// Locked Pro teasers (free plugin only) come from the server too; they can't be inserted.
+		const teasers = config.proTeasers.map( ( teaser ) => ( {
+			...teaser,
+			group: 'more',
+			locked: true,
+		} ) );
+		return [ ...config.fieldTypes, ...teasers ].filter(
 			( meta ) =>
 				! q ||
 				meta.title.toLowerCase().includes( q ) ||
@@ -77,7 +84,9 @@ export default function FieldPicker( { onClose, onInsert, anchorLabel } ) {
 			);
 		} else if ( event.key === 'Enter' && current ) {
 			event.preventDefault();
-			onInsert( current );
+			if ( ! current.locked ) {
+				onInsert( current );
+			}
 		} else if ( event.key === 'Escape' ) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -180,13 +189,24 @@ export default function FieldPicker( { onClose, onInsert, anchorLabel } ) {
 														e.preventDefault()
 													}
 													onClick={ () =>
-														onInsert( meta )
+														meta.locked
+															? setActive(
+																	ordered.indexOf(
+																		meta
+																	)
+																)
+															: onInsert( meta )
 													}
 												>
 													<Glyph dark={ isActive }>
 														{ meta.glyph }
 													</Glyph>
 													<span>{ meta.title }</span>
+													{ meta.locked && (
+														<span className="formline-pro">
+															Pro
+														</span>
+													) }
 												</div>
 											);
 										} ) }
@@ -207,20 +227,43 @@ export default function FieldPicker( { onClose, onInsert, anchorLabel } ) {
 								<p className="formline-picker__preview-text">
 									{ current.description }
 								</p>
-								<div className="formline-picker__sample formline-form-wrap">
-									<FieldPreview
-										field={ {
-											...createField( current, [] ),
-											width: '1/1',
-										} }
-									/>
-								</div>
-								<p className="formline-picker__hint">
-									Press <kbd>↵</kbd>{ ' ' }
-									{ anchorLabel
-										? `to insert below “${ anchorLabel }”`
-										: 'to add it at the end' }
-								</p>
+								{ current.locked ? (
+									<div className="formline-picker__locked">
+										<p>
+											Included in every paid plan, from
+											Starter.
+										</p>
+										<Button
+											variant="primary"
+											size="compact"
+											href={ config.upgradeUrl }
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											See plans
+										</Button>
+									</div>
+								) : (
+									<>
+										<div className="formline-picker__sample formline-form-wrap">
+											<FieldPreview
+												field={ {
+													...createField(
+														current,
+														[]
+													),
+													width: '1/1',
+												} }
+											/>
+										</div>
+										<p className="formline-picker__hint">
+											Press <kbd>↵</kbd>{ ' ' }
+											{ anchorLabel
+												? `to insert below “${ anchorLabel }”`
+												: 'to add it at the end' }
+										</p>
+									</>
+								) }
 							</>
 						) }
 					</div>

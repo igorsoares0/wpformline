@@ -268,6 +268,11 @@
 	margin-top: var(--formline-gap);
 }
 
+/* Anything marked hidden (conditional logic, other steps) stays hidden, whatever its display. */
+:where(.formline-form-wrap) [hidden] {
+	display: none !important;
+}
+
 /* Honeypot: visually removed but still in the DOM for bots. */
 .formline-hp {
 	position: absolute !important;

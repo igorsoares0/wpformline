@@ -434,6 +434,7 @@ export default function Builder( { formId } ) {
 						{ tab === 'fields' && selected && (
 							<PropertiesPanel
 								key={ selected.id }
+								schema={ state.form.schema }
 								field={ selected }
 								meta={ typeMeta( selected.type ) }
 								errors={ fieldErrors[ selected.id ] }

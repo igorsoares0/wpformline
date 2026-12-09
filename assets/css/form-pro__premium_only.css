@@ -1,0 +1,285 @@
+/* Formline Pro, front end. Same rules as the core stylesheet: :where() and --formline-* variables. */
+
+/* Steps -------------------------------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-page-break) { display: none; }
+
+:where(.formline-form-wrap) :where(.formline-progress) { margin-bottom: var(--formline-gap); }
+
+:where(.formline-form-wrap) :where(.formline-progress__track) {
+	height: 6px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--formline-primary) 15%, transparent);
+	border-radius: 99px;
+}
+
+:where(.formline-form-wrap) :where(.formline-progress__track > span) {
+	display: block;
+	height: 100%;
+	background: var(--formline-primary);
+	border-radius: inherit;
+	transition: width 0.25s ease;
+}
+
+:where(.formline-form-wrap) :where(.formline-progress__list) {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.formline-progress--steps) :where(.formline-progress__list li) {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	font-size: 0.8em;
+	font-weight: 600;
+	color: var(--formline-muted);
+	border: 1.5px solid var(--formline-border);
+	border-radius: 50%;
+}
+
+:where(.formline-progress--steps) :where(.formline-progress__list li.is-current, .formline-progress__list li.is-done) {
+	color: var(--formline-primary-contrast);
+	background: var(--formline-primary);
+	border-color: var(--formline-primary);
+}
+
+:where(.formline-progress--dots) :where(.formline-progress__list li) {
+	width: 8px;
+	height: 8px;
+	background: var(--formline-border);
+	border-radius: 50%;
+}
+
+:where(.formline-progress--dots) :where(.formline-progress__list li.is-current, .formline-progress__list li.is-done) {
+	background: var(--formline-primary);
+}
+
+:where(.formline-form-wrap) :where(.formline-progress__text) {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+	color: var(--formline-muted);
+}
+
+:where(.formline-form-wrap) :where(.formline-actions) {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+}
+
+:where(.formline-form-wrap) :where(.formline-back) {
+	padding: 0.7em 1.2em;
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--formline-border);
+	border-radius: var(--formline-radius);
+	cursor: pointer;
+}
+
+:where(.formline-form-wrap) :where(.formline-back[hidden]) { display: none; }
+
+/* Option cards and toggles ----------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-choices--cards) {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 0.75em;
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--cards) > :where(legend) { grid-column: 1 / -1; }
+
+:where(.formline-form-wrap) :where(.formline-choices--cards .formline-choice) {
+	position: relative;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5em;
+	padding: 1em;
+	background: var(--formline-field-bg);
+	border: 1.5px solid var(--formline-border);
+	border-radius: var(--formline-radius);
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--cards .formline-choice:has(input:checked)) {
+	border-color: var(--formline-primary);
+	box-shadow: 0 0 0 1px var(--formline-primary);
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--cards .formline-choice-input) {
+	position: absolute;
+	top: 0.75em;
+	right: 0.75em;
+}
+
+:where(.formline-form-wrap) :where(.formline-choice__icon) { color: var(--formline-primary); width: 24px; height: 24px; }
+
+:where(.formline-form-wrap) :where(.formline-choice__image) {
+	width: 100%;
+	height: 90px;
+	object-fit: cover;
+	border-radius: calc(var(--formline-radius) - 2px);
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--toggle .formline-choice-input) {
+	appearance: none;
+	position: relative;
+	flex: none;
+	width: 40px;
+	height: 22px;
+	background: var(--formline-border);
+	border-radius: 99px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--toggle .formline-choice-input)::after {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	content: "";
+	transition: transform 0.15s ease;
+}
+
+:where(.formline-form-wrap) :where(.formline-choices--toggle .formline-choice-input:checked) { background: var(--formline-primary); }
+
+:where(.formline-form-wrap) :where(.formline-choices--toggle .formline-choice-input:checked)::after { transform: translateX(18px); }
+
+/* Rating and NPS ------------------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-rating, .formline-nps) { margin: 0; padding: 0; border: 0; }
+
+:where(.formline-form-wrap) :where(.formline-rating__options) {
+	display: inline-flex;
+	flex-direction: row-reverse;
+	gap: 0.25em;
+}
+
+:where(.formline-form-wrap) :where(.formline-rating__option, .formline-nps__option) { cursor: pointer; }
+
+:where(.formline-form-wrap) :where(.formline-rating__input, .formline-nps__input) {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+:where(.formline-form-wrap) :where(.formline-rating__symbol) {
+	font-size: 1.75em;
+	line-height: 1;
+	color: color-mix(in srgb, currentColor 18%, transparent);
+	transition: transform 0.1s ease, color 0.1s ease;
+}
+
+/* Stars light up to the chosen one (row-reverse lets "~" reach the lower stars). */
+:where(.formline-rating--stars) :where(.formline-rating__option:hover .formline-rating__symbol, .formline-rating__option:hover ~ .formline-rating__option .formline-rating__symbol, .formline-rating__option:has(input:checked) .formline-rating__symbol, .formline-rating__option:has(input:checked) ~ .formline-rating__option .formline-rating__symbol) {
+	color: var(--formline-primary);
+}
+
+:where(.formline-rating--emoji) :where(.formline-rating__options) { flex-direction: row; }
+
+:where(.formline-rating--emoji) :where(.formline-rating__symbol) { filter: grayscale(1); opacity: 0.6; }
+
+:where(.formline-rating--emoji) :where(.formline-rating__option:hover .formline-rating__symbol, .formline-rating__option:has(input:checked) .formline-rating__symbol) {
+	filter: none;
+	opacity: 1;
+	transform: scale(1.15);
+}
+
+:where(.formline-form-wrap) :where(.formline-rating__option:has(input:focus-visible), .formline-nps__option:has(input:focus-visible)) {
+	outline: 2px solid var(--formline-primary);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+:where(.formline-form-wrap) :where(.formline-nps__options) {
+	display: grid;
+	grid-template-columns: repeat(11, minmax(0, 1fr));
+	gap: 4px;
+}
+
+:where(.formline-form-wrap) :where(.formline-nps__option span) {
+	display: grid;
+	place-items: center;
+	height: 40px;
+	font-weight: 600;
+	background: var(--formline-field-bg);
+	border: 1px solid var(--formline-border);
+	border-radius: calc(var(--formline-radius) / 2 + 2px);
+}
+
+:where(.formline-form-wrap) :where(.formline-nps__option:has(input:checked) span) {
+	color: var(--formline-primary-contrast);
+	background: var(--formline-primary);
+	border-color: var(--formline-primary);
+}
+
+:where(.formline-form-wrap) :where(.formline-nps__labels) {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.4em;
+	font-size: 0.8em;
+	color: var(--formline-muted);
+}
+
+/* Icon inside an input ----------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-input-icon) { position: relative; display: block; }
+
+:where(.formline-form-wrap) :where(.formline-input-icon__svg) {
+	position: absolute;
+	top: 50%;
+	left: 0.75em;
+	color: var(--formline-muted);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+:where(.formline-form-wrap) :where(.formline-input-icon .formline-input) { padding-left: 2.6em; }
+
+/* Files ---------------------------------------------------------------------------------- */
+:where(.formline-form-wrap) :where(.formline-file__hint) { margin: 0; font-size: 0.8em; color: var(--formline-muted); }
+
+/* Split and background layouts ------------------------------------------------------------ */
+:where(.formline-split) {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	overflow: hidden;
+	border-radius: calc(var(--formline-radius, 6px) + 6px);
+}
+
+:where(.formline-split--right) :where(.formline-split__media) { order: 2; }
+
+:where(.formline-split__media) { min-height: 260px; }
+
+:where(.formline-layout__img) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+:where(.formline-split__form) { align-self: center; }
+
+:where(.formline-bg) {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: clamp(24px, 6vw, 72px) 16px;
+	overflow: hidden;
+	border-radius: 16px;
+}
+
+:where(.formline-bg__media) { position: absolute; inset: 0; }
+
+:where(.formline-bg__overlay) { position: absolute; inset: 0; background: #000; }
+
+:where(.formline-bg__form) { position: relative; width: 100%; max-width: 640px; }
+
+@media (max-width: 700px) {
+	:where(.formline-split) { grid-template-columns: 1fr; }
+	:where(.formline-split--right) :where(.formline-split__media) { order: 0; }
+	:where(.formline-split__media) { min-height: 180px; }
+	:where(.formline-form-wrap) :where(.formline-nps__options) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

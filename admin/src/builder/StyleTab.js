@@ -6,6 +6,8 @@ import { Button, ColorPalette, RangeControl } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 
 import Section from '../components/Section';
+import { config } from '../config';
+import { applyFilters } from '../extensions';
 import { cssVars, hasOverrides, resolveStyle, styleClasses } from '../style';
 
 const SWATCHES = [
@@ -112,6 +114,15 @@ export default function StyleTab( { style = {}, presets, dispatch } ) {
 					</div>
 				</div>
 
+				{ ! config.isPro &&
+					( presets.find( ( p ) => p.id === resolved.preset ) || {} )
+						.pro && (
+						<p className="formline-warn-box">
+							You’re previewing a Pro preset. Pick a free preset
+							to update the form, or upgrade to publish with it.
+						</p>
+					) }
+
 				{ pending && (
 					<div className="formline-warn-box" role="alert">
 						<p>
@@ -202,13 +213,21 @@ export default function StyleTab( { style = {}, presets, dispatch } ) {
 				</p>
 			</Section>
 
-			<Section title="Field style, spacing, button and container" pro>
-				<p className="formline-help">
-					Filled, outline or underline fields, spacing, button width
-					and style, and split or background layouts. Included in
-					every paid plan, from Starter.
-				</p>
-			</Section>
+			{ applyFilters(
+				'formline.style.sections',
+				<Section
+					title="Field style, spacing, button and container"
+					pro
+					proText="Filled, outline or underline fields, spacing, button width and style, and split or background-image layouts."
+				>
+					<p className="formline-help">
+						Filled, outline or underline fields, spacing, button
+						width and style, and split or background layouts.
+						Included in every paid plan, from Starter.
+					</p>
+				</Section>,
+				{ style, resolved, update, dispatch, presets }
+			) }
 		</div>
 	);
 }

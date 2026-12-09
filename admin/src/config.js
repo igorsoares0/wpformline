@@ -14,6 +14,9 @@ export const config = {
 	shortcodeTag: data.shortcodeTag || 'formline',
 	fieldTypes: Array.isArray( data.fieldTypes ) ? data.fieldTypes : [],
 	siteName: data.siteName || '',
+	isPro: !! data.isPro,
+	upgradeUrl: data.upgradeUrl || '',
+	proTeasers: Array.isArray( data.proTeasers ) ? data.proTeasers : [],
 };
 
 /**
