@@ -190,6 +190,25 @@ class StylePackTest extends ProTestCase {
 		$this->assertSame( 'default', $saved['shape'] );
 	}
 
+	public function test_own_page_follows_the_form() {
+		$split               = Style::resolve(
+			array(
+				'colors'    => array( 'background' => '#000000' ),
+				'container' => array(
+					'type'  => 'split',
+					'image' => array( 'url' => 'https://example.com/a.jpg' ),
+				),
+			)
+		);
+		list( $class, $css ) = \Formline\Forms\FormPage::page_look( $split );
+		$this->assertSame( 'formline-form-page formline-form-page--full formline-form-page--split', $class );
+		$this->assertSame( '--formline-page-bg:#000000', $css );
+
+		list( $class, $css ) = \Formline\Forms\FormPage::page_look( Style::resolve( array( 'container' => array( 'type' => 'split' ) ) ) );
+		$this->assertSame( 'formline-form-page', $class, 'No image, no full-screen layout' );
+		$this->assertSame( '', $css );
+	}
+
 	public function test_lead_templates_create_working_forms() {
 		$templates = Templates::all();
 		foreach ( array( 'lead-magnet-guide', 'meal-plan', 'discount-split', 'newsletter-split' ) as $id ) {

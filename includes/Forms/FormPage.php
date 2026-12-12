@@ -174,13 +174,33 @@ final class FormPage {
 	}
 
 	/**
+	 * The page follows the form: its background color fills the page, and layouts with an image
+	 * (split, background) go edge to edge.
+	 *
+	 * @param array<string, mixed> $style Resolved style.
+	 * @return array{0: string, 1: string} Body class and inline style.
+	 */
+	public static function page_look( array $style ) {
+		$classes   = array( 'formline-form-page' );
+		$container = isset( $style['container'] ) ? $style['container'] : array();
+		$type      = isset( $container['type'] ) ? (string) $container['type'] : 'none';
+		if ( in_array( $type, array( 'split', 'background' ), true ) && ! empty( $container['image'] ) ) {
+			$classes[] = 'formline-form-page--full';
+			$classes[] = 'formline-form-page--' . $type;
+		}
+		$surface = isset( $style['colors']['background'] ) ? (string) $style['colors']['background'] : '';
+		return array( implode( ' ', $classes ), '' !== $surface ? '--formline-page-bg:' . $surface : '' );
+	}
+
+	/**
 	 * Prints the page.
 	 *
 	 * @param bool $preview Whether this is an admin preview.
 	 * @return void
 	 */
 	private static function render( $preview ) {
-		$schema = self::$schema;
+		$schema                          = self::$schema;
+		list( $body_class, $body_style ) = self::page_look( $schema->style() );
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -189,7 +209,7 @@ final class FormPage {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 		<?php wp_head(); ?>
 </head>
-<body class="formline-form-page">
+<body class="<?php echo esc_attr( $body_class ); ?>"<?php echo '' !== $body_style ? ' style="' . esc_attr( $body_style ) . '"' : ''; ?>>
 		<?php if ( $preview ) : ?>
 <div class="formline-preview-bar" role="status">
 			<?php

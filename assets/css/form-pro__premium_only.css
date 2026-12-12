@@ -292,6 +292,36 @@
 
 :where(.formline-bg__form) { position: relative; width: 100%; max-width: 640px; }
 
+/* Own page (/form/{slug}/): split and background layouts fill the screen. */
+.formline-form-page--full :where(.formline-split, .formline-bg) {
+	box-sizing: border-box;
+	min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+	border-radius: 0;
+}
+
+.formline-form-page--split :where(.formline-split__form) {
+	display: grid;
+	align-items: center;
+	padding: clamp(24px, 5vw, 72px);
+}
+
+.formline-form-page--split :where(.formline-split__form > *) {
+	width: 100%;
+	max-width: 560px;
+	margin-inline: auto;
+}
+
+.formline-form-page--split :where(.formline-split--inset .formline-layout__img) { border-radius: var(--formline-radius); }
+
+/* The image fills its half without stretching the page past the screen. */
+.formline-form-page--split :where(.formline-split__media) { position: relative; min-height: 40vh; }
+
+.formline-form-page--split :where(.formline-split__media .formline-layout__img) {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+}
+
 @media (max-width: 700px) {
 	:where(.formline-split) { grid-template-columns: 1fr; }
 	:where(.formline-split--right) :where(.formline-split__media) { order: 0; }
