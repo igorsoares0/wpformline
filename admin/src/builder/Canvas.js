@@ -40,10 +40,23 @@ import { cssVars, styleClasses } from '../style';
 import { applyFilters } from '../extensions';
 
 const DEVICES = {
-	desktop: { label: 'Desktop', width: 720 },
-	tablet: { label: 'Tablet', width: 560 },
-	mobile: { label: 'Mobile', width: 380 },
+	desktop: { label: 'Desktop', width: 720, wide: 1080 },
+	tablet: { label: 'Tablet', width: 560, wide: 768 },
+	mobile: { label: 'Mobile', width: 380, wide: 380 },
 };
+
+/**
+ * Split and background-image layouts are meant to be wide (landing pages, the form's own page),
+ * so the canvas gives them room and drops the sheet around them.
+ *
+ * @param {Object} style Resolved style.
+ * @return {boolean} Whether the form uses a wide layout.
+ */
+const isWideLayout = ( style ) =>
+	!! style &&
+	!! style.container &&
+	[ 'split', 'background' ].includes( style.container.type ) &&
+	!! ( style.container.image && style.container.image.url );
 
 function SortableField( {
 	field,
@@ -233,7 +246,16 @@ export default function Canvas( {
 	onDelete,
 	onMoved,
 } ) {
+	const wide = isWideLayout( style );
+	// Forms that bring their own panel (card, background color, split) don't need the sheet too.
+	const bare =
+		wide ||
+		( !! style &&
+			( ( style.container && style.container.type === 'card' ) ||
+				!! ( style.colors && style.colors.background ) ) );
+
 	const [ device, setDevice ] = useState( 'desktop' );
+	const sheetWidth = DEVICES[ device ][ wide ? 'wide' : 'width' ];
 	const [ activeId, setActiveId ] = useState( null );
 	const [ overId, setOverId ] = useState( null );
 	const [ justDropped, setJustDropped ] = useState( null );
@@ -316,7 +338,7 @@ export default function Canvas( {
 		>
 			<div
 				className="formline-canvas__bar"
-				style={ { maxWidth: DEVICES[ device ].width } }
+				style={ { maxWidth: sheetWidth } }
 			>
 				<span className="formline-mono formline-muted">
 					{ style && style.font && style.font.family !== 'inherit'
@@ -367,8 +389,8 @@ export default function Canvas( {
 			{ /* Same as above: background click deselects, Esc does it from the keyboard. */ }
 			{ /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */ }
 			<div
-				className={ `formline-sheet formline-device-${ device }` }
-				style={ { maxWidth: DEVICES[ device ].width, ...siteTypeVars } }
+				className={ `formline-sheet formline-device-${ device }${ bare ? ' is-bare' : '' }` }
+				style={ { maxWidth: sheetWidth, ...siteTypeVars } }
 				onClick={ ( e ) =>
 					e.target === e.currentTarget &&
 					dispatch( { type: 'SELECT', id: null } )

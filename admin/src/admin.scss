@@ -724,6 +724,13 @@ body.formline-is-builder {
 	&.formline-device-mobile {
 		padding: 32px 20px;
 	}
+
+	// Forms with their own panel (card, background color, split): no sheet around them.
+	&.is-bare {
+		padding: 0;
+		background: none;
+		box-shadow: none;
+	}
 }
 
 // wp-admin styles form controls globally; restore the front-end look inside the preview.
