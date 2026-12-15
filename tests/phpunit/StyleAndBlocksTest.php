@@ -124,9 +124,12 @@ class StyleAndBlocksTest extends TestCase {
 		$this->assertArrayHasKey( 'feedback', $templates );
 
 		foreach ( $templates as $id => $template ) {
+			$this->assertArrayHasKey( $template['category'], Templates::categories(), $id );
+			if ( ! empty( $template['pro'] ) ) {
+				continue; // Pro templates may use Pro field types; tests/phpunit/Pro covers them.
+			}
 			$clean = ( new Sanitizer() )->sanitize( $template['schema'] );
 			$this->assertIsArray( $clean, $id . ': ' . ( is_wp_error( $clean ) ? $clean->get_error_message() : '' ) );
-			$this->assertArrayHasKey( $template['category'], Templates::categories(), $id );
 		}
 	}
 }

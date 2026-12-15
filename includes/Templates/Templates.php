@@ -21,13 +21,14 @@ final class Templates {
 	 */
 	public static function categories() {
 		return array(
-			'contact'      => __( 'Contact', 'formline' ),
-			'newsletter'   => __( 'Newsletter', 'formline' ),
-			'lead'         => __( 'Lead generation', 'formline' ),
-			'quote'        => __( 'Quote request', 'formline' ),
-			'survey'       => __( 'Survey', 'formline' ),
-			'registration' => __( 'Registration', 'formline' ),
-			'booking'      => __( 'Booking', 'formline' ),
+			'contact'        => __( 'Contact', 'formline' ),
+			'newsletter'     => __( 'Newsletter', 'formline' ),
+			'lead'           => __( 'Lead generation', 'formline' ),
+			'quote'          => __( 'Quote request', 'formline' ),
+			'survey'         => __( 'Survey', 'formline' ),
+			'registration'   => __( 'Registration', 'formline' ),
+			'booking'        => __( 'Booking', 'formline' ),
+			'conversational' => __( 'Conversational', 'formline' ),
 		);
 	}
 

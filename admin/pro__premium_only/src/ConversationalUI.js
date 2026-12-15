@@ -464,3 +464,163 @@ export function ConversationalFieldSections( { field, schema, update } ) {
 		</>
 	);
 }
+
+/**
+ * Right-hand panel for the welcome screen or an ending, when one is selected in the screens column.
+ *
+ * @param {Object}   props
+ * @param {string}   props.selectedId Selected screen id ("welcome" or an ending id).
+ * @param {Object}   props.schema     Draft schema.
+ * @param {Function} props.dispatch   Reducer dispatch.
+ * @return {Element|null} Panel, or null when the selection isn't a screen.
+ */
+export function ScreenPanel( { selectedId, schema, dispatch } ) {
+	const endings = schema.endings || [];
+	if ( selectedId === 'welcome' ) {
+		const welcome = schema.welcome || {
+			enabled: false,
+			title: '',
+			text: '',
+			button: 'Start',
+		};
+		const set = ( patch ) =>
+			dispatch( {
+				type: 'UPDATE_SCHEMA',
+				patch: { welcome: { ...welcome, ...patch } },
+			} );
+		return (
+			<div className="formline-panel__inner">
+				<div className="formline-panel__header">
+					<div className="formline-panel__heading">
+						<p className="formline-t-heading">Welcome screen</p>
+						<p className="formline-mono formline-muted">
+							before the first question
+						</p>
+					</div>
+				</div>
+				<div className="formline-panel__basic">
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label="Show a welcome screen"
+						help="The first thing visitors see, before the questions."
+						checked={ !! welcome.enabled }
+						onChange={ ( enabled ) => set( { enabled } ) }
+					/>
+					{ welcome.enabled && (
+						<>
+							<TextControl
+								{ ...control }
+								label="Title"
+								value={ welcome.title }
+								onChange={ ( title ) => set( { title } ) }
+							/>
+							<TextareaControl
+								__nextHasNoMarginBottom
+								label="Text"
+								rows={ 3 }
+								value={ welcome.text }
+								onChange={ ( text ) => set( { text } ) }
+							/>
+							<TextControl
+								{ ...control }
+								label="Button"
+								value={ welcome.button }
+								onChange={ ( button ) => set( { button } ) }
+							/>
+						</>
+					) }
+				</div>
+			</div>
+		);
+	}
+
+	const index = endings.findIndex( ( e ) => e.id === selectedId );
+	if ( index === -1 ) {
+		return null;
+	}
+	const ending = endings[ index ];
+	const setEnding = ( patch ) =>
+		dispatch( {
+			type: 'UPDATE_SCHEMA',
+			patch: {
+				endings: endings.map( ( e, i ) =>
+					i === index ? { ...e, ...patch } : e
+				),
+			},
+		} );
+	const jumps = ( schema.fields || [] ).reduce(
+		( count, field ) =>
+			count +
+			( field.logic || [] ).filter( ( rule ) => rule.goTo === ending.id )
+				.length,
+		0
+	);
+	let reached = 'Shown when no jump rule sends people elsewhere.';
+	if ( index > 0 ) {
+		reached = jumps
+			? `Reached by ${ jumps } jump rule${ jumps > 1 ? 's' : '' }.`
+			: 'No jump rule leads here yet. Add one in “After this question” on a question.';
+	}
+	return (
+		<div className="formline-panel__inner">
+			<div className="formline-panel__header">
+				<div className="formline-panel__heading">
+					<p className="formline-t-heading">
+						{ index === 0
+							? 'Default ending'
+							: `Ending ${ index + 1 }` }
+					</p>
+					<p className="formline-mono formline-muted">
+						{ ending.id }
+					</p>
+				</div>
+				{ endings.length > 1 && (
+					<Button
+						variant="tertiary"
+						size="compact"
+						isDestructive
+						onClick={ () => {
+							dispatch( {
+								type: 'UPDATE_SCHEMA',
+								patch: {
+									endings: endings.filter(
+										( e, i ) => i !== index
+									),
+								},
+							} );
+							dispatch( { type: 'SELECT', id: null } );
+						} }
+					>
+						Remove
+					</Button>
+				) }
+			</div>
+			<div className="formline-panel__basic">
+				<p className="formline-help">{ reached }</p>
+				<TextControl
+					{ ...control }
+					label="Title"
+					help="Answers work, e.g. Thanks, {field:full_name}!"
+					value={ ending.title }
+					onChange={ ( title ) => setEnding( { title } ) }
+				/>
+				<TextareaControl
+					__nextHasNoMarginBottom
+					label="Text"
+					rows={ 3 }
+					value={ ending.text }
+					onChange={ ( text ) => setEnding( { text } ) }
+				/>
+				<TextControl
+					{ ...control }
+					className="formline-mono-input"
+					type="url"
+					label="Then go to (optional)"
+					placeholder="https://"
+					value={ ending.redirectUrl || '' }
+					onChange={ ( redirectUrl ) => setEnding( { redirectUrl } ) }
+				/>
+			</div>
+		</div>
+	);
+}

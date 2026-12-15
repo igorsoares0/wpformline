@@ -213,7 +213,7 @@ const SITE_TYPE_VARS = {
 };
 
 // The site's typography (theme global styles) as CSS variables for the sheet.
-const siteTypeVars = Object.fromEntries(
+export const siteTypeVars = Object.fromEntries(
 	Object.entries( config.siteType || {} )
 		.filter( ( [ key ] ) => SITE_TYPE_VARS[ key ] )
 		.map( ( [ key, value ] ) => [ SITE_TYPE_VARS[ key ], value ] )

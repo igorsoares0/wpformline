@@ -2161,6 +2161,52 @@ body.formline-is-builder {
 		}
 	}
 
+	// Conversational templates: their welcome screen, full bleed.
+	&__conv {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		justify-content: center;
+		height: 100%;
+		padding: 28px 24px;
+		font-family: var(--formline-font, inherit);
+		color: var(--formline-text, inherit);
+		background: var(--formline-surface, #fbfaf8);
+		border-radius: 0;
+		pointer-events: none;
+
+		.formline-submit {
+			align-self: flex-start;
+			padding: 6px 14px;
+			font-size: 12px;
+		}
+	}
+
+	&__conv-bar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 35%;
+		height: 3px;
+		background: var(--formline-primary);
+	}
+
+	&__conv-title {
+		margin: 0;
+		font-family: var(--formline-heading-font, inherit);
+		font-size: 22px;
+		font-weight: var(--formline-heading-weight, 600);
+		line-height: 1.15;
+		color: var(--formline-heading-color, inherit);
+	}
+
+	&__conv-text {
+		margin: 0;
+		font-size: 12px;
+		opacity: 0.75;
+	}
+
 	&__split {
 		display: grid;
 		grid-template-columns: 38% minmax(0, 1fr);

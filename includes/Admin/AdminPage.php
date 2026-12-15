@@ -133,12 +133,20 @@ final class AdminPage {
 			$deps[] = 'formline-admin-pro';
 			// The canvas previews Pro field displays with the same stylesheet as the site.
 			wp_enqueue_style( 'formline-form-pro', FORMLINE_PLUGIN_URL . 'assets/css/form-pro__premium_only.css', array( 'formline-form' ), FORMLINE_VERSION );
+			// …and previews conversational forms screen by screen with the site's stylesheet.
+			wp_enqueue_style( 'formline-conversational', FORMLINE_PLUGIN_URL . 'assets/css/conversational__premium_only.css', array( 'formline-form' ), FORMLINE_VERSION );
 		}
 
 		wp_enqueue_script( 'formline-admin', FORMLINE_PLUGIN_URL . 'build/admin/index.js', $deps, $asset['version'], true );
 		wp_set_script_translations( 'formline-admin', 'formline', FORMLINE_PLUGIN_DIR . 'languages' );
 
-		wp_add_inline_script( 'formline-admin', 'window.formlineAdmin=' . wp_json_encode( self::app_data( $screen ) ) . ';', 'before' );
+		// Printed before the first script that loads (Pro's bundle loads first when present), so
+		// both bundles read the same data when their modules are evaluated.
+		wp_add_inline_script(
+			in_array( 'formline-admin-pro', $deps, true ) ? 'formline-admin-pro' : 'formline-admin',
+			'window.formlineAdmin=' . wp_json_encode( self::app_data( $screen ) ) . ';',
+			'before'
+		);
 
 		// The theme's own fonts (theme.json), so the canvas can use the site's typography.
 		if ( function_exists( 'wp_print_font_faces' ) ) {

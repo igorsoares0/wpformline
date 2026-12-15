@@ -7,11 +7,55 @@ import { useEffect, useMemo, useState } from '@wordpress/element';
 import { Icon, closeSmall, plus } from '@wordpress/icons';
 
 import { describeError, getPresets, getTemplates } from '../api';
+import { config } from '../config';
+import { UpgradeModal } from '../components/Pro';
+import { emptySchema } from '../schema';
 import FieldPreview, { PreviewStyle } from '../components/FieldPreview';
 import { cssVars, resolveStyle, styleClasses } from '../style';
 
+/**
+ * A conversational template shows its welcome screen (or first question), like the site does.
+ *
+ * @param {Object} props
+ * @param {Object} props.template Template.
+ * @param {Object} props.style    Resolved style.
+ */
+function ConversationalThumb( { template, style } ) {
+	const schema = template.schema;
+	const welcome =
+		schema.welcome && schema.welcome.enabled ? schema.welcome : null;
+	const first = ( schema.fields || [] ).find( ( f ) => f.label ) || {};
+	return (
+		<div className="formline-template__thumb" aria-hidden="true">
+			<div
+				className={ `formline-template__conv formline-form-wrap ${ styleClasses( style ) }` }
+				style={ cssVars( style ) }
+			>
+				<span className="formline-template__conv-bar" />
+				<p className="formline-template__conv-title">
+					{ welcome ? welcome.title : first.label }
+				</p>
+				{ welcome && welcome.text && (
+					<p className="formline-template__conv-text">
+						{ welcome.text }
+					</p>
+				) }
+				<span className="formline-submit">
+					{ welcome ? welcome.button : 'OK' }
+				</span>
+			</div>
+		</div>
+	);
+}
+
 function Thumb( { template, presets } ) {
 	const style = resolveStyle( template.schema.style || {}, presets );
+	if (
+		template.schema.settings &&
+		template.schema.settings.mode === 'conversational'
+	) {
+		return <ConversationalThumb template={ template } style={ style } />;
+	}
 	const fields = ( template.schema.fields || [] ).slice( 0, 5 );
 	const container = style.container || {};
 	const splitImage =
@@ -59,6 +103,33 @@ function Thumb( { template, presets } ) {
 }
 
 /**
+ * An empty form already in conversational mode, with a welcome screen and one ending.
+ *
+ * @return {Object} Schema.
+ */
+function blankConversational() {
+	const schema = emptySchema();
+	return {
+		...schema,
+		settings: { ...schema.settings, mode: 'conversational' },
+		welcome: {
+			enabled: true,
+			title: 'Hi there!',
+			text: 'This takes about a minute.',
+			button: 'Start',
+		},
+		endings: [
+			{
+				id: 'ending_default',
+				title: 'Thanks!',
+				text: 'We’ll be in touch soon.',
+				redirectUrl: '',
+			},
+		],
+	};
+}
+
+/**
  * @param {Object}   props
  * @param {Function} props.onClose  Close the library.
  * @param {Function} props.onCreate ( { title, schema } | null ) => Promise; null = blank form.
@@ -70,6 +141,9 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 	const [ category, setCategory ] = useState( 'all' );
 	const [ search, setSearch ] = useState( '' );
 	const [ busy, setBusy ] = useState( null );
+	// Free plan: Pro templates open the upgrade dialog instead of creating a broken form.
+	const [ upsell, setUpsell ] = useState( null );
+	const locked = ( template ) => !! template.pro && ! config.isPro;
 
 	useEffect( () => {
 		Promise.all( [ getTemplates(), getPresets() ] )
@@ -213,9 +287,26 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 								Start from scratch
 							</span>
 						</button>
-						<div
-							className="formline-template formline-template--locked"
-							aria-disabled="true"
+						<button
+							type="button"
+							className={
+								'formline-template formline-template--blank' +
+								( config.isPro
+									? ''
+									: ' formline-template--locked' )
+							}
+							onClick={ () =>
+								config.isPro
+									? create( {
+											id: 'blank-conversational',
+											title: 'Untitled form',
+											schema: blankConversational(),
+										} )
+									: setUpsell( {
+											title: 'Conversational mode',
+										} )
+							}
+							disabled={ !! busy }
 						>
 							<span className="formline-template__thumb formline-template__thumb--blank">
 								<span className="formline-mono">1 → 2 → 3</span>
@@ -227,7 +318,7 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 							<span className="formline-secondary">
 								One question per screen
 							</span>
-						</div>
+						</button>
 						{ visible.map( ( template ) => (
 							<div
 								key={ template.id }
@@ -259,9 +350,15 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 									className="formline-template__use"
 									isBusy={ busy === template.id }
 									disabled={ !! busy }
-									onClick={ () => create( template ) }
+									onClick={ () =>
+										locked( template )
+											? setUpsell( template )
+											: create( template )
+									}
 								>
-									Use template
+									{ locked( template )
+										? 'See in Pro'
+										: 'Use template' }
 								</Button>
 							</div>
 						) ) }
@@ -272,6 +369,13 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 						) }
 					</div>
 				</div>
+			) }
+			{ upsell && (
+				<UpgradeModal
+					feature={ upsell.title }
+					text="This template uses Pro features: conversational mode, bundled fonts, background colors, images beside or behind the form, and jump logic."
+					onClose={ () => setUpsell( null ) }
+				/>
 			) }
 		</div>
 	);

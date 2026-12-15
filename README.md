@@ -73,6 +73,17 @@ Settings › Conversational switches a form to one question per screen, with an 
 screen and one or more endings (title, text, optional redirect; `{field:name}` works). Each question
 can have media (image or YouTube/Vimeo; layouts above, left, right, behind; splits stack on phones)
 and jump rules (“if … go to” a later question or an ending, checked top to bottom, forward only).
+In the builder, conversational forms get their own canvas: a column of screens (welcome, numbered
+questions with a ↳ on those that jump, endings) and a stage that draws the selected screen at a real
+screen size (1280×800, or 390×780 for phones) and scales it to fit, using the site's stylesheets and
+typography. Welcome and endings are edited in the right-hand panel; "List" switches back to the classic
+canvas for drag and drop. The conversational CSS sizes itself on the stage (container queries), so
+narrow embeds stack like phones.
+
+The template library has a "Conversational" category: a blank conversational form plus four
+ready-made ones (client onboarding, NPS feedback, event RSVP, plan finder quiz) that show off welcome
+screens, media layouts, jumps and multiple endings. In the free plan, Pro templates open the upgrade
+dialog instead of being created.
 Keyboard: Enter continues, Shift+Enter makes a new line in long text, A–Z picks options, digits pick
 ratings/NPS, ↑/↓ move between questions. The server replays the jumps with the answers it gets, so
 questions off the visitor's path are neither validated nor stored, and the ending is chosen there.

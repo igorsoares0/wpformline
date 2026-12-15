@@ -21,6 +21,7 @@ import {
 } from '../api';
 import { builderUrl, config, entriesUrl, shortcode, typeMeta } from '../config';
 import { resolveStyle } from '../style';
+import { applyFilters } from '../extensions';
 import { fieldDisplayName, mapServerErrors } from '../schema';
 import { copyText, downloadJson, isTyping } from '../utils';
 import ErrorBox from '../components/ErrorBox';
@@ -378,6 +379,15 @@ export default function Builder( { formId } ) {
 			? fields.find( ( f ) => f.id === picker.anchorId )
 			: null;
 
+	// Extensions (Pro) can edit selections that aren't fields, e.g. a welcome or ending screen.
+	const customPanel = selected
+		? null
+		: applyFilters( 'formline.builder.panel', null, {
+				selectedId: state.selectedId,
+				schema: state.form.schema,
+				dispatch,
+			} );
+
 	return (
 		<div className="formline-builder">
 			<BuilderToolbar
@@ -407,17 +417,27 @@ export default function Builder( { formId } ) {
 
 			{ tab === 'fields' || tab === 'style' ? (
 				<div className="formline-workspace">
-					<Canvas
-						schema={ state.form.schema }
-						style={ resolvedStyle }
-						presetTitle={ presetTitle }
-						selectedId={ state.selectedId }
-						fieldErrors={ fieldErrors }
-						dispatch={ dispatch }
-						openPicker={ openPicker }
-						onDelete={ removeField }
-						onMoved={ onMoved }
-					/>
+					{ applyFilters(
+						'formline.builder.canvas',
+						<Canvas
+							schema={ state.form.schema }
+							style={ resolvedStyle }
+							presetTitle={ presetTitle }
+							selectedId={ state.selectedId }
+							fieldErrors={ fieldErrors }
+							dispatch={ dispatch }
+							openPicker={ openPicker }
+							onDelete={ removeField }
+							onMoved={ onMoved }
+						/>,
+						{
+							schema: state.form.schema,
+							style: resolvedStyle,
+							selectedId: state.selectedId,
+							dispatch,
+							openPicker,
+						}
+					) }
 					<aside
 						className="formline-panel"
 						aria-label={
@@ -454,7 +474,8 @@ export default function Builder( { formId } ) {
 								onDelete={ () => removeField( selected ) }
 							/>
 						) }
-						{ tab === 'fields' && ! selected && (
+						{ tab === 'fields' && ! selected && customPanel }
+						{ tab === 'fields' && ! selected && ! customPanel && (
 							<div className="formline-panel__empty">
 								<p className="formline-t-heading">
 									No field selected

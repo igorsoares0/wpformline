@@ -207,4 +207,47 @@ class ConversationalTest extends ProTestCase {
 		$this->assertStringNotContainsString( '</script><', str_replace( '</script></div>', '', $html ), 'Config cannot break out of its script tag' );
 		$this->assertTrue( wp_script_is( 'formline-conversational', 'enqueued' ) );
 	}
+
+	public function test_conversational_templates_keep_their_screens_jumps_and_media() {
+		$templates = \Formline\Templates\Templates::all();
+		$expected  = array(
+			'client-onboarding' => array( 2, 'f_budg01' ),
+			'nps-feedback'      => array( 1, 'f_scor01' ),
+			'event-rsvp'        => array( 1, 'f_goin01' ),
+			'plan-finder'       => array( 2, 'f_team01' ),
+		);
+		foreach ( $expected as $id => $check ) {
+			$this->assertSame( 'conversational', $templates[ $id ]['category'], $id );
+			$schema = ( new FormRepository() )->get( $this->create_form( $templates[ $id ]['schema'] ) )['schema'];
+			$this->assertSame( 'conversational', $schema['settings']['mode'], $id );
+			$this->assertTrue( $schema['welcome']['enabled'], $id );
+			$field = null;
+			foreach ( $schema['fields'] as $candidate ) {
+				if ( $candidate['id'] === $check[1] ) {
+					$field = $candidate;
+				}
+			}
+			$this->assertCount( $check[0], $field['logic'], "$id: no jump rule is dropped" );
+			$this->assertSame( 'image', $field['media']['type'], $id );
+		}
+	}
+
+	public function test_nps_template_picks_the_ending_from_the_score() {
+		$form_id = $this->create_form( \Formline\Templates\Templates::all()['nps-feedback']['schema'] );
+
+		list( $low ) = $this->send(
+			$form_id,
+			array(
+				'f_scor01' => '3',
+				'f_impr01' => 'Too slow',
+			)
+		);
+		$this->assertSame( 200, $low->get_status() );
+		$this->assertStringContainsString( 'Thanks for being honest', $low->get_data()['html'] );
+
+		list( $high, $entry_id ) = $this->send( $form_id, array( 'f_scor01' => '9' ) );
+		$this->assertSame( 200, $high->get_status(), 'High scores skip the required “what to improve” question' );
+		$this->assertStringContainsString( 'Thank you!', $high->get_data()['html'] );
+		$this->assertArrayNotHasKey( 'f_impr01', ( new Repository() )->find( $entry_id )['values'] );
+	}
 }

@@ -305,6 +305,11 @@
 		body.appendChild( wrap );
 
 		const title = wrap.querySelector( '.formline-label, legend' );
+		// The help text goes right under the question, before the answers.
+		const description = wrap.querySelector( ':scope > .formline-description' );
+		if ( title && description ) {
+			title.after( description );
+		}
 		if ( number && title ) {
 			const badge = el( 'span', 'formline-conv__number', number + ' →' );
 			badge.setAttribute( 'aria-hidden', 'true' );
@@ -488,8 +493,19 @@
 				this.total
 			);
 		}
-		if ( ! initial && screen.focus ) {
-			screen.focus.focus( { preventScroll: true } );
+		if ( ! initial ) {
+			// Typing questions take the cursor right away (the label names the field for screen
+			// readers, and the live region says which question this is); others focus the title.
+			const typing =
+				screen.kind === 'field' &&
+				screen.wrap.querySelector(
+					'input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=file]), textarea, select'
+				);
+			const target = typing || screen.focus;
+			if ( target ) {
+				// Right away: the previous screen is inert now, so a fast Enter must land here.
+				target.focus( { preventScroll: true } );
+			}
 		}
 		if ( ! initial && previous !== index ) {
 			core.emit( this.form, 'formline:step', {

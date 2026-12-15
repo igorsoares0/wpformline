@@ -126,7 +126,14 @@ try {
 	await page.click( '#wp-submit' );
 	await page.waitForURL( /wp-admin/ );
 	await page.goto( `${ BASE }/wp-admin/admin.php?page=formline-forms&form=${ formId }` );
-	await page.locator( '.formline-canvas' ).getByText( 'Roughly what budget' ).click();
+	// Screens column: welcome, numbered questions, endings.
+	const items = page.locator( '.formline-convc__item' );
+	await items.first().waitFor();
+	check( ( await page.locator( '.formline-convc__group' ).nth( 1 ).textContent() ) === 'Questions · 5', 'Screens column counts the questions' );
+	await items.filter( { hasText: 'Roughly what budget' } ).click();
+	const stage = page.locator( '.formline-convc__stage' );
+	check( await stage.getByText( 'Roughly what budget are you working with?' ).isVisible(), 'Stage shows the selected question' );
+	check( ( await page.locator( '.formline-convc__bar' ).textContent() ).includes( 'Question 3 of 5 · keys A–D' ), 'Stage bar shows the position and keys' );
 	const panel = page.locator( '.formline-panel' );
 	// The section opens by itself when the question has jump rules.
 	if ( ! ( await panel.locator( '.formline-jump' ).count() ) ) {
@@ -135,6 +142,17 @@ try {
 	check( ( await panel.locator( '.formline-jump' ).count() ) === 2, 'Field panel lists the two jump rules' );
 	check( await panel.getByRole( 'button', { name: /^Media/ } ).isVisible(), 'Field panel has a Media section' );
 	await shot( page, 'builder-panel' );
+
+	// An ending: its own panel, edits show on the stage.
+	await items.filter( { hasText: 'Our founders will call you' } ).click();
+	await panel.getByLabel( 'Title' ).fill( 'A founder will call you' );
+	check( await stage.getByText( 'A founder will call you' ).isVisible(), 'Ending panel edits the stage live' );
+	check( ( await panel.textContent() ).includes( 'Reached by 1 jump rule' ), 'Ending panel says which rules lead there' );
+
+	// List view: the classic canvas for drag and drop.
+	await page.locator( '.formline-convc__views' ).getByRole( 'radio', { name: 'List' } ).click();
+	check( await page.locator( '.formline-canvas' ).getByText( 'When would you like to start?' ).isVisible(), 'List view shows every question' );
+	await page.locator( '.formline-convc__views' ).getByRole( 'radio', { name: 'Screens' } ).click();
 	await page.getByRole( 'radio', { name: 'Settings' } ).click();
 	await page.getByRole( 'button', { name: 'Conversational' } ).click();
 	check( ( await page.getByRole( 'radio', { name: /Conversational/ } ).getAttribute( 'aria-checked' ) ) === 'true', 'Settings show conversational mode on' );

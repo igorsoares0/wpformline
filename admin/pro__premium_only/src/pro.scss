@@ -160,3 +160,245 @@
 		min-height: 180px;
 	}
 }
+
+/* ---- Conversational builder: screens column + stage ------------------------------------- */
+.formline-convc {
+	display: grid;
+	flex: 1;
+	grid-template-columns: 260px minmax(0, 1fr);
+	min-width: 0;
+	min-height: 0;
+
+	&--list {
+		display: flex;
+		flex-direction: column;
+
+		> .formline-canvas {
+			flex: 1;
+		}
+	}
+
+	&__listbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--formline-space-3) var(--formline-space-6) 0;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: var(--formline-space-5) var(--formline-space-3);
+		overflow-y: auto;
+		background: var(--formline-surface);
+		border-right: 1px solid var(--formline-line);
+	}
+
+	&__group {
+		margin: var(--formline-space-4) var(--formline-space-3) var(--formline-space-2);
+		font: 500 11px/1 var(--formline-ui-font);
+		letter-spacing: 0.08em;
+		color: var(--formline-ink-3);
+		text-transform: uppercase;
+
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+
+	&__item {
+		display: grid;
+		grid-template-columns: 28px minmax(0, 1fr) auto;
+		gap: var(--formline-space-3);
+		align-items: center;
+		width: 100%;
+		padding: 6px var(--formline-space-3);
+		font: 400 14px/1.3 var(--formline-ui-font);
+		color: var(--formline-ink);
+		text-align: left;
+		background: none;
+		border: 0;
+		border-radius: var(--formline-radius-md);
+		cursor: pointer;
+
+		&:hover {
+			background: var(--formline-hover, rgba(0, 0, 0, 0.04));
+		}
+
+		&.is-selected {
+			font-weight: 500;
+			background: var(--formline-accent-tint);
+
+			.formline-convc__badge {
+				color: #fff;
+				background: var(--formline-ink);
+			}
+		}
+
+		&.is-off {
+			color: var(--formline-ink-3);
+		}
+	}
+
+	&__badge {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		font: 500 12px/1 var(--formline-ui-font);
+		color: var(--formline-ink-2);
+		background: var(--formline-line-soft, #f0eee9);
+		border-radius: var(--formline-radius-sm);
+	}
+
+	&__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__jump {
+		color: var(--formline-accent);
+	}
+
+	&__add {
+		align-self: flex-start;
+		margin: var(--formline-space-2) var(--formline-space-3);
+	}
+
+	&__main {
+		min-width: 0;
+		padding: var(--formline-space-5) var(--formline-space-6) 96px;
+		overflow: auto;
+	}
+
+	&__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--formline-space-3);
+		align-items: center;
+		justify-content: space-between;
+		max-width: 1080px;
+		margin: 0 auto var(--formline-space-4);
+	}
+
+	&__bar-end {
+		display: flex;
+		gap: var(--formline-space-4);
+		align-items: center;
+	}
+
+	&__fit {
+		width: 100%;
+		max-width: 1080px;
+		margin: 0 auto;
+	}
+
+	&__viewport {
+		position: relative;
+		margin: 0 auto;
+	}
+
+	// Drawn at a real screen size (set inline) and scaled down to fit.
+	&__frame {
+		position: absolute;
+		top: 0;
+		left: 0;
+		transform-origin: top left;
+	}
+
+	&__stage {
+		// Like the form's own page: the screens go edge to edge.
+		padding: 0;
+
+		overflow: hidden;
+		background: var(--formline-surface, #fff);
+		border-radius: var(--formline-radius-xl);
+		box-shadow: var(--formline-sheet);
+	}
+
+	&__empty {
+		margin-top: var(--formline-space-4);
+		text-align: center;
+	}
+
+	&__video {
+		display: grid;
+		gap: 6px;
+		place-content: center;
+		aspect-ratio: 16 / 9;
+		width: 100%;
+		font: 500 13px/1.3 var(--formline-ui-font);
+		color: #fff;
+		text-align: center;
+		background: #1c1b19;
+		border-radius: var(--formline-radius);
+
+		span {
+			font-size: 28px;
+		}
+	}
+
+	&__redirect {
+		margin-top: 1em;
+		font: 400 13px/1.3 var(--formline-ui-font);
+		opacity: 0.7;
+	}
+
+	&__ending .formline-conv__body {
+		text-align: center;
+	}
+
+	// The field preview inside the stage: number, help text under the question, letter keys.
+	&__field {
+		.formline-field {
+			gap: 0.6em;
+		}
+
+		.formline-field > .formline-label {
+			order: -2;
+		}
+
+		.formline-field > .formline-description {
+			order: -1;
+		}
+
+		&.has-number .formline-field > .formline-label::before {
+			margin-right: 0.5em;
+			font-size: 0.6em;
+			font-weight: 500;
+			color: var(--formline-primary);
+			vertical-align: middle;
+			content: var(--formline-convc-number);
+		}
+
+		&.is-choice .formline-choices {
+			counter-reset: formline-key;
+		}
+
+		&.is-choice .formline-choice {
+			counter-increment: formline-key;
+		}
+
+		&.is-choice .formline-choice::before {
+			display: inline-grid;
+			flex: none;
+			place-items: center;
+			width: 1.6em;
+			height: 1.6em;
+			font-size: 0.8em;
+			font-weight: 600;
+			border: 1.5px solid currentColor;
+			border-radius: 4px;
+			content: counter(formline-key, upper-alpha);
+		}
+	}
+
+	// wp-admin and the canvas reset size p and h2; put back the conversational sizes.
+	.formline-sheet .formline-conv__body .formline-description,
+	.formline-conv .formline-conv__text,
+	.formline-conv .formline-ending__text {
+		font-size: 1.15em;
+	}
+}

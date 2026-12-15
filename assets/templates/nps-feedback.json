@@ -1,0 +1,129 @@
+{
+	"id": "nps-feedback",
+	"title": "Customer feedback (NPS)",
+	"category": "conversational",
+	"pro": true,
+	"description": "A 0–10 score, then a follow-up that depends on it: what to improve for low scores, what people love for high ones.",
+	"schema": {
+		"version": 1,
+		"settings": {
+			"mode": "conversational",
+			"submitLabel": "Send"
+		},
+		"style": {
+			"preset": "minimal",
+			"colors": {
+				"primary": "#D9572B",
+				"text": "#4A4640",
+				"heading": "#2B2A27",
+				"background": "#F4EFE6",
+				"fieldBg": "#FFFFFF",
+				"border": "#D8CFC2",
+				"fieldText": "#2B2A27"
+			},
+			"font": {
+				"family": "Inter",
+				"heading": "Playfair Display",
+				"headingWeight": 500
+			},
+			"radius": 10,
+			"fieldStyle": "outline",
+			"container": {
+				"type": "none"
+			}
+		},
+		"welcome": {
+			"enabled": true,
+			"title": "How are we doing?",
+			"text": "Two questions. Your answers go straight to the team.",
+			"button": "Let’s go"
+		},
+		"endings": [
+			{
+				"id": "ending_default",
+				"title": "Thank you!",
+				"text": "We read every single answer.",
+				"redirectUrl": ""
+			},
+			{
+				"id": "ending_honest",
+				"title": "Thanks for being honest",
+				"text": "We’ll use this to get better. Someone from the team may reach out.",
+				"redirectUrl": ""
+			}
+		],
+		"fields": [
+			{
+				"id": "f_scor01",
+				"type": "nps",
+				"name": "score",
+				"label": "How likely are you to recommend us to a friend?",
+				"required": true,
+				"media": {
+					"type": "image",
+					"image": {
+						"url": "{assets}/templates/images/feedback-chat.svg",
+						"alt": ""
+					},
+					"layout": "above"
+				},
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_scor01",
+									"op": "gt",
+									"value": "6"
+								}
+							]
+						},
+						"goTo": "f_love01"
+					}
+				]
+			},
+			{
+				"id": "f_impr01",
+				"type": "textarea",
+				"name": "improve",
+				"label": "Sorry to hear that. What should we do better?",
+				"required": true,
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_impr01",
+									"op": "not_empty",
+									"value": ""
+								}
+							]
+						},
+						"goTo": "ending_honest"
+					}
+				]
+			},
+			{
+				"id": "f_love01",
+				"type": "textarea",
+				"name": "love",
+				"label": "Great to hear! What do you love most about us?"
+			}
+		],
+		"notifications": [
+			{
+				"id": "n1",
+				"enabled": true,
+				"to": "{admin_email}",
+				"subject": "New feedback: {field:score}/10",
+				"body": "{all_fields}"
+			}
+		],
+		"confirmation": {
+			"type": "message",
+			"message": "Thank you!"
+		}
+	}
+}

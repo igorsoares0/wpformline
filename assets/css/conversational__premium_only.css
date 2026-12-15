@@ -60,6 +60,7 @@
 /* Screens ------------------------------------------------------------------------------------- */
 :where(.formline-conv__stage) {
 	position: relative;
+	container: formline-conv / inline-size;
 	min-height: var(--formline-conv-height);
 }
 
@@ -68,7 +69,7 @@
 	inset: 0;
 	display: grid;
 	align-items: center;
-	padding: clamp(32px, 6vw, 72px) clamp(20px, 6vw, 96px);
+	padding: clamp(32px, 6cqi, 72px) clamp(20px, 6cqi, 96px);
 	overflow-y: auto;
 	opacity: 0;
 	transform: translateY(32px);
@@ -89,6 +90,7 @@
 }
 
 :where(.formline-conv__body) {
+	box-sizing: border-box;
 	display: grid;
 	gap: 1.25em;
 	width: 100%;
@@ -104,8 +106,8 @@
 	margin: 0;
 	font-family: var(--formline-heading-font, inherit);
 	color: var(--formline-heading-color, inherit);
-	font-size: clamp(1.4em, 3vw, 2em);
-	font-weight: 600;
+	font-size: clamp(1.4em, 3cqi, 2em);
+	font-weight: var(--formline-heading-weight, 600);
 	line-height: 1.2;
 	outline: none;
 }
@@ -219,17 +221,16 @@
 :where(.formline-conv__nav-btn:disabled) { opacity: 0.4; cursor: default; }
 
 /* Media layouts --------------------------------------------------------------------------------- */
-:where(.formline-conv__media) img,
-:where(.formline-conv__media) iframe {
+:where(.formline-conv__media img, .formline-conv__media iframe) {
 	display: block;
 	width: 100%;
-	max-height: 40vh;
+	max-height: calc(var(--formline-conv-height) * 0.4);
 	object-fit: cover;
 	border: 0;
 	border-radius: var(--formline-radius);
 }
 
-:where(.formline-conv__media) iframe { aspect-ratio: 16 / 9; height: auto; }
+:where(.formline-conv__media iframe) { aspect-ratio: 16 / 9; height: auto; }
 
 :where(.formline-conv__screen--above) { align-content: center; gap: 1.5em; }
 
@@ -237,17 +238,26 @@
 
 :where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) {
 	grid-template-columns: 1fr 1fr;
-	gap: clamp(24px, 4vw, 64px);
-	padding-left: 0;
-	padding-right: 0;
+	padding: 0;
 }
 
-:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media) { align-self: stretch; }
+/* The image fills its half of the screen, edge to edge. */
+:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media) {
+	position: relative;
+	align-self: stretch;
+	min-height: 100%;
+}
 
 :where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media img) {
+	position: absolute;
+	inset: 0;
 	height: 100%;
 	max-height: none;
 	border-radius: 0;
+}
+
+:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__body) {
+	padding: clamp(32px, 5cqi, 80px);
 }
 
 :where(.formline-conv__screen--split-right) :where(.formline-conv__media) { order: 2; }
@@ -258,22 +268,24 @@
 	height: 100%;
 	max-height: none;
 	border-radius: 0;
-	filter: brightness(0.45);
+	filter: brightness(0.55);
 }
 
 :where(.formline-conv__screen--background) :where(.formline-conv__body) { position: relative; color: #fff; }
 
-@media (max-width: 760px) {
-	:where(.formline-conv__screen) { padding: 40px 4px 72px; }
+/* Narrow stages (phones, narrow columns): measured on the stage itself, not the window. */
+@container formline-conv (max-width: 760px) {
+	:where(.formline-conv__screen) { padding: 40px 16px 72px; }
 
 	:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) {
 		grid-template-columns: 1fr;
-		padding: 24px 20px;
+		grid-template-rows: calc(var(--formline-conv-height) * 0.32) auto;
+		align-content: start;
 	}
 
 	:where(.formline-conv__screen--split-right) :where(.formline-conv__media) { order: 0; }
 
-	:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__media img) { max-height: 30vh; border-radius: var(--formline-radius); }
+	:where(.formline-conv__screen--split-left, .formline-conv__screen--split-right) :where(.formline-conv__body) { padding: 24px 20px 72px; }
 }
 
 /* Ending ----------------------------------------------------------------------------------------- */
@@ -287,6 +299,46 @@
 	border: 0;
 }
 
-:where(.formline-ending__title) { margin: 0 0 0.4em; font-size: clamp(1.6em, 4vw, 2.4em); }
+:where(.formline-ending__title) { margin: 0 0 0.4em; font-size: clamp(1.6em, 4cqi, 2.4em); }
 
 :where(.formline-ending__text) { margin: 0; font-size: 1.15em; color: var(--formline-muted); }
+
+/* Required marker in the form's accent color (red reads as an error here). */
+:where(.formline-conv) :where(.formline-required) { color: var(--formline-primary); }
+
+/* Welcome screen: a big title and a button that fits its text. The title is an h2, so it needs
+   more than :where() to beat the theme's heading sizes. */
+.formline-conv .formline-conv__screen--welcome .formline-conv__title {
+	margin: 0;
+	font-family: var(--formline-heading-font, inherit);
+	font-size: clamp(2em, 5cqi, 3.2em);
+	font-weight: var(--formline-heading-weight, 600);
+	line-height: 1.1;
+	color: var(--formline-heading-color, inherit);
+}
+
+:where(.formline-conv__screen--welcome) :where(.formline-conv__ok) { justify-self: start; }
+
+:where(.formline-conv.formline-text-center) :where(.formline-conv__ok) { justify-self: center; }
+
+/* Endings use the heading type too. */
+:where(.formline-conv) :where(.formline-ending__title) {
+	font-family: var(--formline-heading-font, inherit);
+	font-weight: var(--formline-heading-weight, 600);
+	color: var(--formline-heading-color, inherit);
+}
+
+/* Breathing room between the question, its help text and the answers. */
+:where(.formline-conv) :where(.formline-conv__body .formline-choices legend) { margin-bottom: 0.5em; }
+
+:where(.formline-conv) :where(.formline-conv__body .formline-description) { margin: 0 0 0.75em; }
+
+/* Ending titles are h2s: beat the theme's heading size, like the welcome title. */
+.formline-conv .formline-ending__title {
+	margin: 0 0 0.4em;
+	font-family: var(--formline-heading-font, inherit);
+	font-weight: var(--formline-heading-weight, 600);
+	color: var(--formline-heading-color, inherit);
+	font-size: clamp(1.6em, 4cqi, 2.4em);
+	line-height: 1.15;
+}

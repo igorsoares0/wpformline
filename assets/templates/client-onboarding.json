@@ -1,0 +1,169 @@
+{
+	"id": "client-onboarding",
+	"title": "Client onboarding",
+	"category": "conversational",
+	"pro": true,
+	"description": "One question per screen with a welcome screen, an image beside the budget question and a jump to a special ending for big projects.",
+	"schema": {
+		"version": 1,
+		"settings": {
+			"mode": "conversational",
+			"submitLabel": "Send"
+		},
+		"style": {
+			"preset": "minimal",
+			"colors": {
+				"primary": "#E9C46A",
+				"text": "#E8E2D4",
+				"heading": "#F7F2E7",
+				"background": "#1F3B33",
+				"fieldBg": "rgba(0,0,0,0)",
+				"border": "#5E7A6F",
+				"fieldText": "#F7F2E7"
+			},
+			"font": {
+				"family": "DM Sans",
+				"heading": "DM Sans",
+				"headingWeight": 500
+			},
+			"radius": 8,
+			"fieldStyle": "underline",
+			"container": {
+				"type": "none"
+			}
+		},
+		"welcome": {
+			"enabled": true,
+			"title": "Let’s get your project started",
+			"text": "Six quick questions, about two minutes.",
+			"button": "Start"
+		},
+		"endings": [
+			{
+				"id": "ending_default",
+				"title": "Thanks, {field:name}!",
+				"text": "We’ll reply within one business day.",
+				"redirectUrl": ""
+			},
+			{
+				"id": "ending_founders",
+				"title": "Our founders will call you",
+				"text": "Big plans deserve a real conversation. Expect a call within 24 hours.",
+				"redirectUrl": ""
+			}
+		],
+		"fields": [
+			{
+				"id": "f_name01",
+				"type": "text",
+				"name": "name",
+				"label": "What’s your name?",
+				"required": true
+			},
+			{
+				"id": "f_mail01",
+				"type": "email",
+				"name": "email",
+				"label": "Nice to meet you, {field:name}. What’s your work email?",
+				"required": true
+			},
+			{
+				"id": "f_help01",
+				"type": "checkbox",
+				"name": "help",
+				"label": "What do you need help with?",
+				"description": "Pick all that apply.",
+				"required": true,
+				"options": [
+					"Brand identity",
+					"Website",
+					"Product design",
+					"Marketing"
+				]
+			},
+			{
+				"id": "f_budg01",
+				"type": "radio",
+				"name": "budget",
+				"label": "Roughly what budget are you working with?",
+				"description": "A range is fine. It helps us suggest the right scope.",
+				"required": true,
+				"options": [
+					"Under $10k",
+					"$10k – $25k",
+					"$25k – $50k",
+					"$50k+"
+				],
+				"media": {
+					"type": "image",
+					"image": {
+						"url": "{assets}/templates/images/onboarding-desk.svg",
+						"alt": ""
+					},
+					"layout": "split-left"
+				},
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_budg01",
+									"op": "is",
+									"value": "$50k+"
+								}
+							]
+						},
+						"goTo": "ending_founders"
+					},
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_budg01",
+									"op": "is",
+									"value": "Under $10k"
+								}
+							]
+						},
+						"goTo": "f_abou01"
+					}
+				]
+			},
+			{
+				"id": "f_when01",
+				"type": "select",
+				"name": "start",
+				"label": "When would you like to start?",
+				"required": true,
+				"options": [
+					"This month",
+					"Next month",
+					"In a few months"
+				]
+			},
+			{
+				"id": "f_abou01",
+				"type": "textarea",
+				"name": "about",
+				"label": "Tell us about the project",
+				"description": "Goals, links, anything that helps."
+			}
+		],
+		"notifications": [
+			{
+				"id": "n1",
+				"enabled": true,
+				"to": "{admin_email}",
+				"replyTo": "{field:email}",
+				"subject": "New project: {field:name}",
+				"body": "{all_fields}"
+			}
+		],
+		"confirmation": {
+			"type": "message",
+			"message": "Thanks!"
+		}
+	}
+}

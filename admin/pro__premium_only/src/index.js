@@ -13,8 +13,10 @@ import Deliveries from './Deliveries';
 import {
 	ConversationalFieldSections,
 	ConversationalSettings,
+	ScreenPanel,
 	isConversational,
 } from './ConversationalUI';
+import ConversationalCanvas from './ConversationalCanvas';
 import StyleEditor from './StyleEditor';
 import { FONTS } from './fonts';
 import canvasLayout from './CanvasLayout';
@@ -24,6 +26,25 @@ import './pro.scss';
 const NS = 'formline/pro';
 
 addFilter( 'formline.canvas.layout', NS, canvasLayout );
+
+// Conversational forms: a screens column and a stage instead of the long list.
+addFilter( 'formline.builder.canvas', NS, ( canvas, props ) =>
+	isConversational( props.schema ) ? (
+		<ConversationalCanvas classic={ canvas } { ...props } />
+	) : (
+		canvas
+	)
+);
+
+addFilter(
+	'formline.builder.panel',
+	NS,
+	( panel, props ) =>
+		panel ||
+		( isConversational( props.schema ) ? (
+			<ScreenPanel { ...props } />
+		) : null )
+);
 
 // Serif fonts fall back to a serif while loading (mirrors Fonts::stack()).
 addFilter( 'formline.fontStack', NS, ( stack, family ) =>

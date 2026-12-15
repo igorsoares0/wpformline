@@ -1,0 +1,174 @@
+{
+	"id": "plan-finder",
+	"title": "Plan finder (quiz)",
+	"category": "conversational",
+	"pro": true,
+	"description": "Two questions that lead to different endings, each recommending a plan. Good for quizzes and product finders.",
+	"schema": {
+		"version": 1,
+		"settings": {
+			"mode": "conversational",
+			"submitLabel": "See my plan"
+		},
+		"style": {
+			"preset": "minimal",
+			"colors": {
+				"primary": "#1F6F54",
+				"text": "#2E4A3F",
+				"heading": "#183028",
+				"background": "#E8F0EA",
+				"fieldBg": "#FFFFFF",
+				"border": "#B9CFC2",
+				"fieldText": "#183028"
+			},
+			"font": {
+				"family": "DM Sans",
+				"heading": "Fraunces",
+				"headingWeight": 500
+			},
+			"radius": 12,
+			"fieldStyle": "outline",
+			"container": {
+				"type": "none"
+			}
+		},
+		"welcome": {
+			"enabled": true,
+			"title": "Find your perfect plan",
+			"text": "Answer two quick questions and we’ll point you to the right one.",
+			"button": "Start"
+		},
+		"endings": [
+			{
+				"id": "ending_growth",
+				"title": "Growth is your plan",
+				"text": "Built for teams that are scaling. We’ve sent the details to {field:email}.",
+				"redirectUrl": ""
+			},
+			{
+				"id": "ending_starter",
+				"title": "Starter is your plan",
+				"text": "Everything you need to get going, at the lowest price.",
+				"redirectUrl": ""
+			},
+			{
+				"id": "ending_enterprise",
+				"title": "Let’s talk about Enterprise",
+				"text": "You’ll want custom controls and a dedicated contact. We’ll be in touch soon.",
+				"redirectUrl": ""
+			}
+		],
+		"fields": [
+			{
+				"id": "f_team01",
+				"type": "radio",
+				"name": "team",
+				"label": "How big is your team?",
+				"required": true,
+				"options": [
+					"Just me",
+					"2–10 people",
+					"11–50 people",
+					"More than 50"
+				],
+				"media": {
+					"type": "image",
+					"image": {
+						"url": "{assets}/templates/images/plan-finder.svg",
+						"alt": ""
+					},
+					"layout": "split-right"
+				},
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_team01",
+									"op": "is",
+									"value": "Just me"
+								}
+							]
+						},
+						"goTo": "ending_starter"
+					},
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_team01",
+									"op": "is",
+									"value": "More than 50"
+								}
+							]
+						},
+						"goTo": "ending_enterprise"
+					}
+				]
+			},
+			{
+				"id": "f_need01",
+				"type": "radio",
+				"name": "need",
+				"label": "What matters most right now?",
+				"required": true,
+				"options": [
+					"Keeping costs low",
+					"Growing fast",
+					"Advanced control"
+				],
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_need01",
+									"op": "is",
+									"value": "Keeping costs low"
+								}
+							]
+						},
+						"goTo": "ending_starter"
+					},
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_need01",
+									"op": "is",
+									"value": "Advanced control"
+								}
+							]
+						},
+						"goTo": "ending_enterprise"
+					}
+				]
+			},
+			{
+				"id": "f_mail01",
+				"type": "email",
+				"name": "email",
+				"label": "Where should we send your recommendation?",
+				"required": true
+			}
+		],
+		"notifications": [
+			{
+				"id": "n1",
+				"enabled": true,
+				"to": "{admin_email}",
+				"replyTo": "{field:email}",
+				"subject": "Plan finder: {field:team}, {field:need}",
+				"body": "{all_fields}"
+			}
+		],
+		"confirmation": {
+			"type": "message",
+			"message": "Thanks!"
+		}
+	}
+}

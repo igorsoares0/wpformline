@@ -1,0 +1,141 @@
+{
+	"id": "event-rsvp",
+	"title": "Event RSVP",
+	"category": "conversational",
+	"pro": true,
+	"description": "An invitation with a photo behind the key question. People who can’t come skip straight to their own ending.",
+	"schema": {
+		"version": 1,
+		"settings": {
+			"mode": "conversational",
+			"submitLabel": "Confirm"
+		},
+		"style": {
+			"preset": "minimal",
+			"colors": {
+				"primary": "#FFB347",
+				"text": "#E4D9F5",
+				"heading": "#FFFFFF",
+				"background": "#2D1B4E",
+				"fieldBg": "rgba(255,255,255,0.08)",
+				"border": "#6E5A93",
+				"fieldText": "#FFFFFF"
+			},
+			"font": {
+				"family": "Space Grotesk",
+				"heading": "Oswald",
+				"headingWeight": 400
+			},
+			"radius": 32,
+			"fieldStyle": "underline",
+			"container": {
+				"type": "none"
+			}
+		},
+		"welcome": {
+			"enabled": true,
+			"title": "You’re invited",
+			"text": "Our summer party, Friday July 18 at 7 pm. Let us know if you can make it.",
+			"button": "RSVP"
+		},
+		"endings": [
+			{
+				"id": "ending_default",
+				"title": "See you there, {field:name}!",
+				"text": "We’ve sent the details to your inbox.",
+				"redirectUrl": ""
+			},
+			{
+				"id": "ending_missed",
+				"title": "We’ll miss you!",
+				"text": "Thanks for letting us know.",
+				"redirectUrl": ""
+			}
+		],
+		"fields": [
+			{
+				"id": "f_name01",
+				"type": "text",
+				"name": "name",
+				"label": "First, what’s your name?",
+				"required": true
+			},
+			{
+				"id": "f_goin01",
+				"type": "radio",
+				"name": "going",
+				"label": "Will you join us, {field:name}?",
+				"required": true,
+				"options": [
+					"Yes, I’ll be there",
+					"Sorry, I can’t make it"
+				],
+				"media": {
+					"type": "image",
+					"image": {
+						"url": "{assets}/templates/images/event-lights.svg",
+						"alt": ""
+					},
+					"layout": "background"
+				},
+				"logic": [
+					{
+						"if": {
+							"match": "all",
+							"rules": [
+								{
+									"field": "f_goin01",
+									"op": "is",
+									"value": "Sorry, I can’t make it"
+								}
+							]
+						},
+						"goTo": "ending_missed"
+					}
+				]
+			},
+			{
+				"id": "f_gues01",
+				"type": "number",
+				"name": "guests",
+				"label": "How many guests are you bringing?",
+				"description": "Not counting you.",
+				"min": 0,
+				"max": 5
+			},
+			{
+				"id": "f_diet01",
+				"type": "checkbox",
+				"name": "diet",
+				"label": "Any dietary needs?",
+				"options": [
+					"Vegetarian",
+					"Vegan",
+					"Gluten-free",
+					"None"
+				]
+			},
+			{
+				"id": "f_mail01",
+				"type": "email",
+				"name": "email",
+				"label": "Where should we send the details?",
+				"required": true
+			}
+		],
+		"notifications": [
+			{
+				"id": "n1",
+				"enabled": true,
+				"to": "{admin_email}",
+				"replyTo": "{field:email}",
+				"subject": "RSVP: {field:name} ({field:going})",
+				"body": "{all_fields}"
+			}
+		],
+		"confirmation": {
+			"type": "message",
+			"message": "Thanks!"
+		}
+	}
+}
