@@ -18,6 +18,9 @@ if ( ! file_exists( $formline_tests_dir . '/includes/functions.php' ) ) {
 // Polyfills required by the WP test suite.
 define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__ ) . '/vendor/yoast/phpunit-polyfills' );
 
+// Licensing (Freemius) stays off in tests; Plan::set_override() picks the plan.
+define( 'FORMLINE_FS_DISABLED', true );
+
 require_once $formline_tests_dir . '/includes/functions.php';
 
 tests_add_filter(

@@ -2,8 +2,12 @@
 /**
  * Freemius SDK bootstrap (licensing, upgrades, opt-in).
  *
- * The product ID and public key come from constants so they can be set per environment.
- * Until they exist (no Freemius product yet) the SDK is not started at all.
+ * The product ID and public key are public (they ship in every copy of the plugin) and can be
+ * overridden per environment with constants. The SDK is not started when:
+ * - FORMLINE_DEV_PRO is on (development: Pro without a license), or
+ * - FORMLINE_FS_DISABLED is on (automated tests).
+ * The secret key never ships: for sandbox purchases on a local site only, set
+ * FORMLINE_FS_SECRET_KEY in that site's wp-config.php.
  *
  * @package Formline
  */
@@ -11,10 +15,10 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'FORMLINE_FS_ID' ) ) {
-	define( 'FORMLINE_FS_ID', '' ); // Freemius product ID, e.g. '12345'.
+	define( 'FORMLINE_FS_ID', '49271' ); // Freemius product ID.
 }
 if ( ! defined( 'FORMLINE_FS_PUBLIC_KEY' ) ) {
-	define( 'FORMLINE_FS_PUBLIC_KEY', '' ); // Freemius public key, e.g. 'pk_…'. Never the secret key.
+	define( 'FORMLINE_FS_PUBLIC_KEY', 'pk_ee248b8666a5aba58a6fb4530890f' ); // Public key. Never the secret key.
 }
 
 /**
@@ -26,29 +30,36 @@ function formline_fs() {
 	global $formline_fs;
 
 	if ( ! isset( $formline_fs ) ) {
-		if ( '' === FORMLINE_FS_ID || '' === FORMLINE_FS_PUBLIC_KEY ) {
+		$skip = '' === FORMLINE_FS_ID
+			|| '' === FORMLINE_FS_PUBLIC_KEY
+			|| ( defined( 'FORMLINE_DEV_PRO' ) && FORMLINE_DEV_PRO )
+			|| ( defined( 'FORMLINE_FS_DISABLED' ) && FORMLINE_FS_DISABLED );
+		if ( $skip ) {
 			$formline_fs = false;
 		} else {
 			require_once FORMLINE_PLUGIN_DIR . 'freemius/start.php';
-			$formline_fs = fs_dynamic_init(
-				array(
-					'id'                  => FORMLINE_FS_ID,
-					'slug'                => 'formline',
-					'premium_slug'        => 'formline-pro',
-					'type'                => 'plugin',
-					'public_key'          => FORMLINE_FS_PUBLIC_KEY,
-					'is_premium'          => true,
-					'premium_suffix'      => 'Pro',
-					'has_premium_version' => true,
-					'has_addons'          => false,
-					'has_paid_plans'      => true,
-					'menu'                => array(
-						'slug'    => 'formline-forms',
-						'contact' => false,
-						'support' => false,
-					),
-				)
+			$args = array(
+				'id'                  => FORMLINE_FS_ID,
+				'slug'                => 'formline',
+				'premium_slug'        => 'formline-pro',
+				'type'                => 'plugin',
+				'public_key'          => FORMLINE_FS_PUBLIC_KEY,
+				'is_premium'          => true,
+				'premium_suffix'      => 'Pro',
+				'has_premium_version' => true,
+				'has_addons'          => false,
+				'has_paid_plans'      => true,
+				'menu'                => array(
+					'slug'    => 'formline-forms',
+					'contact' => false,
+					'support' => false,
+				),
 			);
+			if ( defined( 'FORMLINE_FS_SECRET_KEY' ) && '' !== FORMLINE_FS_SECRET_KEY ) {
+				// Local sandbox testing only; the key lives in that site's wp-config.php.
+				$args['secret_key'] = FORMLINE_FS_SECRET_KEY;
+			}
+			$formline_fs = fs_dynamic_init( $args );
 		}
 	}
 
