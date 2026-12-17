@@ -4,7 +4,7 @@
  *
  * The product ID and public key are public (they ship in every copy of the plugin) and can be
  * overridden per environment with constants. The SDK is not started when:
- * - FORMLINE_DEV_PRO is on (development: Pro without a license), or
+ * - FORMLINE_DEV_PRO is on, on a local or development site (Pro without a license), or
  * - FORMLINE_FS_DISABLED is on (automated tests).
  * The secret key never ships: for sandbox purchases on a local site only, set
  * FORMLINE_FS_SECRET_KEY in that site's wp-config.php.
@@ -32,7 +32,7 @@ function formline_fs() {
 	if ( ! isset( $formline_fs ) ) {
 		$skip = '' === FORMLINE_FS_ID
 			|| '' === FORMLINE_FS_PUBLIC_KEY
-			|| ( defined( 'FORMLINE_DEV_PRO' ) && FORMLINE_DEV_PRO )
+			|| \Formline\Plan::dev_unlocked()
 			|| ( defined( 'FORMLINE_FS_DISABLED' ) && FORMLINE_FS_DISABLED );
 		if ( $skip ) {
 			$formline_fs = false;

@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Pro features run only when the Pro code is present (it is removed from the wordpress.org build)
- * and the site has a license. In development, FORMLINE_DEV_PRO unlocks it without a license.
+ * and the site has a license. On a local or development site, FORMLINE_DEV_PRO unlocks it
+ * without a license (it has no effect on production sites).
  */
 final class Plan {
 
@@ -34,11 +35,25 @@ final class Plan {
 		if ( ! defined( 'FORMLINE_PRO_LOADED' ) ) {
 			return false;
 		}
-		if ( defined( 'FORMLINE_DEV_PRO' ) && FORMLINE_DEV_PRO ) {
+		if ( self::dev_unlocked() ) {
 			return true;
 		}
 		$fs = formline_fs();
 		return $fs && $fs->can_use_premium_code();
+	}
+
+	/**
+	 * Whether the development switch unlocks Pro: FORMLINE_DEV_PRO on a site whose environment
+	 * type is "local" or "development" (wp-env, LocalWP…). Production sites ignore it.
+	 *
+	 * @param string|null $environment Environment type; defaults to wp_get_environment_type().
+	 * @param bool|null   $dev_switch  Switch value; defaults to the FORMLINE_DEV_PRO constant.
+	 * @return bool
+	 */
+	public static function dev_unlocked( $environment = null, $dev_switch = null ) {
+		$environment = null === $environment ? wp_get_environment_type() : $environment;
+		$dev_switch  = null === $dev_switch ? defined( 'FORMLINE_DEV_PRO' ) && FORMLINE_DEV_PRO : $dev_switch;
+		return $dev_switch && in_array( $environment, array( 'local', 'development' ), true );
 	}
 
 	/**
