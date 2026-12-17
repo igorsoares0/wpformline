@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Formline banner</title>
+<!--
+	Source of the wordpress.org banner. Render at 1544×500 (and 772×250) with
+	`node dev/brand/render.mjs`; the PNGs land in .wordpress-org/.
+-->
+<style>
+	@font-face {
+		font-family: "Geist";
+		src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+		font-weight: 100 900;
+	}
+
+	:root {
+		--ink: #1c1b19;
+		--ink-2: #57544e;
+		--bg: #f4f3f0;
+		--accent: #e0542c;
+		--green: #1f3b33;
+		--gold: #e9c46a;
+		--cream: #f7f2e7;
+	}
+
+	* { box-sizing: border-box; }
+
+	html, body {
+		margin: 0;
+		width: 1544px;
+		height: 500px;
+		overflow: hidden;
+		font-family: "Geist", system-ui, sans-serif;
+		color: var(--ink);
+		background: var(--bg);
+	}
+
+	.banner {
+		position: relative;
+		display: grid;
+		grid-template-columns: 760px 1fr;
+		height: 100%;
+		padding-left: 104px;
+	}
+
+	/* Brand */
+	.brand { display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+
+	.brand__name { display: flex; align-items: center; gap: 28px; }
+
+	.brand__name img { width: 112px; height: 112px; }
+
+	.brand__name h1 {
+		margin: 0;
+		font-size: 108px;
+		font-weight: 650;
+		letter-spacing: -0.045em;
+		line-height: 1;
+	}
+
+	.brand__tagline {
+		margin: 0;
+		font-size: 38px;
+		font-weight: 450;
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		color: var(--ink-2);
+	}
+
+	.brand__tagline b { font-weight: 600; color: var(--ink); }
+
+	.chips { display: flex; gap: 12px; }
+
+	.chips span {
+		padding: 9px 18px;
+		font-size: 20px;
+		font-weight: 500;
+		color: var(--ink-2);
+		background: #fff;
+		border: 1.5px solid #e2e0da;
+		border-radius: 999px;
+	}
+
+	/* Product glimpses */
+	.shots { position: relative; }
+
+	.conv {
+		position: absolute;
+		top: 58px;
+		left: 30px;
+		width: 470px;
+		height: 380px;
+		padding: 44px 44px 0;
+		color: var(--cream);
+		background: var(--green);
+		border-radius: 22px;
+		box-shadow: 0 30px 60px -24px rgba(28, 27, 25, 0.45);
+		transform: rotate(-3deg);
+		overflow: hidden;
+	}
+
+	.conv__bar { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(255, 255, 255, 0.12); }
+
+	.conv__bar span { display: block; width: 62%; height: 100%; background: var(--gold); }
+
+	.conv__q { margin: 0 0 22px; font-size: 30px; font-weight: 550; line-height: 1.15; letter-spacing: -0.02em; }
+
+	.conv__q em { margin-right: 10px; font-size: 20px; font-style: normal; color: var(--gold); }
+
+	.conv__opt {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 12px;
+		padding: 12px 16px;
+		font-size: 21px;
+		border: 1.5px solid rgba(247, 242, 231, 0.35);
+		border-radius: 10px;
+	}
+
+	.conv__opt.is-on { border-color: var(--gold); background: rgba(233, 196, 106, 0.14); }
+
+	.conv__opt b {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		font-size: 15px;
+		border: 1.5px solid currentColor;
+		border-radius: 6px;
+	}
+
+	.form {
+		position: absolute;
+		top: 136px;
+		left: 372px;
+		width: 330px;
+		padding: 32px 30px 30px;
+		background: #fff;
+		border-radius: 20px;
+		box-shadow: 0 30px 60px -20px rgba(28, 27, 25, 0.35);
+		transform: rotate(4deg);
+	}
+
+	.form h2 { margin: 0 0 20px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+
+	.form label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+
+	.form .field { height: 42px; margin-bottom: 16px; border: 1.5px solid #d9d6cf; border-radius: 9px; }
+
+	.form .field.is-focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(224, 84, 44, 0.14); }
+
+	.form button {
+		width: 100%;
+		height: 46px;
+		margin-top: 4px;
+		font: 600 18px/1 "Geist", sans-serif;
+		color: #fff;
+		background: var(--accent);
+		border: 0;
+		border-radius: 9px;
+	}
+</style>
+</head>
+<body>
+	<div class="banner">
+		<div class="brand">
+			<div class="brand__name">
+				<img src="../../.wordpress-org/icon.svg" alt="">
+				<h1>Formline</h1>
+			</div>
+			<p class="brand__tagline">Forms people <b>enjoy</b> filling in.<br>Classic or one question at a time.</p>
+			<div class="chips">
+				<span>Drag &amp; drop</span>
+				<span>Conversational</span>
+				<span>Payments</span>
+			</div>
+		</div>
+
+		<div class="shots" aria-hidden="true">
+			<div class="conv">
+				<div class="conv__bar"><span></span></div>
+				<p class="conv__q"><em>4 →</em>Roughly what budget are you working with?</p>
+				<div class="conv__opt"><b>A</b>Under $10k</div>
+				<div class="conv__opt is-on"><b>B</b>$10k – $25k</div>
+				<div class="conv__opt"><b>C</b>$25k+</div>
+			</div>
+			<div class="form">
+				<h2>Get in touch</h2>
+				<label>Name</label>
+				<div class="field"></div>
+				<label>Email</label>
+				<div class="field is-focus"></div>
+				<button type="button">Send</button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

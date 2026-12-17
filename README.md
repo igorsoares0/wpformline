@@ -150,6 +150,16 @@ In the dev site, emails are not sent: `dev/mu-plugins/formline-dev-mail-log.php`
 npm run build && npx wp-scripts plugin-zip
 ```
 
+## Brand assets
+
+`.wordpress-org/` holds the plugin directory assets (icon 128/256 + SVG, banner 772×250 and
+1544×500). They go to the SVN `assets/` folder, not into the plugin zip. Sources: `.wordpress-org/icon.svg`
+and `dev/brand/banner.html`; re-render every PNG (plus the Freemius icon in
+`freemius/assets/img/formline.png`) with `node dev/brand/render.mjs`. Screenshots (`.wordpress-org/screenshot-N.png`,
+captions in `readme.txt`) come from `node dev/brand/screenshots.mjs`: it seeds a demo form with entries
+(`dev/brand/seed.php`), captures the free plan with other plugins' UI hidden, then removes the demo data. The admin menu icon is the same
+"F" as a monochrome SVG (`AdminPage::MENU_ICON`).
+
 ## REST API (`/wp-json/formline/v1`)
 
 | Method | Route | Access |

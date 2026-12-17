@@ -163,7 +163,7 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 	}, [ onClose ] );
 
 	const templates = useMemo( () => ( data ? data.templates : [] ), [ data ] );
-	const visible = templates.filter( ( t ) => {
+	const matches = templates.filter( ( t ) => {
 		const q = search.trim().toLowerCase();
 		return (
 			( category === 'all' || t.category === category ) &&
@@ -171,6 +171,13 @@ export default function TemplateLibrary( { onClose, onCreate } ) {
 				`${ t.title } ${ t.description }`.toLowerCase().includes( q ) )
 		);
 	} );
+	// Free plan: the templates people can use come first, Pro ones after.
+	const visible = config.isPro
+		? matches
+		: [
+				...matches.filter( ( t ) => ! t.pro ),
+				...matches.filter( ( t ) => t.pro ),
+			];
 
 	const create = async ( template ) => {
 		setBusy( template ? template.id : 'blank' );

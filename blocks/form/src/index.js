@@ -25,6 +25,15 @@ import './editor.scss';
 
 const settings = window.formlineBlock || { formsUrl: '', canManage: false };
 
+// The Formline "F": form lines and a typing cursor (same drawing as the plugin icon).
+const formlineIcon = (
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+		<rect x="3.5" y="3" width="3.2" height="14" rx="1.6" />
+		<rect x="3.5" y="3" width="12.5" height="3.2" rx="1.6" />
+		<rect x="3.5" y="8.6" width="8.3" height="3.2" rx="1.6" />
+		<rect x="13.4" y="8" width="1.8" height="4.4" rx="0.9" />
+	</svg>
+);
 function useForms() {
 	const [ forms, setForms ] = useState( null );
 	useEffect( () => {
@@ -79,7 +88,7 @@ function Edit( { attributes, setAttributes } ) {
 		return (
 			<div { ...blockProps }>
 				<Placeholder
-					icon="feedback"
+					icon={ formlineIcon }
 					label="Form"
 					instructions={
 						forms.length
@@ -150,6 +159,7 @@ function Edit( { attributes, setAttributes } ) {
 }
 
 registerBlockType( metadata.name, {
+	icon: formlineIcon,
 	edit: Edit,
 	save: () => null,
 } );

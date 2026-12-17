@@ -20,6 +20,12 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AdminPage {
 
+	/**
+	 * Menu icon: the Formline "F" as a monochrome SVG (WordPress paints it in the admin colors).
+	 * Source: four rounded bars on a 20×20 grid, like .wordpress-org/icon.svg without the tile.
+	 */
+	const MENU_ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PHJlY3QgeD0iMy41IiB5PSIzIiB3aWR0aD0iMy4yIiBoZWlnaHQ9IjE0IiByeD0iMS42IiBmaWxsPSJibGFjayIvPjxyZWN0IHg9IjMuNSIgeT0iMyIgd2lkdGg9IjEyLjUiIGhlaWdodD0iMy4yIiByeD0iMS42IiBmaWxsPSJibGFjayIvPjxyZWN0IHg9IjMuNSIgeT0iOC42IiB3aWR0aD0iOC4zIiBoZWlnaHQ9IjMuMiIgcng9IjEuNiIgZmlsbD0iYmxhY2siLz48cmVjdCB4PSIxMy40IiB5PSI4IiB3aWR0aD0iMS44IiBoZWlnaHQ9IjQuNCIgcng9IjAuOSIgZmlsbD0iYmxhY2siLz48L3N2Zz4=';
+
 	const SLUG          = 'formline-forms';
 	const ENTRIES_SLUG  = 'formline-entries';
 	const SETTINGS_SLUG = 'formline-settings';
@@ -54,7 +60,7 @@ final class AdminPage {
 			Installer::CAPABILITY,
 			self::SLUG,
 			array( __CLASS__, 'render' ),
-			'dashicons-feedback',
+			self::MENU_ICON,
 			30
 		);
 		add_submenu_page( self::SLUG, __( 'All forms', 'formline' ), __( 'All forms', 'formline' ), Installer::CAPABILITY, self::SLUG );
