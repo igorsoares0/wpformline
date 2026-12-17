@@ -146,9 +146,17 @@ In the dev site, emails are not sent: `dev/mu-plugins/formline-dev-mail-log.php`
 `npm run cli -- tail -n 5 /var/www/html/wp-content/formline-mail.log`.
 
 ```sh
-# Release zip: build first, then
-npm run build && npx wp-scripts plugin-zip
+# Release zips (dist/, git-ignored): builds, then packs only package.json "files"
+npm run release
+#   dist/formline-pro-<version>.zip           → upload to Freemius ("Deploy a paid version");
+#                                                Freemius generates the wordpress.org free version
+#   dist/formline-free-preview-<version>.zip  → local stand-in for that free version (premium paths
+#                                                removed); for Plugin Check only, never shipped
+npm run cli -- wp plugin check /var/www/html/wp-content/plugins/formline/dist/free/formline
 ```
+
+Plugin Check on the free build reports nothing in Formline's own code; every finding is in the bundled
+Freemius SDK (third-party, accepted on wordpress.org).
 
 ## Brand assets
 
