@@ -84,6 +84,27 @@ function Spam( { values, set } ) {
 				<ToggleGroupControl
 					{ ...control }
 					isBlock
+					label="How visitors reach this site"
+					help={
+						values.client_ip_source === 'cloudflare'
+							? 'Visitor addresses are read from Cloudflare, and only from Cloudflare’s own servers.'
+							: 'Pick Cloudflare if this site is behind it; otherwise every visitor may share one rate limit.'
+					}
+					value={ values.client_ip_source || 'direct' }
+					onChange={ ( v ) => v && set( { client_ip_source: v } ) }
+				>
+					<ToggleGroupControlOption
+						value="direct"
+						label="Direct connection"
+					/>
+					<ToggleGroupControlOption
+						value="cloudflare"
+						label="Through Cloudflare"
+					/>
+				</ToggleGroupControl>
+				<ToggleGroupControl
+					{ ...control }
+					isBlock
 					label="When a submission looks like spam"
 					value={ values.spam_action }
 					onChange={ ( v ) => v && set( { spam_action: v } ) }

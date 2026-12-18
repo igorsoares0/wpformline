@@ -152,17 +152,18 @@ final class Antispam {
 	}
 
 	/**
-	 * Client IP. Uses REMOTE_ADDR; sites behind a proxy/CDN should filter `formline_client_ip`.
+	 * Client IP: REMOTE_ADDR, or Cloudflare's header when Settings › Spam & security says so
+	 * (see ClientIp). Other proxies can filter `formline_client_ip`.
 	 *
 	 * @return string
 	 */
 	public static function client_ip() {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip = ClientIp::resolve();
 
 		/**
-		 * Filters the client IP (e.g. to read CF-Connecting-IP behind Cloudflare).
+		 * Filters the client IP (e.g. for a proxy other than Cloudflare).
 		 *
-		 * @param string $ip IP from REMOTE_ADDR.
+		 * @param string $ip IP from REMOTE_ADDR, or from CF-Connecting-IP in Cloudflare mode.
 		 */
 		$ip = (string) apply_filters( 'formline_client_ip', $ip );
 

@@ -7,6 +7,8 @@
 
 namespace Formline;
 
+use Formline\Submission\ClientIp;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -36,6 +38,8 @@ final class Settings {
 			'spam_action'              => 'discard',
 			// Maximum submissions per IP per minute. 0 disables rate limiting.
 			'rate_limit'               => 5,
+			// Where the visitor IP comes from: `direct` (REMOTE_ADDR) or `cloudflare` (CF-Connecting-IP from Cloudflare addresses).
+			'client_ip_source'         => 'direct',
 			// Minimum seconds between page render and submit.
 			'min_submit_time'          => 3,
 			// Treat submissions containing words from Settings › Discussion › Disallowed Comment Keys as spam.
@@ -118,6 +122,9 @@ final class Settings {
 			switch ( $key ) {
 				case 'spam_action':
 					$clean[ $key ] = 'mark' === $value ? 'mark' : 'discard';
+					break;
+				case 'client_ip_source':
+					$clean[ $key ] = in_array( $value, ClientIp::SOURCES, true ) ? $value : 'direct';
 					break;
 				case 'captcha_provider':
 					$clean[ $key ] = in_array( $value, array( 'none', 'turnstile', 'recaptcha' ), true ) ? $value : 'none';
