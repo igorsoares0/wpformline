@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Formline
  * Description:       Lightweight, cache-friendly forms with a drag-and-drop builder.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            formline
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FORMLINE_VERSION', '0.1.0' );
+define( 'FORMLINE_VERSION', '1.0.0' );
 define( 'FORMLINE_PLUGIN_FILE', __FILE__ );
 define( 'FORMLINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FORMLINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

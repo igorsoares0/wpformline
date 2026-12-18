@@ -1,10 +1,10 @@
 === Formline ===
-Contributors: fbplugin
+Contributors: igrx
 Tags: contact form, form builder, forms, survey, newsletter
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,5 +109,5 @@ The admin app and the block are built from the unminified sources in `admin/src`
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 =
 * First release.
