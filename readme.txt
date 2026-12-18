@@ -8,11 +8,11 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Beautiful, fast forms with a drag-and-drop builder. Works with page caching. Unlimited forms, entries and CSV export, free.
+Forms that look like part of your site: they use your theme's fonts. Unlimited forms and entries, auto-replies and spam protection, free.
 
 == Description ==
 
-Formline is a form builder for people who care how their site looks. Build contact forms, sign-ups and surveys in a full-screen editor that shows the form with your theme's fonts and sizes, then add it to any page with a block or a shortcode.
+Most form plugins drop a generic box onto your page, and then you fix it with CSS. Formline starts from your theme instead: the editor shows your form with your site's fonts and sizes, so what you build is what visitors see. Add it to any page with a block or a shortcode.
 
 = Build =
 
