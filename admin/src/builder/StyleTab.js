@@ -166,7 +166,7 @@ export default function StyleTab( { style = {}, presets, dispatch } ) {
 			>
 				<div>
 					<p className="formline-label-text">
-						Primary{ ' ' }
+						Button and accent color{ ' ' }
 						<span className="formline-mono formline-muted">
 							{ resolved.colors.primary }
 						</span>

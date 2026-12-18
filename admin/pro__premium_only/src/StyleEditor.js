@@ -321,6 +321,10 @@ export default function StyleEditor( { resolved, update, form, dispatch } ) {
 				title="Button"
 				summary={ `${ resolved.button.width === 'full' ? 'Full width' : 'Fit text' }, ${ resolved.button.style }` }
 			>
+				<p className="formline-help">
+					The button color is the Button and accent color, under
+					Colors.
+				</p>
 				<ToggleGroupControl
 					{ ...control }
 					isBlock
