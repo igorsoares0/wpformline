@@ -181,6 +181,21 @@ final class Handler {
 		 */
 		$values = (array) apply_filters( 'formline_before_save_entry', $values, $schema );
 
+		/**
+		 * Filters an error that stops the entry from being stored, e.g. an upload that couldn't be saved.
+		 *
+		 * @param \WP_Error|null       $error  Default null.
+		 * @param array<string, mixed> $values Values keyed by field id.
+		 * @param Schema               $form   Form schema.
+		 */
+		$save_error = apply_filters( 'formline_save_entry_error', null, $values, $schema );
+		if ( is_wp_error( $save_error ) ) {
+			return array(
+				'outcome' => self::OUTCOME_ERROR,
+				'error'   => $save_error,
+			);
+		}
+
 		// 5. Store entry and values in one transaction.
 		$entry_id = $this->entries->create( $schema->form_id(), $values, $meta );
 		if ( is_wp_error( $entry_id ) ) {

@@ -9,6 +9,7 @@ namespace Formline\Pro\Fields;
 
 use Formline\Fields\AbstractField;
 use Formline\Pro\Assets;
+use Formline\Pro\Uploads;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -125,7 +126,7 @@ class File extends AbstractField {
 			return sprintf( _n( 'You can attach %d file.', 'You can attach up to %d files.', $field['maxFiles'], 'formline' ), $field['maxFiles'] );
 		}
 		foreach ( $value as $file ) {
-			if ( UPLOAD_ERR_OK !== $file['error'] || ! is_file( $file['tmp_name'] ) ) {
+			if ( UPLOAD_ERR_OK !== $file['error'] || ! Uploads::is_upload( $file['tmp_name'] ) ) {
 				return __( 'The upload didn’t finish. Please try again.', 'formline' );
 			}
 			if ( $file['size'] > $field['maxSizeMb'] * MB_IN_BYTES ) {
