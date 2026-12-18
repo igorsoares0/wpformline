@@ -317,6 +317,53 @@ class PaymentsTest extends ProTestCase {
 		$this->assertSame( 1, $this->checkout_calls() );
 	}
 
+	public function test_a_payment_shown_by_the_total_uses_the_server_total() {
+		$form_id = $this->form();
+		$repo    = new \Formline\Forms\FormRepository();
+		$schema  = $repo->get( $form_id )['schema'];
+		foreach ( $schema['fields'] as $i => $field ) {
+			if ( 'payment' === $field['type'] ) {
+				$schema['fields'][ $i ]['conditions'] = array(
+					'action' => 'show',
+					'match'  => 'all',
+					'rules'  => array(
+						array(
+							'field' => 'f_tot',
+							'op'    => 'gt',
+							'value' => '100',
+						),
+					),
+				);
+			}
+		}
+		$repo->update( $form_id, array( 'schema' => $schema ) );
+
+		// 10 seats = 499.00, but the visitor claims the total is 0 to hide the payment.
+		$forged = $this->valid_params(
+			$form_id,
+			array(
+				'f_name'  => 'Ana',
+				'f_email' => 'ana@example.com',
+				'f_qty'   => '10',
+				'f_tot'   => '0',
+			)
+		);
+		$this->assertSame( 'redirect', $this->submit( $form_id, $forged )->get_data()['type'], 'The total is computed on the server' );
+		$this->assertSame( 49900, $this->requests[0][1]['body']['line_items'][0]['price_data']['unit_amount'] );
+
+		// 1 seat = 49.90: under the threshold, so the payment is hidden and nothing is charged.
+		$small = $this->valid_params(
+			$form_id,
+			array(
+				'f_name'  => 'Ana',
+				'f_email' => 'ana@example.com',
+				'f_qty'   => '1',
+			)
+		);
+		$this->assertSame( 'message', $this->submit( $form_id, $small )->get_data()['type'] );
+		$this->assertSame( 1, $this->checkout_calls() );
+	}
+
 	public function test_a_payment_off_the_conversation_path_is_not_charged() {
 		$form_id = $this->create_form(
 			array(

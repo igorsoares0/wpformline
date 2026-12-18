@@ -82,19 +82,51 @@ final class Calculations {
 				continue;
 			}
 			if ( 'calculation' === $field['type'] ) {
-				try {
-					$result = Formula::evaluate( $field['formula'], $vars );
-				} catch ( \InvalidArgumentException $e ) {
-					$result = 0.0;
-				}
-				$result                 = round( $result, (int) $field['decimals'] );
-				$values[ $field['id'] ] = (string) $result;
+				$values[ $field['id'] ] = self::evaluate( $field, $vars );
 			}
 			if ( ! empty( $field['name'] ) ) {
 				$vars[ $field['name'] ] = self::number_for( $field, isset( $values[ $field['id'] ] ) ? $values[ $field['id'] ] : '' );
 			}
 		}
 		return $values;
+	}
+
+	/**
+	 * Result of one calculation field for the answers seen before it, in form order. Used while
+	 * deciding visibility, so rules on a total see the server's number, never the visitor's.
+	 *
+	 * @param array<string, mixed> $field Calculation field.
+	 * @param array<string, mixed> $seen  Answers of the visible fields before it, keyed by id.
+	 * @param Schema               $schema Schema.
+	 * @return string
+	 */
+	public static function value_for( array $field, array $seen, $schema ) {
+		$vars = array();
+		foreach ( $schema->fields() as $other ) {
+			if ( $other['id'] === $field['id'] ) {
+				break;
+			}
+			if ( ! empty( $other['name'] ) ) {
+				$vars[ $other['name'] ] = isset( $seen[ $other['id'] ] ) ? self::number_for( $other, $seen[ $other['id'] ] ) : 0.0;
+			}
+		}
+		return self::evaluate( $field, $vars );
+	}
+
+	/**
+	 * Evaluates a calculation field's formula, rounded to its decimals; invalid formulas give 0.
+	 *
+	 * @param array<string, mixed> $field Calculation field.
+	 * @param array<string, float> $vars  Values by field name.
+	 * @return string
+	 */
+	private static function evaluate( array $field, array $vars ) {
+		try {
+			$result = Formula::evaluate( $field['formula'], $vars );
+		} catch ( \InvalidArgumentException $e ) {
+			$result = 0.0;
+		}
+		return (string) round( $result, (int) $field['decimals'] );
 	}
 
 	/**

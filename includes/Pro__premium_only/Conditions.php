@@ -179,7 +179,6 @@ final class Conditions {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function visible_fields( $fields, $input, $schema ) {
-		unset( $schema );
 		$registry = Plugin::instance()->fields();
 		$seen     = array();
 		$visible  = array();
@@ -190,7 +189,10 @@ final class Conditions {
 			}
 			$visible[] = $field;
 			$type      = $registry->get( $field['type'] );
-			if ( $type && $type->has_value() && isset( $input[ $field['id'] ] ) ) {
+			if ( 'calculation' === $field['type'] && $schema ) {
+				// The server's result, in form order: what the visitor sends for a total is ignored.
+				$seen[ $field['id'] ] = Calculations::value_for( $field, $seen, $schema );
+			} elseif ( $type && $type->has_value() && isset( $input[ $field['id'] ] ) ) {
 				$seen[ $field['id'] ] = $type->sanitize_value( $input[ $field['id'] ], $field );
 			}
 		}
