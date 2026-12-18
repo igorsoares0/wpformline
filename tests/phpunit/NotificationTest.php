@@ -127,15 +127,61 @@ class NotificationTest extends TestCase {
 		$this->assertCount( 0, $this->mails );
 	}
 
-	public function test_free_plugin_keeps_one_notification() {
+	public function test_free_plugin_keeps_two_notifications() {
 		$schema                  = $this->contact_schema();
 		$schema['notifications'] = array(
 			array( 'to' => 'a@example.com' ),
 			array( 'to' => 'b@example.com' ),
+			array( 'to' => 'c@example.com' ),
 		);
 		$form                    = ( new \Formline\Forms\FormRepository() )->get( $this->create_form( $schema ) );
 
-		$this->assertCount( 1, $form['schema']['notifications'] );
+		$this->assertCount( 2, $form['schema']['notifications'], 'A team alert and a copy to the respondent' );
+	}
+
+	public function test_copy_to_the_respondent_goes_to_their_answer() {
+		$schema                  = $this->contact_schema();
+		$schema['notifications'] = array(
+			array(
+				'to'      => '{admin_email}',
+				'subject' => 'New entry',
+			),
+			array(
+				'to'      => '{field:email}',
+				'subject' => 'We got your message',
+				'body'    => 'Thanks! {all_fields}',
+			),
+		);
+		$form_id                 = $this->create_form( $schema );
+
+		$response = $this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 2, $this->mails );
+		$this->assertSame( 'New entry', $this->mails[0]['subject'], 'The team alert keeps its own text' );
+		$this->assertNotContains( 'jane@example.com', (array) $this->mails[0]['to'] );
+		$this->assertSame( array( 'jane@example.com' ), $this->mails[1]['to'] );
+		$this->assertSame( 'We got your message', $this->mails[1]['subject'] );
+		$this->assertStringContainsString( 'Thanks!', $this->mails[1]['message'] );
+	}
+
+	public function test_copy_without_an_answered_email_is_skipped_not_failed() {
+		$schema                          = $this->contact_schema();
+		$schema['fields'][1]['required'] = false; // The email field.
+		$schema['notifications']         = array(
+			array( 'to' => '{admin_email}' ),
+			array( 'to' => '{field:email}' ),
+		);
+		$form_id                         = $this->create_form( $schema );
+		$values                          = $this->values();
+		unset( $values['f_email'] );
+
+		$response = $this->submit( $form_id, $this->valid_params( $form_id, $values ) );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 1, $this->mails, 'Only the team alert' );
+
+		global $wpdb;
+		$status = $wpdb->get_var( "SELECT notification_status FROM {$wpdb->prefix}formline_entries ORDER BY id DESC LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->assertSame( 'sent', $status );
 	}
 
 	public function test_notification_args_filter() {

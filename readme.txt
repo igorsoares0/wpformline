@@ -26,7 +26,7 @@ Formline is a form builder for people who care how their site looks. Build conta
 
 * **Fast front end.** Forms are rendered by PHP; the script that sends them is about 3 KB. No React on your pages, and forms still work with JavaScript turned off.
 * **Works with page caching.** Spam protection doesn't rely on nonces: a hidden honeypot, a signed time trap and a per-visitor rate limit stop bots on cached pages too. Cloudflare Turnstile or reCAPTCHA v3 are optional.
-* **Email notifications** with smart tags such as `{field:email}` and `{all_fields}`, and a test email button.
+* **Email notifications** with smart tags such as `{field:email}` and `{all_fields}`: an alert to your team and an auto-reply to the person who answered, each with its own text and a test email button.
 * **Confirmations**: show a message or send people to another page.
 * **Accessible**: real labels, error messages tied to their fields, and keyboard-friendly controls.
 
@@ -44,7 +44,7 @@ Formline Pro is an optional paid upgrade, bought from inside the plugin (**Forml
 * **Stripe payments**, with no extra fee on top of Stripe's.
 * **Integrations**: webhooks, Mailchimp and Google Sheets.
 * **Full style editor**: bundled fonts, background and heading colors, labels inside the fields, split and background-image layouts, and more templates.
-* **More notifications**, conditional emails, ratings and NPS fields.
+* **More than two notifications**, emails sent only when an answer matches, ratings and NPS fields.
 
 The free plugin is complete on its own and never stops working.
 

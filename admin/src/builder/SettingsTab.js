@@ -309,11 +309,146 @@ function Notifications( { form, dispatch, notify } ) {
 					</>
 				) }
 			</div>
+			<RespondentCopy
+				form={ form }
+				dispatch={ dispatch }
+				notify={ notify }
+			/>
 			<ProUpsell
-				feature="Multiple notifications"
-				text="Add another notification, or send one only when an answer matches (for example, sales leads to sales@)."
+				feature="More notifications"
+				text="Add more notifications, or send one only when an answer matches (for example, sales leads to sales@)."
 			/>
 		</>
+	);
+}
+
+/**
+ * The second free notification: a copy of the answers to the person who filled in the form.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.form     Draft form.
+ * @param {Function} props.dispatch Reducer dispatch.
+ * @param {Function} props.notify   Toast.
+ */
+function RespondentCopy( { form, dispatch, notify } ) {
+	const fields = form.schema.fields;
+	const emailFields = fields.filter(
+		( field ) => field.type === 'email' && field.name
+	);
+	const fallback = {
+		enabled: false,
+		to: emailFields.length ? `{field:${ emailFields[ 0 ].name }}` : '',
+		replyTo: '',
+		subject: 'We got your message',
+		body: 'Thanks for getting in touch! Here is a copy of what you sent:\n\n{all_fields}',
+	};
+	const notification = ( form.schema.notifications || [] )[ 1 ] || fallback;
+	const update = ( patch ) =>
+		dispatch( { type: 'UPDATE_NOTIFICATION', index: 1, patch, fallback } );
+	const [ sending, setSending ] = useState( false );
+	const on = !! notification.enabled;
+
+	return (
+		<div className="formline-settings-card">
+			<ToggleControl
+				__nextHasNoMarginBottom
+				label="Auto-reply to the person who answered"
+				help={
+					emailFields.length
+						? 'Sends them a confirmation with a copy of their answers.'
+						: 'Add an Email field to the form to send a copy.'
+				}
+				checked={ on }
+				disabled={ ! emailFields.length && ! on }
+				onChange={ ( enabled ) => update( { enabled } ) }
+			/>
+			{ on && (
+				<>
+					<SelectControl
+						{ ...control }
+						label="Send to"
+						help="The address they typed in this field."
+						value={ notification.to }
+						options={ emailFields.map( ( field ) => ( {
+							label: field.label || field.name,
+							value: `{field:${ field.name }}`,
+						} ) ) }
+						onChange={ ( to ) => update( { to } ) }
+					/>
+					<div>
+						<TextControl
+							{ ...control }
+							label="Subject"
+							value={ notification.subject }
+							onChange={ ( subject ) => update( { subject } ) }
+						/>
+						<TagChips
+							fields={ fields }
+							onPick={ ( tag ) =>
+								update( {
+									subject: `${ notification.subject || '' }${ tag }`,
+								} )
+							}
+						/>
+					</div>
+					<div>
+						<TextareaControl
+							__nextHasNoMarginBottom
+							label="Message"
+							rows={ 5 }
+							value={ notification.body }
+							onChange={ ( body ) => update( { body } ) }
+						/>
+						<TagChips
+							fields={ fields }
+							extra={ [
+								{ label: 'All answers', tag: '{all_fields}' },
+							] }
+							onPick={ ( tag ) =>
+								update( {
+									body: `${ notification.body || '' }${ tag }`,
+								} )
+							}
+						/>
+					</div>
+					<div>
+						<Button
+							variant="secondary"
+							isBusy={ sending }
+							disabled={ sending }
+							onClick={ async () => {
+								setSending( true );
+								try {
+									// The test goes to you: the real recipient is only known once someone answers.
+									const result = await sendTestEmail( {
+										formId: form.id,
+										schema: form.schema,
+										notification: {
+											...notification,
+											to: '{admin_email}',
+										},
+									} );
+									notify(
+										`Test email sent to ${ result.to.join( ', ' ) }`
+									);
+								} catch ( e ) {
+									notify(
+										e.message ||
+											'The test email could not be sent.'
+									);
+								}
+								setSending( false );
+							} }
+						>
+							Send test email
+						</Button>
+						<p className="formline-help">
+							The test goes to the site admin address.
+						</p>
+					</div>
+				</>
+			) }
+		</div>
 	);
 }
 

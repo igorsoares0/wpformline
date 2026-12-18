@@ -292,11 +292,12 @@ final class Sanitizer {
 			return array();
 		}
 		/**
-		 * Filters how many notifications a form may have. The free plugin sends one.
+		 * Filters how many notifications a form may have. The free plugin sends two: a team alert
+		 * and a copy to the person who answered.
 		 *
 		 * @param int $max Maximum notifications.
 		 */
-		$max = max( 1, (int) apply_filters( 'formline_max_notifications', 1 ) );
+		$max = max( 1, (int) apply_filters( 'formline_max_notifications', 2 ) );
 
 		$out = array();
 		foreach ( array_slice( array_values( $raw ), 0, $max ) as $index => $item ) {

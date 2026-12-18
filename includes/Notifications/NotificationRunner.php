@@ -121,6 +121,10 @@ final class NotificationRunner {
 			}
 			$args = Mailer::build( $notification, $context );
 			if ( null === $args ) {
+				// A copy to the person who answered, who left the (optional) email empty: nothing to send.
+				if ( false !== strpos( (string) $notification['to'], '{field:' ) ) {
+					continue;
+				}
 				$ok = false;
 				continue;
 			}

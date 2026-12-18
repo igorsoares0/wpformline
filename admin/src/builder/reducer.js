@@ -249,11 +249,19 @@ export function reducer( state, action ) {
 							? form.schema.notifications
 							: [ defaultNotification() ];
 					const target = action.index || 0;
+					// A notification that doesn't exist yet starts from `action.fallback`.
+					const base = [ ...list ];
+					while ( base.length <= target ) {
+						base.push( {
+							...( action.fallback || defaultNotification() ),
+							id: `n${ base.length + 1 }`,
+						} );
+					}
 					return {
 						...form,
 						schema: {
 							...form.schema,
-							notifications: list.map( ( item, index ) =>
+							notifications: base.map( ( item, index ) =>
 								index === target
 									? { ...item, ...action.patch }
 									: item

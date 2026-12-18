@@ -27,7 +27,7 @@ One codebase, two builds (Freemius). Everything Pro lives in paths containing `_
 which the Freemius deployment strips from the wordpress.org build:
 
 - `includes/Pro__premium_only/` — PHP modules (namespace `Formline\Pro\`): conditional logic,
-  multiple/conditional notifications, multi-step (`page_break`), file uploads (protected folder +
+  more than two notifications and conditional ones (free has a team alert plus an auto-reply), multi-step (`page_break`), file uploads (protected folder +
   authenticated download), visual fields (option cards, toggle, `rating`, `nps`, input icons) and the
   full style editor (Pro presets, split and background layouts). Second wave: calculated fields
   (`calculation`, safe formula parser shared by PHP and JS), Stripe payments (`payment`), webhooks,
