@@ -26,6 +26,17 @@ final class Handler {
 	const OUTCOME_NOT_FOUND = 'not_found';
 	const OUTCOME_ERROR     = 'error';
 
+	const OUTCOME_RATE_LIMITED = 'rate_limited';
+
+	/**
+	 * Message for a person who sent too many submissions in a minute.
+	 *
+	 * @return string
+	 */
+	public static function rate_limit_message() {
+		return __( 'Too many submissions from your connection. Please wait a minute and try again.', 'formline' );
+	}
+
 	/**
 	 * Entry storage.
 	 *
@@ -72,6 +83,12 @@ final class Handler {
 
 		// 2. Built-in antispam layers. Spam always looks like a success to the sender.
 		$spam_reason = Antispam::check( $schema->form_id(), $params, $ip_hash, (int) $schema->setting_or_global( 'rateLimit', 'rate_limit' ) );
+
+		// Over the limit: say so instead of faking a success, so a person knows to retry. Every request
+		// over the limit gets this answer, bot or not (see Antispam::check()).
+		if ( 'rate_limit' === $spam_reason ) {
+			return array( 'outcome' => self::OUTCOME_RATE_LIMITED );
+		}
 
 		// 2b. Optional challenge. A failed challenge is not silent: a real person may need to retry.
 		$provider = Captcha::active_provider( $schema->settings()['challenge'] );
@@ -128,7 +145,7 @@ final class Handler {
 		);
 
 		if ( null !== $spam_reason ) {
-			if ( 'mark' === $schema->setting_or_global( 'spamAction', 'spam_action' ) && 'rate_limit' !== $spam_reason ) {
+			if ( 'mark' === $schema->setting_or_global( 'spamAction', 'spam_action' ) ) {
 				$this->entries->create( $schema->form_id(), $values, array_merge( $meta, array( 'status' => 'spam' ) ) );
 			}
 			return array(

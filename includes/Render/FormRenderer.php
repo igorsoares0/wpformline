@@ -14,6 +14,7 @@ use Formline\Settings;
 use Formline\Style\Style;
 use Formline\Submission\Antispam;
 use Formline\Submission\Captcha;
+use Formline\Submission\Handler;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -199,7 +200,7 @@ final class FormRenderer {
 	 * Status passed back by the no-JS redirect (`?formline_status=success&formline_form=42`).
 	 *
 	 * @param int $form_id Form ID.
-	 * @return string `success`, `error` or ''.
+	 * @return string `success`, a notice key (`error`, `rate_limit`, …) or ''.
 	 */
 	private static function nojs_status( $form_id ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display flag.
@@ -224,7 +225,10 @@ final class FormRenderer {
 		 */
 		return (array) apply_filters(
 			'formline_status_notices',
-			array( 'error' => __( 'There was a problem with your submission. Please check the fields and try again.', 'formline' ) )
+			array(
+				'error'      => __( 'There was a problem with your submission. Please check the fields and try again.', 'formline' ),
+				'rate_limit' => Handler::rate_limit_message(),
+			)
 		);
 	}
 

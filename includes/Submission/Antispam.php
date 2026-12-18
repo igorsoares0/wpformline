@@ -58,8 +58,11 @@ final class Antispam {
 	 * @return string|null Reason (`honeypot`, `time_trap`, `rate_limit`) or null when the request looks legit.
 	 */
 	public static function check( $form_id, array $params, $ip_hash, $limit = null ) {
-		// Count every attempt first, so bots tripping the other layers still use up their quota.
-		$rate_limited = self::is_rate_limited( $ip_hash, $limit );
+		// Count every attempt, so bots tripping the other layers still use up their quota. Over the
+		// limit the answer is the same whatever the other layers say, so it can't be used to probe them.
+		if ( self::is_rate_limited( $ip_hash, $limit ) ) {
+			return 'rate_limit';
+		}
 
 		$honeypot = self::honeypot_name( $form_id );
 		if ( isset( $params[ $honeypot ] ) && '' !== $params[ $honeypot ] ) {
@@ -69,10 +72,6 @@ final class Antispam {
 		$token = isset( $params[ self::TIME_KEY ] ) && is_string( $params[ self::TIME_KEY ] ) ? $params[ self::TIME_KEY ] : '';
 		if ( ! self::verify_time_token( $form_id, $token ) ) {
 			return 'time_trap';
-		}
-
-		if ( $rate_limited ) {
-			return 'rate_limit';
 		}
 
 		return null;

@@ -174,12 +174,71 @@ class SubmitEndpointTest extends TestCase {
 		$this->assertSame( 'Thanks, Jane Doe!', $this->submit( $form_id, $params )->get_data()['html'] );
 	}
 
-	public function test_rate_limit_silently_drops_after_five() {
+	public function test_rate_limit_tells_the_sender_to_wait() {
 		$form_id = $this->create_form();
-		for ( $i = 0; $i < 6; $i++ ) {
+		for ( $i = 0; $i < 5; $i++ ) {
 			$this->assertSame( 200, $this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) )->get_status() );
 		}
+
+		$response = $this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) );
+		$this->assertSame( 429, $response->get_status(), 'A real person over the limit must not see a fake success' );
+		$this->assertSame( 'formline_rate_limited', $response->get_data()['code'] );
+		$this->assertNotEmpty( $response->get_data()['message'] );
+		$this->assertSame( '60', (string) $response->get_headers()['Retry-After'] );
 		$this->assertSame( 5, $this->count_entries( $form_id ) );
+	}
+
+	public function test_rate_limit_is_not_stored_as_spam_in_mark_mode() {
+		update_option( 'formline_settings', array( 'spam_action' => 'mark' ) );
+		$form_id = $this->create_form();
+		for ( $i = 0; $i < 6; $i++ ) {
+			$this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) );
+		}
+		$this->assertSame( 5, $this->count_entries( $form_id ), 'The sender is told to retry, so nothing is kept' );
+	}
+
+	public function test_over_the_limit_the_answer_does_not_reveal_the_other_layers() {
+		$form_id = $this->create_form();
+		for ( $i = 0; $i < 5; $i++ ) {
+			$this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) );
+		}
+		$params = $this->valid_params( $form_id, $this->values() );
+
+		$params[ Antispam::honeypot_name( $form_id ) ] = 'http://spam.example';
+
+		$this->assertSame( 429, $this->submit( $form_id, $params )->get_status(), 'Same answer as a clean request over the limit' );
+	}
+
+	public function test_bots_under_the_limit_still_get_a_fake_success() {
+		$form_id = $this->create_form();
+		$params  = $this->valid_params( $form_id, $this->values() );
+
+		$params[ Antispam::honeypot_name( $form_id ) ] = 'http://spam.example';
+
+		$this->assertSame( 200, $this->submit( $form_id, $params )->get_status() );
+		$this->assertSame( 0, $this->count_entries( $form_id ) );
+	}
+
+	public function test_nojs_rate_limit_redirects_with_an_error() {
+		$form_id = $this->create_form();
+		for ( $i = 0; $i < 5; $i++ ) {
+			$this->submit( $form_id, $this->valid_params( $form_id, $this->values() ) );
+		}
+		$params = $this->valid_params( $form_id, $this->values() );
+
+		$params['_formline_nojs'] = '1';
+
+		$response = $this->submit( $form_id, $params );
+		$location = $response->get_headers()['Location'];
+		$this->assertSame( 303, $response->get_status() );
+		$this->assertStringContainsString( 'formline_status=rate_limit', $location );
+		$this->assertStringNotContainsString( 'formline_status=success', $location );
+
+		$_GET['formline_form']   = (string) $form_id;
+		$_GET['formline_status'] = 'rate_limit';
+		$html                    = do_shortcode( '[formline id="' . $form_id . '"]' );
+		unset( $_GET['formline_form'], $_GET['formline_status'] );
+		$this->assertStringContainsString( 'Too many submissions', $html );
 	}
 
 	public function test_nojs_submission_redirects_back() {

@@ -7,6 +7,7 @@
 
 namespace Formline\Rest;
 
+use Formline\Submission\Antispam;
 use Formline\Submission\Handler;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -82,6 +83,17 @@ final class SubmitController {
 			case Handler::OUTCOME_INVALID:
 				return new WP_REST_Response( array( 'errors' => (object) $result['errors'] ), 422 );
 
+			case Handler::OUTCOME_RATE_LIMITED:
+				$response = new WP_REST_Response(
+					array(
+						'code'    => 'formline_rate_limited',
+						'message' => Handler::rate_limit_message(),
+					),
+					429
+				);
+				$response->header( 'Retry-After', (string) Antispam::RATE_WINDOW );
+				return $response;
+
 			case Handler::OUTCOME_ERROR:
 				return new WP_REST_Response(
 					array(
@@ -111,6 +123,12 @@ final class SubmitController {
 		$source = remove_query_arg( array( 'formline_status', 'formline_form' ), wp_validate_redirect( esc_url_raw( $source ), home_url( '/' ) ) );
 
 		$success = in_array( $result['outcome'], array( Handler::OUTCOME_SUCCESS, Handler::OUTCOME_SPAM ), true );
+		$status  = 'error';
+		if ( $success ) {
+			$status = 'success';
+		} elseif ( Handler::OUTCOME_RATE_LIMITED === $result['outcome'] ) {
+			$status = 'rate_limit';
+		}
 
 		if ( $success && 'redirect' === $result['confirmation']['type'] ) {
 			// The redirect target was set by an admin, so any host is allowed.
@@ -118,7 +136,7 @@ final class SubmitController {
 		} else {
 			$location = add_query_arg(
 				array(
-					'formline_status' => $success ? 'success' : 'error',
+					'formline_status' => $status,
 					'formline_form'   => $form_id,
 				),
 				$source
