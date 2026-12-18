@@ -39,6 +39,37 @@ delete_option( 'formline_flush_rewrite' );
 $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_formline\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_formline\\_rl\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 wp_clear_scheduled_hook( 'formline_retention_cleanup' );
 
+// Pro data. Written without Pro's classes: the data can outlive a switch back to the free build.
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}formline_entry_meta" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+delete_option( 'formline_pro_settings' ); // Holds the Stripe and integration secrets.
+delete_option( 'formline_pro_db_version' );
+// Cached Google access tokens (`formline_gtoken_*`).
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_formline\\_gtoken\\_%' OR option_name LIKE '\\_transient\\_timeout\\_formline\\_gtoken\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+// Integration retries carry arguments, so clear every instance of the hook.
+wp_unschedule_hook( 'formline_retry_integration' );
+
+// Uploaded files, only inside the uploads folder. Links are removed, never followed.
+$formline_uploads_base = wp_upload_dir( null, false )['basedir'];
+$formline_real_base    = realpath( $formline_uploads_base );
+$formline_real_dir     = realpath( $formline_uploads_base . '/formline-uploads' );
+if (
+	$formline_real_base && $formline_real_dir && is_dir( $formline_real_dir ) && ! is_link( $formline_uploads_base . '/formline-uploads' )
+	&& 0 === strpos( wp_normalize_path( $formline_real_dir ), trailingslashit( wp_normalize_path( $formline_real_base ) ) )
+) {
+	$formline_items = new RecursiveIteratorIterator(
+		new RecursiveDirectoryIterator( $formline_real_dir, FilesystemIterator::SKIP_DOTS ),
+		RecursiveIteratorIterator::CHILD_FIRST
+	);
+	foreach ( $formline_items as $formline_item ) {
+		if ( $formline_item->isDir() && ! $formline_item->isLink() ) {
+			rmdir( $formline_item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		} else {
+			unlink( $formline_item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		}
+	}
+	rmdir( $formline_real_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+}
+
 $formline_role = get_role( 'administrator' );
 if ( $formline_role ) {
 	$formline_role->remove_cap( 'formline_manage_forms' );
