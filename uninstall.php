@@ -35,7 +35,8 @@ foreach ( $formline_form_ids as $formline_form_id ) {
 delete_option( 'formline_settings' );
 delete_option( 'formline_db_version' );
 delete_option( 'formline_flush_rewrite' );
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_fb\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_fb\\_rl\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+// Rate-limit buckets (`formline_rl_*`, see Antispam::is_rate_limited()).
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_formline\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_formline\\_rl\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 wp_clear_scheduled_hook( 'formline_retention_cleanup' );
 
 $formline_role = get_role( 'administrator' );
