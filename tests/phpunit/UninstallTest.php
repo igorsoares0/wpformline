@@ -7,13 +7,14 @@
 
 namespace Formline\Tests;
 
+use Formline\Install\Uninstaller;
 use Formline\Submission\Antispam;
 
 /**
- * Runs uninstall.php inside the test transaction (the test suite turns DROP TABLE into
+ * Runs the uninstall cleanup inside the test transaction (the test suite turns DROP TABLE into
  * DROP TEMPORARY TABLE, so the real tables stay).
  *
- * @coversNothing
+ * @covers \Formline\Install\Uninstaller
  */
 class UninstallTest extends TestCase {
 
@@ -50,10 +51,7 @@ class UninstallTest extends TestCase {
 	}
 
 	private function uninstall() {
-		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'formline/formline.php' );
-		}
-		include dirname( __DIR__, 2 ) . '/uninstall.php';
+		Uninstaller::run();
 	}
 
 	private function rate_limit_rows() {

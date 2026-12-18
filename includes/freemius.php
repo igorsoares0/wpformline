@@ -66,7 +66,13 @@ function formline_fs() {
 	return $formline_fs ? $formline_fs : null;
 }
 
-formline_fs();
+if ( formline_fs() ) {
+	// Freemius owns the uninstall hook (it reports the uninstall), so the cleanup runs after it.
+	formline_fs()->add_action( 'after_uninstall', array( \Formline\Install\Uninstaller::class, 'run' ) );
+} else {
+	// SDK off (local development): WordPress calls the cleanup directly.
+	register_uninstall_hook( FORMLINE_PLUGIN_FILE, array( \Formline\Install\Uninstaller::class, 'run' ) );
+}
 
 /**
  * Fires once Freemius is set up (or skipped).

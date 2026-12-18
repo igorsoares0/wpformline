@@ -44,7 +44,6 @@
 	},
 	"files": [
 		"formline.php",
-		"uninstall.php",
 		"readme.txt",
 		"freemius",
 		"includes",
