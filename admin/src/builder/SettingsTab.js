@@ -486,11 +486,6 @@ function Behavior( { form, dispatch, globals } ) {
 						</p>
 					) }
 			</div>
-
-			<ProUpsell
-				feature="Save and continue later"
-				text="Let people save a long form and finish it later from a link."
-			/>
 		</>
 	);
 }
