@@ -38,28 +38,31 @@ function formline_fs() {
 			$formline_fs = false;
 		} else {
 			require_once FORMLINE_PLUGIN_DIR . 'freemius/start.php';
-			$args = array(
-				'id'                  => FORMLINE_FS_ID,
-				'slug'                => 'formline',
-				'premium_slug'        => 'formline-pro',
-				'type'                => 'plugin',
-				'public_key'          => FORMLINE_FS_PUBLIC_KEY,
-				'is_premium'          => true,
-				'premium_suffix'      => 'Pro',
-				'has_premium_version' => true,
-				'has_addons'          => false,
-				'has_paid_plans'      => true,
-				'menu'                => array(
-					'slug'    => 'formline-forms',
-					'contact' => false,
-					'support' => false,
-				),
-			);
-			if ( defined( 'FORMLINE_FS_SECRET_KEY' ) && '' !== FORMLINE_FS_SECRET_KEY ) {
-				// Local sandbox testing only; the key lives in that site's wp-config.php.
-				$args['secret_key'] = FORMLINE_FS_SECRET_KEY;
+			if ( defined( 'FORMLINE_FS_SECRET_KEY' ) && '' !== FORMLINE_FS_SECRET_KEY && ! defined( 'WP_FS__formline_SECRET_KEY' ) ) {
+				// Local sandbox testing only; the key lives in that site's wp-config.php. The SDK reads it
+				// from this constant, so it never sits in the arguments below.
+				define( 'WP_FS__formline_SECRET_KEY', FORMLINE_FS_SECRET_KEY ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound, Generic.NamingConventions.UpperCaseConstantName.ConstantNotUpperCase -- name set by the SDK.
 			}
-			$formline_fs = fs_dynamic_init( $args );
+			// Arguments inline on purpose: Freemius' deployment rewrites `is_premium` here for the free build.
+			$formline_fs = fs_dynamic_init(
+				array(
+					'id'                  => FORMLINE_FS_ID,
+					'slug'                => 'formline',
+					'premium_slug'        => 'formline-pro',
+					'type'                => 'plugin',
+					'public_key'          => FORMLINE_FS_PUBLIC_KEY,
+					'is_premium'          => true,
+					'premium_suffix'      => 'Pro',
+					'has_premium_version' => true,
+					'has_addons'          => false,
+					'has_paid_plans'      => true,
+					'menu'                => array(
+						'slug'    => 'formline-forms',
+						'contact' => false,
+						'support' => false,
+					),
+				)
+			);
 		}
 	}
 
