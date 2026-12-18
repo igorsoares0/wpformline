@@ -175,6 +175,84 @@ class PaymentsTest extends ProTestCase {
 		$this->assertCount( 1, $this->mails );
 	}
 
+	/**
+	 * Submits the paid form and returns the pending entry (Checkout Session `cs_test_1`).
+	 *
+	 * @return int Entry ID.
+	 */
+	private function pending_entry() {
+		$form_id = $this->form();
+		$this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '10',
+				)
+			)
+		);
+		global $wpdb;
+		$entry_id = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$wpdb->prefix}formline_entries" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->assertSame( 'pending', EntryMeta::get( $entry_id, 'payment' )['status'] );
+		return $entry_id;
+	}
+
+	private function session_event( $type, array $session ) {
+		return array(
+			'type' => $type,
+			'data' => array( 'object' => $session ),
+		);
+	}
+
+	public function test_a_session_from_another_site_cannot_change_the_entry() {
+		$entry_id = $this->pending_entry();
+		// Another site on the same Stripe account: same entry ID, different (cheaper) session.
+		$foreign = array(
+			'id'             => 'cs_other_site',
+			'payment_status' => 'paid',
+			'amount_total'   => 100,
+			'payment_intent' => 'pi_other',
+			'metadata'       => array( 'formline_entry_id' => (string) $entry_id ),
+		);
+		foreach ( array( 'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired' ) as $type ) {
+			$response = $this->signed_event( $this->session_event( $type, $foreign ) );
+			$this->assertSame( 200, $response->get_status(), "{$type}: answered so Stripe doesn't retry" );
+			$this->assertTrue( $response->get_data()['ignored'], $type );
+			$this->assertSame( 'pending', EntryMeta::get( $entry_id, 'payment' )['status'], $type );
+		}
+		$this->assertCount( 0, $this->mails, 'Nothing released' );
+	}
+
+	public function test_client_reference_id_alone_is_not_trusted() {
+		$entry_id = $this->pending_entry();
+		$response = $this->signed_event(
+			$this->session_event(
+				'checkout.session.completed',
+				array(
+					'id'                  => 'cs_test_1',
+					'payment_status'      => 'paid',
+					'client_reference_id' => (string) $entry_id,
+				)
+			)
+		);
+		$this->assertTrue( $response->get_data()['ignored'] );
+		$this->assertSame( 'pending', EntryMeta::get( $entry_id, 'payment' )['status'] );
+	}
+
+	public function test_the_entry_own_session_can_fail_or_expire_it() {
+		$entry_id = $this->pending_entry();
+		$session  = array(
+			'id'       => 'cs_test_1',
+			'metadata' => array( 'formline_entry_id' => (string) $entry_id ),
+		);
+		$this->signed_event( $this->session_event( 'checkout.session.async_payment_failed', $session ) );
+		$this->assertSame( 'failed', EntryMeta::get( $entry_id, 'payment' )['status'] );
+		$this->signed_event( $this->session_event( 'checkout.session.expired', $session ) );
+		$this->assertSame( 'expired', EntryMeta::get( $entry_id, 'payment' )['status'] );
+	}
+
 	public function test_webhook_rejects_bad_or_stale_signatures() {
 		$event = array(
 			'type' => 'checkout.session.completed',

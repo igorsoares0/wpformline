@@ -407,8 +407,10 @@ final class Payments {
 		$event   = json_decode( $payload, true );
 		$session = isset( $event['data']['object'] ) ? $event['data']['object'] : array();
 		$type    = isset( $event['type'] ) ? $event['type'] : '';
-		$entry   = isset( $session['metadata']['formline_entry_id'] ) ? (int) $session['metadata']['formline_entry_id'] : ( isset( $session['client_reference_id'] ) ? (int) $session['client_reference_id'] : 0 );
-		if ( ! $entry ) {
+		$entry   = isset( $session['metadata']['formline_entry_id'] ) ? (int) $session['metadata']['formline_entry_id'] : 0;
+		// Several sites can share a Stripe account, and entry IDs repeat across them: only the
+		// session this entry started may change it. Answer 200 either way so Stripe doesn't retry.
+		if ( ! $entry || ! self::is_entry_session( $entry, isset( $session['id'] ) ? $session['id'] : '' ) ) {
 			return new WP_REST_Response( array( 'ignored' => true ) );
 		}
 
@@ -430,6 +432,19 @@ final class Payments {
 				break;
 		}
 		return new WP_REST_Response( array( 'received' => true ) );
+	}
+
+	/**
+	 * Whether a Checkout Session is the one created for this entry.
+	 *
+	 * @param int    $entry_id   Entry ID.
+	 * @param string $session_id Session ID from the event.
+	 * @return bool
+	 */
+	public static function is_entry_session( $entry_id, $session_id ) {
+		$meta = EntryMeta::get( $entry_id, 'payment' );
+		return is_array( $meta ) && ! empty( $meta['session_id'] ) && is_string( $session_id ) && '' !== $session_id
+			&& hash_equals( (string) $meta['session_id'], $session_id );
 	}
 
 	/**
