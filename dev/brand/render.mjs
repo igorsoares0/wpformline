@@ -26,7 +26,7 @@ for ( const size of [ 128, 256 ] ) {
 	await page.screenshot( { path: out( `icon-${ size }x${ size }.png` ), omitBackground: true } );
 	await page.close();
 }
-copyFileSync( out( 'icon-256x256.png' ), resolve( root, 'freemius/assets/img/formline.png' ) );
+copyFileSync( out( 'icon-256x256.png' ), resolve( root, 'vendor/freemius/assets/img/formline.png' ) );
 
 // Banners: the same layout at full and half resolution.
 for ( const [ scale, name ] of [ [ 1, 'banner-1544x500.png' ], [ 0.5, 'banner-772x250.png' ] ] ) {

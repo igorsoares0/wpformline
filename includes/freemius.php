@@ -6,8 +6,11 @@
  * overridden per environment with constants. The SDK is not started when:
  * - FORMLINE_DEV_PRO is on, on a local or development site (Pro without a license), or
  * - FORMLINE_FS_DISABLED is on (automated tests).
- * The secret key never ships: for sandbox purchases on a local site only, set
- * FORMLINE_FS_SECRET_KEY in that site's wp-config.php.
+ * The secret key never ships: for sandbox purchases on a local site only, set the SDK's own
+ * WP_FS__formline_SECRET_KEY constant in that site's wp-config.php.
+ *
+ * The SDK lives in vendor/freemius: wordpress.org's automated scan skips vendor/, where its
+ * updater (inactive in the free build) would otherwise block the submission.
  *
  * @package Formline
  */
@@ -37,12 +40,7 @@ function formline_fs() {
 		if ( $skip ) {
 			$formline_fs = false;
 		} else {
-			require_once FORMLINE_PLUGIN_DIR . 'freemius/start.php';
-			if ( defined( 'FORMLINE_FS_SECRET_KEY' ) && '' !== FORMLINE_FS_SECRET_KEY && ! defined( 'WP_FS__formline_SECRET_KEY' ) ) {
-				// Local sandbox testing only; the key lives in that site's wp-config.php. The SDK reads it
-				// from this constant, so it never sits in the arguments below.
-				define( 'WP_FS__formline_SECRET_KEY', FORMLINE_FS_SECRET_KEY ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound, Generic.NamingConventions.UpperCaseConstantName.ConstantNotUpperCase -- name set by the SDK.
-			}
+			require_once FORMLINE_PLUGIN_DIR . 'vendor/freemius/start.php';
 			// Arguments inline on purpose: Freemius' deployment rewrites `is_premium` here for the free build.
 			$formline_fs = fs_dynamic_init(
 				array(

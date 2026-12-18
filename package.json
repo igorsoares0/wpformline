@@ -45,7 +45,7 @@
 	"files": [
 		"formline.php",
 		"readme.txt",
-		"freemius",
+		"vendor/freemius",
 		"includes",
 		"assets",
 		"build",

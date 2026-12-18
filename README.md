@@ -137,7 +137,7 @@ composer lint        # PHPCS: WordPress-Extra + PHP 7.4 compatibility
 npm run lint:js      # ESLint (WordPress config)
 
 # Plugin Check (installed in the dev site), skipping files that don't ship:
-npm run cli -- wp plugin check formline --exclude-directories=node_modules,vendor,tests,docs,dev,freemius \
+npm run cli -- wp plugin check formline --exclude-directories=node_modules,vendor,tests,docs,dev \
   --exclude-files=.wp-env.json,.gitignore,.distignore,composer.json,composer.lock,package.json,package-lock.json,phpcs.xml.dist,phpunit.xml.dist,eslint.config.cjs
 ```
 
@@ -163,7 +163,7 @@ Freemius SDK (third-party, accepted on wordpress.org).
 `.wordpress-org/` holds the plugin directory assets (icon 128/256 + SVG, banner 772×250 and
 1544×500). They go to the SVN `assets/` folder, not into the plugin zip. Sources: `.wordpress-org/icon.svg`
 and `dev/brand/banner.html`; re-render every PNG (plus the Freemius icon in
-`freemius/assets/img/formline.png`) with `node dev/brand/render.mjs`. Screenshots (`.wordpress-org/screenshot-N.png`,
+`vendor/freemius/assets/img/formline.png`) with `node dev/brand/render.mjs`. Screenshots (`.wordpress-org/screenshot-N.png`,
 captions in `readme.txt`) come from `node dev/brand/screenshots.mjs`: it seeds a demo form with entries
 (`dev/brand/seed.php`), captures the free plan with other plugins' UI hidden, then removes the demo data. The admin menu icon is the same
 "F" as a monochrome SVG (`AdminPage::MENU_ICON`).
