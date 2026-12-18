@@ -512,15 +512,18 @@
 						? numberOf( ref, valueOf( wrap ) )
 						: 0;
 			} );
+			const wrapEl = output.closest( '[data-formline-field]' );
 			let value = 0;
-			try {
-				value = evaluateFormula( config.formula, vars );
-			} catch ( e ) {
-				value = 0;
+			// A hidden calculation counts as 0, as on the server.
+			if ( ! wrapEl || ! wrapEl.hasAttribute( 'data-formline-off' ) ) {
+				try {
+					value = evaluateFormula( config.formula, vars );
+				} catch ( e ) {
+					value = 0;
+				}
 			}
 			const p = Math.pow( 10, config.decimals || 0 );
 			value = Math.round( value * p ) / p;
-			const wrapEl = output.closest( '[data-formline-field]' );
 			if ( wrapEl ) {
 				results[ wrapEl.getAttribute( 'data-formline-field' ) ] = value;
 			}

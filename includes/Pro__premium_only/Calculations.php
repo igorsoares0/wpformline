@@ -35,7 +35,7 @@ final class Calculations {
 		);
 		add_filter( 'formline_sanitize_field', array( __CLASS__, 'sanitize_amounts' ), 10, 2 );
 		// Early, so later filters (uploads, payments, integrations) see the totals.
-		add_filter( 'formline_before_save_entry', array( __CLASS__, 'compute' ), 5, 2 );
+		add_filter( 'formline_before_save_entry', array( __CLASS__, 'compute' ), 5, 3 );
 	}
 
 	/**
@@ -63,13 +63,24 @@ final class Calculations {
 	/**
 	 * Fills every calculation field from the other answers, in form order.
 	 *
-	 * @param array<string, mixed> $values Values keyed by field id.
-	 * @param Schema               $schema Schema.
+	 * @param array<string, mixed>                  $values Values keyed by field id.
+	 * @param Schema                                $schema Schema.
+	 * @param array<int, array<string, mixed>>|null $fields Fields in this submission (null: all).
 	 * @return array<string, mixed>
 	 */
-	public static function compute( $values, $schema ) {
-		$vars = array();
+	public static function compute( $values, $schema, $fields = null ) {
+		$visible = null === $fields ? null : array_column( (array) $fields, 'id' );
+		$vars    = array();
 		foreach ( $schema->fields() as $field ) {
+			$shown = null === $visible || in_array( $field['id'], $visible, true );
+			if ( ! $shown ) {
+				// Hidden or skipped: counts as 0 (as in the browser) and is not stored.
+				unset( $values[ $field['id'] ] );
+				if ( ! empty( $field['name'] ) ) {
+					$vars[ $field['name'] ] = 0.0;
+				}
+				continue;
+			}
 			if ( 'calculation' === $field['type'] ) {
 				try {
 					$result = Formula::evaluate( $field['formula'], $vars );

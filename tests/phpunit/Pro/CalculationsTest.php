@@ -54,6 +54,58 @@ class CalculationsTest extends ProTestCase {
 		$this->assertEqualsWithDelta( $expected, Formula::evaluate( $formula, $vars ), 1e-9 );
 	}
 
+	public function test_a_hidden_calculation_counts_as_zero_and_is_not_stored() {
+		$schema             = $this->contact_schema();
+		$schema['fields'][] = array(
+			'id'    => 'f_qty',
+			'type'  => 'number',
+			'name'  => 'qty',
+			'label' => 'Seats',
+		);
+		$schema['fields'][] = array(
+			'id'         => 'f_sub',
+			'type'       => 'calculation',
+			'name'       => 'extra',
+			'label'      => 'Extra',
+			'formula'    => '{qty} * 10',
+			'conditions' => array(
+				'action' => 'show',
+				'match'  => 'all',
+				'rules'  => array(
+					array(
+						'field' => 'f_qty',
+						'op'    => 'gt',
+						'value' => '100',
+					),
+				),
+			),
+		);
+		$schema['fields'][] = array(
+			'id'      => 'f_tot',
+			'type'    => 'calculation',
+			'name'    => 'total',
+			'label'   => 'Total',
+			'formula' => '{extra} + 1',
+		);
+		$form_id            = $this->create_form( $schema );
+		$this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '2',
+				)
+			)
+		);
+
+		global $wpdb;
+		$values = ( new Repository() )->find( (int) $wpdb->get_var( "SELECT MAX(id) FROM {$wpdb->prefix}formline_entries" ) )['values']; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->assertArrayNotHasKey( 'f_sub', $values, 'Hidden fields are not stored' );
+		$this->assertSame( '1', $values['f_tot'], 'The hidden calculation counts as 0, like in the browser' );
+	}
+
 	public function test_no_code_execution_and_clear_errors() {
 		$this->assertNotNull( Formula::error( 'system("ls")', array() ) );
 		$this->assertNotNull( Formula::error( '2 +', array() ) );

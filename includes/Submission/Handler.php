@@ -176,10 +176,12 @@ final class Handler {
 		/**
 		 * Filters the values right before they are stored.
 		 *
-		 * @param array<string, mixed> $values Values keyed by field id.
-		 * @param Schema               $form   Form schema.
+		 * @param array<string, mixed>             $values Values keyed by field id.
+		 * @param Schema                           $form   Form schema.
+		 * @param array<int, array<string, mixed>> $fields Fields that took part in this submission
+		 *                                                 (hidden and skipped ones are left out).
 		 */
-		$values = (array) apply_filters( 'formline_before_save_entry', $values, $schema );
+		$values = (array) apply_filters( 'formline_before_save_entry', $values, $schema, $fields );
 
 		/**
 		 * Filters an error that stops the entry from being stored, e.g. an upload that couldn't be saved.

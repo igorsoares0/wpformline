@@ -253,6 +253,126 @@ class PaymentsTest extends ProTestCase {
 		$this->assertSame( 'expired', EntryMeta::get( $entry_id, 'payment' )['status'] );
 	}
 
+	private function checkout_calls() {
+		return count(
+			array_filter(
+				$this->requests,
+				static function ( $request ) {
+					return false !== strpos( $request[0], 'checkout/sessions' );
+				}
+			)
+		);
+	}
+
+	public function test_a_payment_hidden_by_a_condition_is_not_charged() {
+		$form_id = $this->form();
+		$schema  = ( new \Formline\Forms\FormRepository() )->get( $form_id )['schema'];
+		foreach ( $schema['fields'] as $i => $field ) {
+			if ( 'payment' === $field['type'] ) {
+				$schema['fields'][ $i ]['conditions'] = array(
+					'action' => 'show',
+					'match'  => 'all',
+					'rules'  => array(
+						array(
+							'field' => 'f_qty',
+							'op'    => 'gt',
+							'value' => '5',
+						),
+					),
+				);
+			}
+		}
+		( new \Formline\Forms\FormRepository() )->update( $form_id, array( 'schema' => $schema ) );
+
+		$hidden = $this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '2',
+				)
+			)
+		);
+		$this->assertSame( 'message', $hidden->get_data()['type'], 'Normal confirmation, no checkout' );
+		$this->assertSame( 0, $this->checkout_calls() );
+		global $wpdb;
+		$entry_id = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$wpdb->prefix}formline_entries" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->assertNull( EntryMeta::get( $entry_id, 'payment' ) );
+		$this->assertCount( 1, $this->mails, 'Delivered like any entry' );
+
+		$shown = $this->submit(
+			$form_id,
+			$this->valid_params(
+				$form_id,
+				array(
+					'f_name'  => 'Ana',
+					'f_email' => 'ana@example.com',
+					'f_qty'   => '10',
+				)
+			)
+		);
+		$this->assertSame( 'redirect', $shown->get_data()['type'], 'Visible: charged' );
+		$this->assertSame( 1, $this->checkout_calls() );
+	}
+
+	public function test_a_payment_off_the_conversation_path_is_not_charged() {
+		$form_id = $this->create_form(
+			array(
+				'settings' => array( 'mode' => 'conversational' ),
+				'endings'  => array(
+					array(
+						'id'    => 'ending_default',
+						'title' => 'Thanks',
+					),
+					array(
+						'id'    => 'ending_free',
+						'title' => 'See you',
+					),
+				),
+				'fields'   => array(
+					array(
+						'id'       => 'f_go',
+						'type'     => 'radio',
+						'name'     => 'go',
+						'label'    => 'Book a seat?',
+						'required' => true,
+						'options'  => array( 'Yes', 'No' ),
+						'logic'    => array(
+							array(
+								'if'   => array(
+									'rules' => array(
+										array(
+											'field' => 'f_go',
+											'op'    => 'is',
+											'value' => 'No',
+										),
+									),
+								),
+								'goTo' => 'ending_free',
+							),
+						),
+					),
+					array(
+						'id'         => 'f_pay',
+						'type'       => 'payment',
+						'label'      => 'Payment',
+						'amountType' => 'fixed',
+						'amount'     => 50,
+						'currency'   => 'BRL',
+					),
+				),
+			)
+		);
+
+		$this->submit( $form_id, $this->valid_params( $form_id, array( 'f_go' => 'No' ) ) );
+		$this->assertSame( 0, $this->checkout_calls(), 'Skipped question: nothing to pay' );
+
+		$this->submit( $form_id, $this->valid_params( $form_id, array( 'f_go' => 'Yes' ) ) );
+		$this->assertSame( 1, $this->checkout_calls() );
+	}
+
 	public function test_webhook_rejects_bad_or_stale_signatures() {
 		$event = array(
 			'type' => 'checkout.session.completed',

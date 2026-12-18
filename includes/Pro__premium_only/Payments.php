@@ -50,7 +50,7 @@ final class Payments {
 				$registry->register( new Payment() );
 			}
 		);
-		add_filter( 'formline_before_save_entry', array( __CLASS__, 'set_amount' ), 20, 2 );
+		add_filter( 'formline_before_save_entry', array( __CLASS__, 'set_amount' ), 20, 3 );
 		add_action( 'formline_entry_created', array( __CLASS__, 'start_checkout' ), 1, 3 );
 		add_filter( 'formline_confirmation', array( __CLASS__, 'redirect_to_checkout' ), 20, 2 );
 		add_filter( 'formline_send_notification', array( __CLASS__, 'hold_until_paid' ), 20, 3 );
@@ -97,15 +97,22 @@ final class Payments {
 	/**
 	 * Stores the amount as the payment field's value (after calculations ran).
 	 *
-	 * @param array<string, mixed> $values Values.
-	 * @param Schema               $schema Schema.
+	 * @param array<string, mixed>                  $values Values.
+	 * @param Schema                                $schema Schema.
+	 * @param array<int, array<string, mixed>>|null $fields Fields in this submission (null: all).
 	 * @return array<string, mixed>
 	 */
-	public static function set_amount( $values, $schema ) {
+	public static function set_amount( $values, $schema, $fields = null ) {
 		$field = self::field( $schema );
-		if ( $field ) {
-			$values[ $field['id'] ] = (string) self::amount( $field, $values, $schema );
+		if ( ! $field ) {
+			return $values;
 		}
+		// A payment hidden by conditional logic, or off the conversation path, charges nothing.
+		if ( null !== $fields && ! in_array( $field['id'], array_column( (array) $fields, 'id' ), true ) ) {
+			unset( $values[ $field['id'] ] );
+			return $values;
+		}
+		$values[ $field['id'] ] = (string) self::amount( $field, $values, $schema );
 		return $values;
 	}
 
